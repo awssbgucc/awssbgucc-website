@@ -1,7 +1,8 @@
+import { FolderGit2 } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageTitle } from '@/components/builder/ui';
-import { StatusBadge } from '@/components/ui/Badge';
+import { Badge, StatusBadge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { db } from '@/lib/db';
@@ -26,15 +27,32 @@ export default async function MyProjectsPage() {
           Start a draft whenever you are ready. Nothing goes public until you submit it and a reviewer approves it.
         </EmptyState>
       ) : (
-        <ul className="divide-y divide-border border-y border-border">
+        <ul className="grid gap-4 md:grid-cols-2">
           {projects.map((project) => (
             <li key={project.id}>
-              <Link href={`/builder/projects/${project.id}`} className="flex flex-wrap items-center justify-between gap-3 py-4 transition-colors duration-150 ease-brand hover:bg-card/60">
-                <span className="min-w-0">
-                  <span className="block font-semibold text-text-strong">{project.title}</span>
-                  <span className="type-label block text-text-muted">Updated {formatDate(project.updatedAt)}</span>
-                </span>
-                <StatusBadge status={project.status} />
+              <Link
+                href={`/builder/projects/${project.id}`}
+                className="portal-card-interactive flex h-full flex-col justify-between gap-4 rounded-md border border-border-strong bg-card p-5"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="type-label text-text-muted">Updated {formatDate(project.updatedAt)}</span>
+                    <StatusBadge status={project.status} />
+                  </div>
+                  <div className="mt-3 flex items-start gap-2.5">
+                    <FolderGit2 size={18} aria-hidden className="mt-1 shrink-0 text-blue" />
+                    <span className="text-lg font-semibold text-text-strong">{project.title}</span>
+                  </div>
+                  <p className="mt-2 line-clamp-2 text-sm text-text-muted">{project.summary}</p>
+                </div>
+
+                {project.stack.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 border-t border-border pt-3">
+                    {project.stack.slice(0, 4).map((tech) => (
+                      <Badge key={tech}>{tech}</Badge>
+                    ))}
+                  </div>
+                )}
               </Link>
             </li>
           ))}

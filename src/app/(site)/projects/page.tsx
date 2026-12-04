@@ -19,7 +19,7 @@ export default async function ProjectsPage() {
   return (
     <section className="band band-top">
       <Container>
-        <PageIntro label="Member showcase" title="Projects" intro="Websites, apps and tools created by members, with source code and the AWS services behind each one.">
+        <PageIntro label="Member showcase" title="Projects" intro="Apps, websites and cloud tools built by UCC students, with source code and the AWS services behind each one.">
           {projects.length > 0 && (
             <dl className="intro-stats">
               <div><dt>Projects</dt><dd>{projects.length}</dd></div>
@@ -37,8 +37,8 @@ export default async function ProjectsPage() {
               <p className="type-label text-magenta">Share your work</p>
               <h2 className="section-title">Be the first to share a project</h2>
               <p>
-                This page shows projects members submit themselves, whether they started them at one of our sessions or on their own. Submit yours
-                through the Builder Portal. Exercises the whole room does together, like the week 3 website, are written up in our recaps.
+                Built something on AWS at a session or on your own? Submit it through the Builder Portal to feature it here. Group exercises from our
+                sessions, like the week 3 Hostel Finder site, are written up in our recaps.
               </p>
               <div className="flex flex-wrap items-center gap-6">
                 <Cta href="/builder/projects/new" variant="mint">Submit a project</Cta>

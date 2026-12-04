@@ -4,7 +4,7 @@ const FOOTER_LINE =
   'An independent, student-led community at the University of Cape Coast, part of the AWS Student Builder Groups program.';
 
 const PAGES = [
-  { path: '/', heading: 'A campus of builders.' },
+  { path: '/', heading: 'Build with cloud and AI at UCC.' },
   { path: '/about', heading: 'About' },
   { path: '/events', heading: 'Events' },
   { path: '/team', heading: 'The team' },

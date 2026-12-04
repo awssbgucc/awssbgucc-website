@@ -38,7 +38,7 @@ export function EventDetail({ event, attendance = null, resources = [], recap = 
   const gallery = cover ? rest : photos;
   const flyer = event.coverImage && (
     <figure className={cover ? 'aside-flyer' : 'event-flyer'}>
-      <div className="flyer-frame" data-reveal={cover ? undefined : 'mask'} data-vt-dest={cover ? undefined : 'art'}>
+      <div className="flyer-frame" data-vt-dest={cover ? undefined : 'art'}>
         <Image src={event.coverImage} alt={`Flyer for ${event.title}`} fill priority={!cover} sizes={cover ? '340px' : '(min-width: 1280px) 1100px, 100vw'} />
       </div>
       <figcaption>
@@ -75,7 +75,7 @@ export function EventDetail({ event, attendance = null, resources = [], recap = 
       <div className="fact-strip">
         <dl className="contents">
           <div><dt>Date</dt><dd>{formatDate(event.startsAt)}</dd></div>
-          <div><dt>Time, GMT</dt><dd>{formatTimeRange(event.startsAt, event.endsAt)}</dd></div>
+          <div><dt>Time (GMT)</dt><dd>{formatTimeRange(event.startsAt, event.endsAt)}</dd></div>
           <div><dt>Where</dt><dd>{event.venue ?? 'Online'}</dd></div>
         </dl>
         <div className="fact-strip-action">
@@ -84,7 +84,7 @@ export function EventDetail({ event, attendance = null, resources = [], recap = 
       </div>
 
       {cover ? (
-        <figure className="event-cover" data-reveal="mask">
+        <figure className="event-cover">
           <Image src={cover.src} alt={cover.alt} fill priority sizes="(min-width: 1280px) 1216px, 100vw" style={{ objectPosition: focusFor(cover.src) }} />
         </figure>
       ) : flyer}
@@ -95,8 +95,8 @@ export function EventDetail({ event, attendance = null, resources = [], recap = 
         </div>
         <aside className="event-aside">
           <section className="aside-next">
-            <h2 className="type-label text-lime">{past ? 'Missed this session' : 'Register on Meetup'}</h2>
-            <p>{past ? 'Upcoming events are posted on Meetup first.' : 'Register on Meetup so you receive updates if the time or room changes.'}</p>
+            <h2 className="type-label text-lime">{past ? 'Missed this session?' : 'Register on Meetup'}</h2>
+            <p>{past ? 'Every new session is announced on Meetup first. Join the group so you do not miss the next one.' : 'RSVP on Meetup to save your seat and get updates if the room or time changes.'}</p>
             {past ? <Cta href="/events" variant="arrow">See all events</Cta> : event.meetupUrl && <Cta href={event.meetupUrl} variant="arrow">Open the Meetup listing</Cta>}
           </section>
           {past && attendance !== null && (

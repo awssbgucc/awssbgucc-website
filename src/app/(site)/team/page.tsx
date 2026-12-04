@@ -25,12 +25,24 @@ export default async function TeamPage() {
   return (
     <section className="band band-top">
       <Container>
-        <PageIntro label="Student-led" title="The team" intro="The students who plan the sessions, lead the labs and run the group." />
+        <PageIntro label="Student-led" title="The team" intro="The student volunteers who plan the talks, run the bootcamps and lead campus build sessions." />
         {team.length === 0 ? (
           <div className="quiet-empty" data-reveal="rise">
-            <h2 className="section-title">Meet us at our next session</h2>
-            <p>Upcoming events are listed on Meetup, and you can reach the core team through the contact page.</p>
-            <Cta href={meetupUrl} variant="line">See our events on Meetup</Cta>
+            <div className="contact-panel-steps" aria-hidden="true">
+              <span /><span /><span /><span />
+            </div>
+            <div className="quiet-empty-body">
+              <p className="type-label text-text-muted">Core team</p>
+              <h2 className="section-title">Meet us at our next session</h2>
+              <p>
+                The core team is made up of UCC student volunteers who plan talks, bootcamps and campus labs. Upcoming sessions are posted on
+                Meetup, or reach out through the contact page.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Cta href={meetupUrl} variant="mint">See events on Meetup</Cta>
+                <Cta href="/contact" variant="line">Contact the team</Cta>
+              </div>
+            </div>
           </div>
         ) : (
           <>

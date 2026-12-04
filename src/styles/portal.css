@@ -1,0 +1,238 @@
+/* Builder Portal & Sign-In visual system. Built exclusively on existing CSS tokens in globals.css so dark/light contrast stays verified. */
+
+.portal-hero-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+}
+
+.portal-hero-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-sbg-purple) 0 25%,
+    var(--color-sbg-blue) 25% 50%,
+    var(--color-sbg-magenta) 50% 75%,
+    var(--color-sbg-mint) 75%
+  );
+  z-index: 2;
+}
+
+.portal-hero-backdrop {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.portal-hero-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--color-sbg-purple) 18%, transparent) 0%, transparent 52%),
+    radial-gradient(circle at 8% 85%, color-mix(in srgb, var(--color-sbg-mint) 14%, transparent) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+.portal-step-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 4px;
+}
+
+.portal-step-strip span:nth-child(1) { background: var(--color-sbg-purple); }
+.portal-step-strip span:nth-child(2) { background: var(--color-sbg-blue); }
+.portal-step-strip span:nth-child(3) { background: var(--color-sbg-magenta); }
+.portal-step-strip span:nth-child(4) { background: var(--color-sbg-mint); }
+
+/* Richer token-only banner styles inside Builder Portal */
+.banner-grid {
+  background-color: var(--color-card-raised);
+  background-image:
+    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--color-sbg-mint) 18%, transparent), transparent 48%),
+    linear-gradient(var(--color-border-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border-strong) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+.banner-coast {
+  background-color: var(--color-card-raised);
+  background-image:
+    radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--color-sbg-blue) 22%, transparent), transparent 52%),
+    linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--color-sky) 24%, transparent) 58%, color-mix(in srgb, var(--color-sky) 24%, transparent) 66%, transparent 66%),
+    linear-gradient(180deg, transparent 74%, color-mix(in srgb, var(--color-cyan) 16%, transparent) 74%);
+}
+
+.banner-cells {
+  background-color: var(--color-card-raised);
+  background-image:
+    radial-gradient(circle at 18% 30%, color-mix(in srgb, var(--color-sbg-purple) 22%, transparent), transparent 55%),
+    radial-gradient(color-mix(in srgb, var(--color-lavender) 42%, transparent) 30%, transparent 32%);
+  background-size: 100% 100%, 14px 14px;
+}
+
+.banner-scan {
+  background-color: var(--color-card-raised);
+  background-image:
+    radial-gradient(circle at 88% 75%, color-mix(in srgb, var(--color-sbg-magenta) 22%, transparent), transparent 52%),
+    repeating-linear-gradient(180deg, var(--color-border-strong) 0 1px, transparent 1px 6px);
+}
+
+.banner-tide {
+  background-color: var(--color-card-raised);
+  background-image:
+    radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--color-sbg-mint) 18%, transparent), transparent 50%),
+    repeating-radial-gradient(circle at 50% 160%, transparent 0 18px, color-mix(in srgb, var(--color-cyan) 22%, transparent) 18px 20px);
+}
+
+/* Interactive Builder Pass */
+.builder-pass {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  transition: border-color 180ms var(--ease-brand), transform 220ms var(--ease-brand);
+}
+
+.builder-pass:hover {
+  border-color: var(--color-text-muted);
+}
+
+.builder-pass-sheen {
+  position: relative;
+}
+
+.builder-pass-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 35%, rgb(255 255 255 / 0.08) 50%, transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.builder-pass:hover .builder-pass-sheen::after {
+  opacity: 1;
+}
+
+/* Stat & Card hover polish */
+.portal-card-interactive {
+  transition: border-color 160ms var(--ease-brand), background-color 160ms var(--ease-brand), transform 180ms var(--ease-brand);
+}
+
+.portal-card-interactive:hover {
+  border-color: var(--color-text-muted);
+  background-color: var(--color-card-raised);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portal-card-interactive:hover {
+    transform: translateY(-2px);
+  }
+  .xp-ring-fill {
+    transition: stroke-dashoffset 800ms var(--ease-brand);
+  }
+}
+
+/* 6-slot Check-in visual code overlay */
+.checkin-code-wrap {
+  position: relative;
+}
+
+.checkin-code-real {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 60px;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--color-lime);
+  letter-spacing: 0.95em;
+  padding-inline: 16px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.checkin-code-real:focus {
+  outline: none;
+}
+
+.checkin-code-slots {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  pointer-events: none;
+}
+
+.checkin-code-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-input);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+  transition: border-color 150ms, background-color 150ms, box-shadow 150ms;
+}
+
+.checkin-code-slot.is-filled {
+  border-color: var(--color-lime);
+  background: color-mix(in srgb, var(--color-lime) 7%, var(--color-input));
+}
+
+.checkin-code-wrap:focus-within .checkin-code-slot.is-current {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-focus) 30%, transparent);
+}
+
+/* Mobile bottom-sheet drawer */
+@media (prefers-reduced-motion: no-preference) {
+  .portal-sheet {
+    animation: portal-sheet-in 200ms var(--ease-brand) both;
+  }
+}
+
+@keyframes portal-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sign-in grid backdrop */
+.portal-signin-visual {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+}
+
+.portal-signin-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}

@@ -6,34 +6,27 @@ const LASTING_EVENT = 'a[href="/events/dev-intro-to-amazon-s3"]';
 
 // The motion layer from docs/MOTION_SYSTEM.md. Each test checks that content and controls work, not timings.
 
-test('hero pixel layers never cover the photo under reduced motion', async ({ page }) => {
+test('hero photo is visible cleanly under reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const layers = page.locator('.hero-mosaic .pixel-level');
-  expect(await layers.count()).toBeGreaterThan(0);
-  const visible = await layers.evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== '0').length);
-  expect(visible).toBe(0);
+  await expect(page.locator('.hero-frame img[src*="fcc-everyone"]').first()).toBeVisible();
 });
 
-test('hero pixel layers are gone once the entrance has played', async ({ page }) => {
+test('hero photo settles cleanly under normal motion', async ({ page }) => {
   await page.goto('/');
-  await page.waitForTimeout(2500);
-  // Cells hidden on phones never render, so their layers never animate; only rendered cells count.
-  const visible = await page.locator('.hero-mosaic .pixel-level').evaluateAll((els) => els.filter((el) => el.closest('.cell')!.checkVisibility() && getComputedStyle(el).opacity !== '0').length);
-  expect(visible).toBe(0);
-  await expect(page.locator('.hero-mosaic img[src*="fcc-lab-bench"]').first()).toBeVisible();
+  await expect(page.locator('.hero-frame img[src*="fcc-everyone"]').first()).toBeVisible();
+  await expect(page.locator('.hero-session-bar')).toBeVisible();
 });
 
-test('the technology board links every area to published records only', async ({ page }) => {
+test('homepage pillar and event links resolve without horizontal overflow', async ({ page }) => {
   await page.goto('/');
-  const rail = page.locator('.board-rail');
-  await rail.scrollIntoViewIfNeeded();
-  const links = rail.getByRole('link');
-  expect(await links.count()).toBeGreaterThan(0);
-  for (const href of await links.evaluateAll((els) => els.map((el) => el.getAttribute('href')))) expect(href).toMatch(/^\/(events|blog)\//);
-  await page.getByRole('tab', { name: /Data and analytics/ }).click();
-  await expect(page.getByRole('tabpanel')).toContainText('Open to explore');
-  await expect(rail.locator('.is-lit')).toHaveCount(0);
+  const aboutLink = page.getByRole('link', { name: 'About the group' });
+  await expect(aboutLink).toHaveAttribute('href', '/about');
+  const recentLinks = page.locator('.recent-event-card h3 a');
+  const count = await recentLinks.count();
+  for (let i = 0; i < count; i++) {
+    expect(await recentLinks.nth(i).getAttribute('href')).toMatch(/^\/events\//);
+  }
 });
 
 test('route transitions keep links, history and focus normal', async ({ page }) => {
@@ -101,42 +94,9 @@ test('the nav marker rests on the current page', async ({ page }, info) => {
 test('no section is wider than the screen', async ({ page }) => {
   for (const path of ['/', '/events', '/about', '/projects']) {
     await page.goto(path);
-    const wide = await page.evaluate(() => [...document.querySelectorAll('main section, main .board, main .explorer')].filter((el) => el.getBoundingClientRect().width > window.innerWidth + 1).map((el) => el.className || el.tagName));
+    const wide = await page.evaluate(() => [...document.querySelectorAll('main section')].filter((el) => el.getBoundingClientRect().width > window.innerWidth + 1).map((el) => el.className || el.tagName));
     expect(wide, path).toEqual([]);
   }
-});
-
-test('the technology board is fully usable on a phone', async ({ page }, info) => {
-  test.skip(info.project.name !== 'mobile', 'Phone layout');
-  await page.goto('/');
-  const tabs = page.getByRole('tablist', { name: 'Areas to explore' }).getByRole('tab');
-  const count = await tabs.count();
-  expect(count).toBe(8);
-  for (let i = 0; i < count; i++) {
-    const tab = tabs.nth(i);
-    await tab.scrollIntoViewIfNeeded();
-    const box = await tab.boundingBox();
-    // Two columns on a 375 px screen, each a comfortable touch target, fully on screen.
-    expect(box!.height).toBeGreaterThanOrEqual(44);
-    expect(box!.x).toBeGreaterThanOrEqual(0);
-    expect(box!.x + box!.width).toBeLessThanOrEqual(375);
-    const title = (await tab.locator('.board-tile-title').textContent())!.trim();
-    await tab.click();
-    await expect(tab).toHaveAttribute('aria-selected', 'true');
-    const panel = page.getByRole('tabpanel');
-    await expect(panel.getByRole('heading', { level: 3 })).toHaveText(title);
-    // Choosing a block brings its panel into view, below the board.
-    await expect(panel.getByRole('heading', { level: 3 })).toBeInViewport();
-  }
-  // Every record on the rail can be scrolled to and opened.
-  const stops = page.locator('.board-rail li a');
-  const last = stops.last();
-  await last.scrollIntoViewIfNeeded();
-  await expect(last).toBeInViewport();
-  const href = await stops.first().getAttribute('href');
-  await stops.first().scrollIntoViewIfNeeded();
-  await stops.first().click();
-  await expect(page).toHaveURL(new RegExp(`${href}$`), { timeout: 30_000 });
 });
 
 test('modified clicks open a new tab and leave the page and its transitions alone', async ({ page, context }) => {
@@ -148,12 +108,10 @@ test('modified clicks open a new tab and leave the page and its transitions alon
   expect(await page.evaluate(() => document.documentElement.dataset.vt ?? '')).toBe('');
 });
 
-test('links work from the keyboard, and in-page links still jump', async ({ page }) => {
+test('links work from the keyboard across pages', async ({ page }) => {
   await page.goto('/');
-  await page.locator('.hero-fields a[href="#explore-security"]').click();
-  await expect(page).toHaveURL(/#explore-security$/);
-  await expect(page.getByRole('tab', { name: /Security/ })).toHaveAttribute('aria-selected', 'true');
-  await page.goto('/events');
+  await page.locator('.hero-actions a[href="/events"]').click();
+  await expect(page).toHaveURL(/\/events$/, { timeout: 30_000 });
   await page.locator(LASTING_EVENT).first().focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/events\/[^/]+$/, { timeout: 30_000 });

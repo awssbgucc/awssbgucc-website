@@ -3,7 +3,7 @@ export type FaqItem = { question: string; answer: string };
 export const PUBLIC_FAQS: FaqItem[] = [
   {
     question: 'Who can join AWS SBG UCC?',
-    answer: 'Any student at the University of Cape Coast, across any department or level. You do not need to study Computer Science or have prior cloud experience to join.',
+    answer: 'Any student at the University of Cape Coast, regardless of department or level. You do not need a Computer Science background or prior cloud experience to join.',
   },
   {
     question: 'Does membership or attending events cost anything?',

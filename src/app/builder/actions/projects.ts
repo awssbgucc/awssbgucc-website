@@ -35,6 +35,11 @@ export async function saveMemberProject(id: string | null, _state: FormState, fo
   await db.project.update({ where: { id: existing.id }, data: { ...parsed.data, status } });
   await deleteUnused([existing.imageUrl], [parsed.data.imageUrl]);
   revalidatePath(`/builder/projects/${existing.id}`);
+  revalidatePath('/builder/projects');
+  revalidatePath('/admin/projects');
+  revalidatePath('/admin', 'layout');
+  revalidatePath('/projects');
+  revalidatePath(`/projects/${existing.slug}`);
   return { saved: true };
 }
 
@@ -45,6 +50,9 @@ export async function submitProjectForReview(id: string) {
   if (!project || !project.imageUrl || (project.status !== 'DRAFT' && project.status !== 'REJECTED')) return;
   await db.project.update({ where: { id }, data: { status: 'PENDING' } });
   revalidatePath(`/builder/projects/${id}`);
+  revalidatePath('/builder/projects');
+  revalidatePath('/admin/projects');
+  revalidatePath('/admin', 'layout');
 }
 
 export async function deleteMemberProject(id: string) {
@@ -53,5 +61,11 @@ export async function deleteMemberProject(id: string) {
   if (!project) return;
   await db.project.delete({ where: { id } });
   await deleteUnused([project.imageUrl]);
+  revalidatePath('/builder/projects');
+  revalidatePath('/admin/projects');
+  revalidatePath('/admin', 'layout');
+  revalidatePath('/projects');
+  revalidatePath(`/projects/${project.slug}`);
+  revalidatePath('/builder/community');
   redirect('/builder/projects');
 }

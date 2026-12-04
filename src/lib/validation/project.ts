@@ -32,7 +32,7 @@ export const memberProjectSchema = z.object({
 
 export const adminProjectSchema = z.object(projectFields).extend({
   slug: z.string().trim(),
-  credits: optionalText,
+  credits: z.string().optional().default('').pipe(optionalText),
   featured: checkbox,
   status: z.enum(['DRAFT', 'PENDING', 'APPROVED', 'REJECTED']),
 });

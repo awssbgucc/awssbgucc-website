@@ -4,34 +4,32 @@ test('reduced motion shows every section finished, with no hidden reveals', asyn
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   expect(await page.evaluate(() => document.documentElement.classList.contains('motion-ready'))).toBe(false);
-  const cell = page.locator('.hero-mosaic > .cell').first();
-  expect(await cell.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+  const line = page.locator('.hero-line > span').first();
+  expect(await line.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
   const hidden = await page.locator('[data-reveal]').evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity === '0').length);
   expect(hidden).toBe(0);
   const ring = page.locator('#about .pixel-ring');
   expect(await ring.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
 });
 
-test('the hero shows real photographs and the next session or the latest one', async ({ page }) => {
+test('the hero shows a real campus photograph and the next session or bootcamp bar', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-mosaic img[src*="fcc-lab-bench"]')).toBeVisible();
-  await expect(page.locator('.m-next')).toContainText(/Next session|Most recent session|Sessions/);
+  await expect(page.locator('.hero-frame img[src*="fcc-everyone"]')).toBeVisible();
+  await expect(page.locator('.hero-session-bar')).toContainText(/Next session|Weekly bootcamp/);
 });
 
-test('the discipline explorer works by keyboard and only claims what has run', async ({ page }) => {
+test('the homepage pillars and bootcamp cards render cleanly with readable headings', async ({ page }) => {
   await page.goto('/');
-  const tabs = page.getByRole('tablist', { name: 'Areas to explore' });
-  await tabs.scrollIntoViewIfNeeded();
-  const first = tabs.getByRole('tab').first();
-  await first.focus();
-  await page.keyboard.press('ArrowDown');
-  const second = tabs.getByRole('tab').nth(1);
-  await expect(second).toBeFocused();
-  await expect(second).toHaveAttribute('aria-selected', 'true');
-  await page.keyboard.press('End');
-  const last = tabs.getByRole('tab').last();
-  await expect(last).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('tabpanel')).toContainText('Open to explore');
+  const pillars = page.locator('.pillar-card');
+  await expect(pillars).toHaveCount(4);
+  for (let i = 0; i < 4; i++) {
+    await expect(pillars.nth(i).getByRole('heading', { level: 3 })).toBeVisible();
+  }
+  const beats = page.locator('.beat');
+  await expect(beats).toHaveCount(4);
+  for (let i = 0; i < 4; i++) {
+    await expect(beats.nth(i).locator('strong')).toBeVisible();
+  }
 });
 
 test('mobile menu contains focus, closes on Escape and returns focus', async ({ page }) => {

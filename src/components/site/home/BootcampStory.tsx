@@ -5,10 +5,30 @@ import { Cta } from '../Cta';
 
 // Four real bootcamp photographs illustrating what happens in a typical session and what participants can expect.
 const BEATS: { id: PhotoId; step: string; title: string; text: string }[] = [
-  { id: 'facilitators', step: 'Concepts', title: 'Cloud fundamentals, explained plainly', text: 'Sessions open with core AWS services and exam topics broken down through everyday examples, with no prior cloud background assumed.' },
-  { id: 'website-on-screen', step: 'Hands-on labs', title: 'Deploying real projects on AWS', text: 'Participants move from concepts straight into the AWS console, deploying live web projects such as a Hostel Finder site on Amazon S3.' },
-  { id: 'student-focus', step: 'Troubleshooting', title: 'Working through real errors together', text: 'When configurations or bucket policies fail, facilitators and classmates debug them together until everyone gets their setup working.' },
-  { id: 'kahoot', step: 'Review quizzes', title: 'Checking what stuck with a quiz', text: 'Sessions wrap up with interactive Kahoot quizzes covering recent topics, with AWS swag for top scorers.' },
+  {
+    id: 'facilitators',
+    step: 'Concepts',
+    title: 'Cloud fundamentals, explained plainly',
+    text: 'Sessions open with core AWS services and exam topics broken down through everyday examples.',
+  },
+  {
+    id: 'website-on-screen',
+    step: 'Hands-on labs',
+    title: 'Deploying real projects on AWS',
+    text: 'Participants move straight into the AWS console, deploying live projects like a Hostel Finder site on Amazon S3.',
+  },
+  {
+    id: 'student-focus',
+    step: 'Troubleshooting',
+    title: 'Debugging real errors together',
+    text: 'When bucket policies or configs fail, facilitators and classmates troubleshoot them together until every setup works.',
+  },
+  {
+    id: 'kahoot',
+    step: 'Review quizzes',
+    title: 'Checking what stuck with a quiz',
+    text: 'Each session wraps up with an interactive Kahoot quiz on recent topics, with AWS swag for top scorers.',
+  },
 ];
 
 export function BootcampStory({ recapSlug }: { recapSlug?: string }) {
@@ -29,13 +49,13 @@ export function BootcampStory({ recapSlug }: { recapSlug?: string }) {
           <div className="col-span-full"><dt>Length</dt><dd>12 weeks, from Sat 17 Oct 2026</dd></div>
         </dl>
       </div>
-      <div className="beats" data-reveal="steps" role="region" aria-label="What happens in a bootcamp session" tabIndex={0}>
+      <div className="beats" data-reveal="steps">
         {BEATS.map((beat, index) => {
           const image = photo(beat.id);
           return (
             <figure key={beat.id} className="beat" style={{ '--i': index } as CSSProperties}>
               <div className="beat-photo">
-                <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 40vw, 90vw" />
+                <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 96vw" />
               </div>
               <figcaption>
                 <span className="type-label">{String(index + 1).padStart(2, '0')} / {beat.step}</span>

@@ -21,7 +21,7 @@ export default async function PartnersPage() {
     <>
       <section className="band band-top">
         <Container>
-          <PageIntro label="Working together" title="Partners" intro="The student associations, companies and organisations we collaborate with to support student builders at the University of Cape Coast." />
+          <PageIntro label="Working together" title="Partners" intro="Student associations, tech companies and organisations supporting student builders at the University of Cape Coast." />
           {GROUPS.map(({ type, title }) => {
             const group = partners.filter((partner) => partner.type === type);
             if (group.length === 0) return null;
@@ -38,9 +38,8 @@ export default async function PartnersPage() {
       </section>
       <section className="band band-alt" aria-labelledby="work-title">
         <Container>
-          <SectionHead label="Associations, companies and organisations" title="Work with us" id="work-title" action={<Cta href="/contact?topic=partnership" variant="mint">Contact the team</Cta>}>
-            We collaborate with campus associations, tech companies and external organisations that want to support students learning AWS and cloud
-            computing. Send us a message to discuss a joint session, sponsorship or partnership.
+          <SectionHead label="Campus and industry" title="Work with us" id="work-title" action={<Cta href="/contact?topic=partnership" variant="mint">Contact the team</Cta>}>
+            We collaborate with campus associations, tech companies and organisations to host workshops, guest talks and student build sessions.
           </SectionHead>
         </Container>
       </section>

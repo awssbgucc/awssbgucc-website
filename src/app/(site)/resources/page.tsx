@@ -39,7 +39,7 @@ export default async function ResourcesPage() {
           <PageIntro
             label="Learn and practise"
             title="Resources"
-            intro="Official AWS guides, hands-on workshops and public links from our sessions. Everything listed here is free to access."
+            intro="Free AWS guides, hands-on workshops, exam prep and public links from our campus sessions."
           >
             <dl className="intro-stats">
               <div>
@@ -70,8 +70,8 @@ export default async function ResourcesPage() {
               </div>
             }
           >
-            Slides and lab files from our sessions are in the Builder Portal. Sign in with Google to open the materials from sessions you
-            attended.
+            Slides, starter repositories and bootcamp study packs live in the Builder Portal. Sign in with Google to access materials from sessions
+            you attended.
           </SectionHead>
         </Container>
       </section>

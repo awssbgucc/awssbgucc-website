@@ -30,7 +30,11 @@ export function CertificationBrowser({ items }: { items: PublicCertificationItem
   const [query, setQuery] = useState('');
 
   const availableLevels = LEVEL_ORDER.filter((lvl) => items.some((item) => item.certLevel === lvl));
+  const counts = new Map<CertLevelValue, number>();
+  for (const item of items) counts.set(item.certLevel, (counts.get(item.certLevel) ?? 0) + 1);
+
   const q = query.trim().toLowerCase();
+  const isFiltered = level !== 'ALL' || q.length > 0;
 
   const filtered = items.filter((item) => {
     if (level !== 'ALL' && item.certLevel !== level) return false;
@@ -53,33 +57,59 @@ export function CertificationBrowser({ items }: { items: PublicCertificationItem
   return (
     <div>
       <div className="filter-bar">
-        <div role="group" aria-label="Filter by certification level" className="filter-chips pb-2">
+        <div role="group" aria-label="Filter by certification level" className="filter-chips">
           <button type="button" aria-pressed={level === 'ALL'} onClick={() => setLevel('ALL')} className="filter-chip">
-            All
+            All <span className="filter-chip-count">{items.length}</span>
           </button>
           {availableLevels.map((lvl) => (
             <button key={lvl} type="button" aria-pressed={level === lvl} onClick={() => setLevel(lvl)} className="filter-chip">
-              {CERT_LEVEL_LABEL[lvl]}
+              {CERT_LEVEL_LABEL[lvl]} <span className="filter-chip-count">{counts.get(lvl) ?? 0}</span>
             </button>
           ))}
         </div>
-        <label htmlFor="cert-search" className="sr-only">
-          Search certified members
-        </label>
-        <input
-          id="cert-search"
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search members or certifications"
-          className="search-field"
-        />
+        <div className="search-wrap">
+          <label htmlFor="cert-search" className="sr-only">
+            Search certified members
+          </label>
+          <input
+            id="cert-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search members or certifications"
+            className="search-field"
+          />
+          {q && (
+            <button type="button" onClick={() => setQuery('')} className="search-clear">
+              Clear
+            </button>
+          )}
+        </div>
       </div>
 
       <div aria-live="polite" className="mt-8">
+        {isFiltered && filtered.length > 0 && (
+          <p className="mb-4 type-label text-text-muted">
+            Showing {filtered.length} of {items.length} {items.length === 1 ? 'certification' : 'certifications'}
+          </p>
+        )}
         <div key={`${level}|${q}`} className="list-swap">
           {filtered.length === 0 ? (
-            <p className="py-8 text-text-muted">No certifications match your filters.</p>
+            <div className="py-8">
+              <p className="text-text-muted">No certifications match your filters.</p>
+              {isFiltered && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLevel('ALL');
+                    setQuery('');
+                  }}
+                  className="cta cta-line mt-4"
+                >
+                  Reset filters
+                </button>
+              )}
+            </div>
           ) : (
             <ul className="cert-grid">
               {filtered.map((item) => {

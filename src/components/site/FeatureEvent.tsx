@@ -25,7 +25,7 @@ export function FeatureEvent({ event, now, headingLevel = 2 }: { event: Event; n
         <p className="feature-summary">{event.summary}</p>
         <dl className="fact-grid">
           <div><dt>Date</dt><dd>{formatDate(event.startsAt)}</dd></div>
-          <div><dt>Time, GMT</dt><dd>{formatTimeRange(event.startsAt, event.endsAt)}</dd></div>
+          <div><dt>Time (GMT)</dt><dd>{formatTimeRange(event.startsAt, event.endsAt)}</dd></div>
           <div className="col-span-full"><dt>Where</dt><dd>{event.venue ?? 'Online'}</dd></div>
         </dl>
         <div className="feature-actions">

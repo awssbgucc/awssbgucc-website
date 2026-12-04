@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import '@/styles/portal.css';
 import { Link } from '@/components/site/motion/TransitionLink';
 import { notFound } from 'next/navigation';
 import { ProfileCard } from '@/components/builder/ProfileCard';
 import { ProjectCard } from '@/components/site/ProjectCard';
 import { Badge } from '@/components/ui/Badge';
+import { Container } from '@/components/ui/Container';
 import { ParticipationGrid } from '@/components/ui/ParticipationGrid';
-import { Section } from '@/components/ui/Section';
 import { Stat } from '@/components/ui/Stat';
 import { getPublicProfile } from '@/lib/content/queries';
 import { db } from '@/lib/db';
@@ -34,8 +35,9 @@ export default async function BuilderProfilePage({ params }: Props) {
   ]);
 
   return (
-    <Section>
-      <div className="grid gap-10 lg:grid-cols-12">
+    <section className="band band-top">
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <ProfileCard profile={profile} level={record.level.level} nameIsHeading />
           <div className="mt-6 flex flex-wrap gap-4 text-sm">
@@ -105,6 +107,7 @@ export default async function BuilderProfilePage({ params }: Props) {
         </Link>{' '}
         from the Builder Portal.
       </p>
-    </Section>
+      </Container>
+    </section>
   );
 }

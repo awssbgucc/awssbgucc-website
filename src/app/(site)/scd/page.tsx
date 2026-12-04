@@ -32,7 +32,7 @@ export default async function ScdPage() {
         facts={[
           ['When', s.scdDate ? `${formatDate(s.scdDate)}, ${formatTime(s.scdDate)}` : null],
           ['Where', s.scdVenue],
-          ['Who', 'Students from every department and level'],
+          ['Who', 'All UCC students, any level'],
         ]}
         action={s.scdRegisterUrl ? (
           <>

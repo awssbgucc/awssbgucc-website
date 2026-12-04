@@ -30,7 +30,7 @@ export default async function EventsPage() {
     <>
       <section className="band band-top">
         <Container>
-          <PageIntro label="What we run" title="Events" intro="Online talks with people in the industry, hands-on sessions on campus and training bootcamps. Every event is free, with registration on Meetup.">
+          <PageIntro label="What we run" title="Events" intro="Industry talks, hands-on campus build sessions and our Saturday cloud bootcamp. Every session is free, with RSVPs on Meetup.">
             {events.length > 0 && (
               <dl className="intro-stats">
                 <div><dt>Events run</dt><dd>{past.length}</dd></div>

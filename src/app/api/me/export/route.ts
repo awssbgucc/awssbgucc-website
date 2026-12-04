@@ -10,7 +10,7 @@ export async function GET() {
   const userId = member.user.id;
   if (!(await withinLimit(`export:${userId}`, 10, 60 * 60 * 1000))) return NextResponse.json({ message: 'Try again later.' }, { status: 429 });
 
-  const [checkIns, submissions, projects, ledger, achievements, redemptions, notifications] = await Promise.all([
+  const [checkIns, submissions, projects, ledger, achievements, redemptions, notifications, studyTracks, certifications, projectBookmarks, sessionFeedback] = await Promise.all([
     db.checkIn.findMany({ where: { userId }, select: { createdAt: true, method: true, event: { select: { title: true, startsAt: true } } } }),
     db.submission.findMany({ where: { userId }, include: { challenge: { select: { title: true } }, history: true } }),
     db.project.findMany({ where: { ownerId: userId } }),
@@ -18,6 +18,10 @@ export async function GET() {
     db.memberAchievement.findMany({ where: { userId }, select: { awardedAt: true, achievement: { select: { title: true } } } }),
     db.redemption.findMany({ where: { userId }, select: { createdAt: true, status: true, cost: true, reward: { select: { name: true } } } }),
     db.notification.findMany({ where: { userId }, select: { createdAt: true, title: true, body: true, readAt: true } }),
+    db.studyTrackProgress.findMany({ where: { userId }, select: { trackKey: true, completedIds: true, targetDate: true, updatedAt: true } }),
+    db.memberCertification.findMany({ where: { userId }, select: { certName: true, certCode: true, certLevel: true, credlyUrl: true, earnedAt: true, status: true } }),
+    db.projectBookmark.findMany({ where: { userId }, select: { createdAt: true, project: { select: { slug: true, title: true } } } }),
+    db.sessionFeedback.findMany({ where: { userId }, select: { createdAt: true, rating: true, topicRequest: true, comment: true, event: { select: { title: true } } } }),
   ]);
   // Who referred the member is someone else's id, so it stays out of the file.
   const profile = Object.fromEntries(Object.entries(member.profile).filter(([key]) => key !== 'referredById'));
@@ -32,6 +36,10 @@ export async function GET() {
     achievements,
     redemptions,
     notifications,
+    studyTracks,
+    certifications,
+    projectBookmarks,
+    sessionFeedback,
   };
   return new NextResponse(JSON.stringify(body, null, 2), {
     headers: {

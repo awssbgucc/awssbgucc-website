@@ -36,7 +36,7 @@ export default async function CertificationsPage() {
           <PageIntro
             label="Community milestones"
             title="Certifications"
-            intro="UCC students in our community who hold verified AWS certifications, whether earned through our bootcamp, partner training or independent study. Every entry links to its verified Credly badge."
+            intro="UCC students in our community who hold AWS certifications, linked directly to their Credly badges."
           >
             {items.length > 0 && (
               <dl className="intro-stats">
@@ -54,15 +54,20 @@ export default async function CertificationsPage() {
 
           {items.length === 0 ? (
             <div className="cert-empty" data-reveal="rise">
-              <p className="type-label text-text-muted">Growing directory</p>
-              <h2 className="section-title">No verified listings yet</h2>
-              <p>
-                We are building this directory as certified UCC members share their verified Credly badges with consent. If you are a member of the
-                group and hold an AWS certification, send us your badge link to be listed.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <Cta href="/contact?topic=general" variant="mint">Share your certification</Cta>
-                <Cta href="/resources" variant="line">Exam prep resources</Cta>
+              <div className="contact-panel-steps" aria-hidden="true">
+                <span /><span /><span /><span />
+              </div>
+              <div className="cert-empty-body">
+                <p className="type-label text-text-muted">Growing directory</p>
+                <h2 className="section-title">No listings yet</h2>
+                <p>
+                  We are building this directory as certified UCC members share their Credly badge links. If you are a member and hold an AWS
+                  certification, send us your badge link to be listed.
+                </p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Cta href="/contact?topic=general" variant="mint">Share your certification</Cta>
+                  <Cta href="/resources" variant="line">Exam prep resources</Cta>
+                </div>
               </div>
             </div>
           ) : (

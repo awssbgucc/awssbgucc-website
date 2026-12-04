@@ -1,3 +1,4 @@
+import { Trophy } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -40,23 +41,30 @@ export default async function ChallengePage({ params }: Props) {
 
   return (
     <>
-      <Link href="/builder/challenges" className="type-label inline-flex min-h-11 items-center text-text-muted hover:text-text-strong">
+      <Link href="/builder/challenges" className="type-label inline-flex min-h-10 items-center text-text-muted hover:text-text-strong">
         All challenges
       </Link>
-      <h1 className="type-section mt-2 max-w-[24ch]">{challenge.title}</h1>
-      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-display text-sm text-text-muted">
-        <span>Opens {formatDate(challenge.startsAt)}</span>
-        <span>
-          Closes {formatDate(challenge.endsAt)}, {formatTime(challenge.endsAt)}
-        </span>
-        <span className="text-lime">
-          On approval: +{xp} XP, +{credits} credits
-        </span>
+
+      <div className="portal-hero-card mt-2 p-5 sm:p-7">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge tone={open ? 'cyan' : 'neutral'}>{open ? 'Open' : now < challenge.startsAt ? 'Upcoming' : 'Closed'}</Badge>
+          {submission && <StatusBadge status={submission.status} />}
+          <span className="font-display text-xs text-lime">
+            +{xp} XP · +{credits} credits on approval
+          </span>
+        </div>
+        <h1 className="type-section mt-3 max-w-[26ch] text-text-strong">{challenge.title}</h1>
+        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 font-display text-xs text-text-muted sm:text-sm">
+          <span>Opens {formatDate(challenge.startsAt)}</span>
+          <span>
+            Closes {formatDate(challenge.endsAt)}, {formatTime(challenge.endsAt)}
+          </span>
+        </div>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_360px]">
         <div className="flex min-w-0 flex-col gap-6">
-          <Panel title="Brief">
+          <Panel tone="purple" title="Brief">
             <Markdown>{challenge.brief}</Markdown>
           </Panel>
           <Panel title="Requirements">
@@ -79,9 +87,9 @@ export default async function ChallengePage({ params }: Props) {
         </div>
 
         <div className="flex min-w-0 flex-col gap-6">
-          <Panel title="Your submission" action={submission ? <StatusBadge status={submission.status} /> : undefined}>
+          <Panel tone="mint" title="Your submission" action={submission ? <StatusBadge status={submission.status} /> : undefined}>
             {submission?.feedback && (
-              <div className="mb-5 rounded-sm border border-border-strong p-4">
+              <div className="mb-5 rounded-sm border border-border-strong bg-bg p-4">
                 <p className="type-label text-text-muted">Reviewer feedback</p>
                 <p className="mt-2 text-sm whitespace-pre-line text-text-strong">{submission.feedback}</p>
                 {submission.score !== null && (
@@ -92,7 +100,7 @@ export default async function ChallengePage({ params }: Props) {
               </div>
             )}
             {editable ? (
-              <AdminForm action={submitChallenge.bind(null, challenge.id)} submitLabel={submission ? 'Update submission' : 'Submit'}>
+              <AdminForm framed={false} action={submitChallenge.bind(null, challenge.id)} submitLabel={submission ? 'Update submission' : 'Submit'}>
                 <TextField name="repoUrl" label="GitHub repository" defaultValue={submission?.repoUrl} help="Public repository with a README explaining what you built." />
                 <TextField name="demoUrl" label="Live link" defaultValue={submission?.demoUrl} help="Optional." />
                 <TextArea name="notes" label="Notes for the reviewer" defaultValue={submission?.notes} help="Optional. Share what you tried, any trade-offs or what you would improve next." />
@@ -140,7 +148,7 @@ export default async function ChallengePage({ params }: Props) {
           )}
 
           {challenge.leaderboardEnabled && (
-            <Panel title="Leaderboard">
+            <Panel title="Leaderboard" action={<Trophy size={16} aria-hidden className="text-lime" />}>
               {board.length === 0 ? (
                 <p className="text-sm text-text-muted">Approved submissions are ranked here by reviewer score, with earlier approvals breaking ties.</p>
               ) : (

@@ -35,11 +35,11 @@ function Count({ value }: { value: number }) {
 export function SidebarNav({ unread }: { unread: number }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Builder portal" className="mt-8 flex flex-col gap-6">
+    <nav aria-label="Builder portal" className="mt-6 flex flex-col gap-5">
       {NAV_GROUPS.map((group) => (
         <div key={group.title}>
-          <p className="type-label px-3 text-text-muted">{group.title}</p>
-          <ul className="mt-2">
+          <p className="type-label px-3 text-[11px] text-text-muted">{group.title}</p>
+          <ul className="mt-1.5 flex flex-col gap-0.5">
             {group.items.map(({ href, label, icon }) => {
               const Icon = ICONS[icon];
               const active = isActive(pathname, href);
@@ -48,10 +48,14 @@ export function SidebarNav({ unread }: { unread: number }) {
                   <Link
                     href={href}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex min-h-10 items-center gap-3 rounded-sm px-3 text-sm font-medium transition-colors duration-150 ease-brand ${active ? 'bg-card-raised text-text-strong' : 'text-text-muted hover:bg-card hover:text-text-strong'}`}
+                    className={`flex min-h-10 items-center gap-3 rounded-sm border-l-2 px-3 text-sm font-medium transition-colors duration-150 ease-brand ${
+                      active
+                        ? 'border-lime bg-card-raised text-text-strong'
+                        : 'border-transparent text-text-muted hover:bg-card hover:text-text-strong'
+                    }`}
                   >
                     <Icon aria-hidden size={16} className={active ? 'text-lime' : ''} />
-                    {label}
+                    <span className="truncate">{label}</span>
                     {icon === 'notifications' && <Count value={unread} />}
                   </Link>
                 </li>
@@ -86,14 +90,19 @@ export function MobileNav({ unread, footer }: { unread: number; footer: ReactNod
 
   return (
     <>
-      <nav aria-label="Builder portal" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <nav aria-label="Builder portal" className="fixed inset-x-0 bottom-0 z-40 border-t border-border-strong bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
         <ul className="grid grid-cols-5">
           {primary.map(({ href, label, icon }) => {
             const Icon = ICONS[icon];
             const active = isActive(pathname, href);
             return (
               <li key={href}>
-                <Link href={href} aria-current={active ? 'page' : undefined} className={`flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-medium ${active ? 'text-text-strong' : 'text-text-muted'}`}>
+                <Link
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-medium ${active ? 'text-text-strong' : 'text-text-muted'}`}
+                >
+                  {active && <span aria-hidden className="absolute top-0 h-0.5 w-8 rounded-full bg-lime" />}
                   <Icon aria-hidden size={18} className={active ? 'text-lime' : ''} />
                   {label}
                 </Link>
@@ -108,6 +117,7 @@ export function MobileNav({ unread, footer }: { unread: number; footer: ReactNod
               onClick={() => setOpen(!open)}
               className={`relative flex min-h-14 w-full flex-col items-center justify-center gap-1 text-[11px] font-medium ${moreActive || open ? 'text-text-strong' : 'text-text-muted'}`}
             >
+              {(moreActive || open) && <span aria-hidden className="absolute top-0 h-0.5 w-8 rounded-full bg-lime" />}
               {open ? <X aria-hidden size={18} /> : <MoreHorizontal aria-hidden size={18} className={moreActive ? 'text-lime' : ''} />}
               More
               {unread > 0 && <span aria-hidden className="absolute top-2.5 right-[calc(50%-14px)] size-2 rounded-full bg-lime" />}
@@ -116,23 +126,45 @@ export function MobileNav({ unread, footer }: { unread: number; footer: ReactNod
           </li>
         </ul>
       </nav>
+
       {open && (
-        <div id="builder-more" role="dialog" aria-modal="true" aria-label="More pages" className="view-in fixed inset-x-0 top-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-30 flex flex-col justify-between overflow-y-auto bg-bg p-6 lg:hidden">
-          <ul>
-            {rest.map(({ href, label, icon }) => {
-              const Icon = ICONS[icon];
-              return (
-                <li key={href} className="border-b border-border">
-                  <Link href={href} aria-current={isActive(pathname, href) ? 'page' : undefined} className="flex min-h-14 items-center gap-3 text-base font-medium">
-                    <Icon aria-hidden size={18} className="text-text-muted" />
-                    {label}
-                    {icon === 'notifications' && <Count value={unread} />}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-8">{footer}</div>
+        <div className="fixed inset-x-0 top-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-30 flex flex-col justify-end bg-overlay backdrop-blur-xs lg:hidden" onClick={() => setOpen(false)}>
+          <div
+            id="builder-more"
+            role="dialog"
+            aria-modal="true"
+            aria-label="More pages"
+            onClick={(e) => e.stopPropagation()}
+            className="portal-sheet max-h-[82dvh] overflow-y-auto rounded-t-xl border-t border-border-strong bg-bg px-5 pt-3 pb-6"
+          >
+            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-border-strong" aria-hidden="true" />
+            <div className="mb-3 flex items-center justify-between">
+              <p className="type-label text-text-muted">Portal pages</p>
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="inline-flex size-9 items-center justify-center rounded-sm border border-border-strong text-text-muted hover:text-text-strong">
+                <X size={16} aria-hidden />
+              </button>
+            </div>
+            <ul className="grid grid-cols-2 gap-2.5">
+              {rest.map(({ href, label, icon }) => {
+                const Icon = ICONS[icon];
+                const active = isActive(pathname, href);
+                return (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex min-h-14 items-center gap-2.5 rounded-md border px-3 py-2.5 text-sm font-medium transition-colors ${active ? 'border-lime bg-lime/10 text-text-strong' : 'border-border-strong bg-card text-text-strong hover:bg-card-raised'}`}
+                    >
+                      <Icon aria-hidden size={17} className={active ? 'text-lime' : 'text-text-muted'} />
+                      <span className="min-w-0 truncate">{label}</span>
+                      {icon === 'notifications' && <Count value={unread} />}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-6 border-t border-border pt-5">{footer}</div>
+          </div>
         </div>
       )}
     </>

@@ -64,9 +64,9 @@ export async function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Logo size="large" />
-            <p>Online talks with people in the industry, training bootcamps and hands-on sessions on campus. Free, and open to students in every department.</p>
+            <p>Hands-on labs, certification bootcamps, industry talks and student projects across cloud, software and AI at UCC. Free and open to all students.</p>
             <div className="footer-meta">
-              <p className="font-display text-xs text-text-muted">5.10 N  1.25 W / Cape Coast, Ghana</p>
+              <p className="font-display text-xs text-text-muted">University of Cape Coast, Ghana</p>
               <a href={`mailto:${s.email}`} className="footer-email">{s.email}</a>
             </div>
             <ul className="footer-socials" aria-label="Social links">

@@ -23,10 +23,12 @@ export function EventBrowser({ upcoming, past, empty }: { upcoming: Item[]; past
   const [query, setQuery] = useState('');
   const all = useMemo(() => [...upcoming, ...past], [upcoming, past]);
   const usedTags = TAGS.filter((t) => t.value === 'ALL' || all.some((item) => item.event.tag === t.value));
+  const pool = when === 'upcoming' ? upcoming : past;
+  const q = query.trim().toLowerCase();
+  const isFiltered = tag !== 'ALL' || q.length > 0;
 
-  const list = (when === 'upcoming' ? upcoming : past).filter(({ event }) => {
+  const list = pool.filter(({ event }) => {
     if (tag !== 'ALL' && event.tag !== tag) return false;
-    const q = query.trim().toLowerCase();
     return !q || `${event.title} ${event.summary} ${event.venue ?? ''}`.toLowerCase().includes(q);
   });
 
@@ -43,11 +45,23 @@ export function EventBrowser({ upcoming, past, empty }: { upcoming: Item[]; past
           {tab('upcoming', 'Upcoming', upcoming.length)}
           {tab('past', 'Past', past.length)}
         </div>
-        {all.length > 4 && (
-          <>
+        {all.length > 0 && (
+          <div className="search-wrap">
             <label htmlFor="event-search" className="sr-only">Search events</label>
-            <input id="event-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search events" className="search-field" />
-          </>
+            <input
+              id="event-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search events"
+              className="search-field"
+            />
+            {q && (
+              <button type="button" onClick={() => setQuery('')} className="search-clear">
+                Clear
+              </button>
+            )}
+          </div>
         )}
       </div>
       {usedTags.length > 2 && (
@@ -60,13 +74,32 @@ export function EventBrowser({ upcoming, past, empty }: { upcoming: Item[]; past
         </div>
       )}
       <div aria-live="polite" className="mt-6">
+        {isFiltered && list.length > 0 && (
+          <p className="mb-3 type-label text-text-muted">
+            Showing {list.length} of {pool.length} {pool.length === 1 ? 'event' : 'events'}
+          </p>
+        )}
         <div key={`${when}|${tag}|${query}`} className="list-swap">
           {list.length > 0 ? (
             list.map((item) => <EventRow key={item.event.id} event={item.event} attendance={when === 'past' ? item.attendance : undefined} recapSlug={item.recapSlug} />)
-          ) : when === 'upcoming' && tag === 'ALL' && !query ? (
-            <div className="py-8">{empty}</div>
+          ) : when === 'upcoming' && !isFiltered ? (
+            <div className="py-6">{empty}</div>
           ) : (
-            <p className="py-8 text-text-muted">No events match your filters.</p>
+            <div className="py-8">
+              <p className="text-text-muted">No events match your filters.</p>
+              {isFiltered && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTag('ALL');
+                    setQuery('');
+                  }}
+                  className="cta cta-line mt-4"
+                >
+                  Reset filters
+                </button>
+              )}
+            </div>
           )}
         </div>
       </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Section } from '@/components/ui/Section';
+import { PageIntro } from '@/components/site/PageIntro';
+import { Container } from '@/components/ui/Container';
 import { getSiteSettings } from '@/lib/content/queries';
 import { AWS_EVENT_TERMS_URL } from '@/lib/site';
 
@@ -18,34 +19,38 @@ const RULES = [
 export default async function CodeOfConductPage() {
   const { email } = await getSiteSettings();
   return (
-    <Section>
-      <div className="max-w-[68ch]">
-        <h1 className="type-section">Code of conduct</h1>
-        <p className="mt-4 text-text-muted">For everyone at our sessions and in the Builder Portal.</p>
-        <dl className="mt-10 border-t border-border">
-          {RULES.map(([title, body]) => (
-            <div key={title} className="grid gap-2 border-b border-border py-5 sm:grid-cols-[200px_1fr] sm:gap-8">
-              <dt className="font-semibold text-text-strong">{title}</dt>
-              <dd className="text-text-muted">
-                {body}
-                {title === 'Follow the event terms' && (
-                  <>
-                    {' '}
-                    <a href={AWS_EVENT_TERMS_URL} className="underline underline-offset-4">
-                      Read them
-                    </a>
-                    .
-                  </>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <h2 className="mt-10 text-lg font-semibold text-text-strong">If something goes wrong</h2>
-        <p className="mt-3 text-text-muted">
-          Tell any member of the core team, or email {email}. The team can remove submissions, check-ins or rewards, and suspend accounts when needed. Every moderation action is logged.
-        </p>
-      </div>
-    </Section>
+    <section className="band band-top">
+      <Container>
+        <PageIntro label="Community standards" title="Code of conduct" intro="Shared expectations for everyone at our sessions and inside the Builder Portal." />
+        <div className="policy-content">
+          <dl className="policy-list">
+            {RULES.map(([title, body]) => (
+              <div key={title} className="policy-row">
+                <dt>{title}</dt>
+                <dd>
+                  {body}
+                  {title === 'Follow the event terms' && (
+                    <>
+                      {' '}
+                      <a href={AWS_EVENT_TERMS_URL}>Read them</a>.
+                    </>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="policy-note">
+            <h2>If something goes wrong</h2>
+            <p>
+              Tell any member of the core team, or email{' '}
+              <a href={`mailto:${email}`} className="text-text-strong underline underline-offset-4">
+                {email}
+              </a>
+              . The team can remove submissions, check-ins or rewards, and suspend accounts when needed. Every moderation action is logged.
+            </p>
+          </div>
+        </div>
+      </Container>
+    </section>
   );
 }

@@ -63,4 +63,7 @@ export const profileSchema = z.object({
   visibility,
   showOnLeaderboards: checkbox,
   allowIndexing: checkbox,
+  openToCollaborate: checkbox,
+  collabFocus: short(60, 'the study focus'),
+  collabNote: short(160, 'the collaboration note'),
 });

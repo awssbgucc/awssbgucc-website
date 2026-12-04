@@ -250,7 +250,7 @@ test.describe('surfaces that stay dark, and the phone menu', () => {
     const page = await context.newPage();
     await page.goto('/');
     const names = await page.evaluate(() => document.getAnimations().map((a) => (a as CSSAnimation).animationName));
-    expect(names).toContain('cursor-blink');
+    expect(names).toContain('line-rise');
     await context.close();
   });
 });

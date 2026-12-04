@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Section } from '@/components/ui/Section';
+import { PageIntro } from '@/components/site/PageIntro';
+import { Container } from '@/components/ui/Container';
 import { getSiteSettings } from '@/lib/content/queries';
 
 export const metadata: Metadata = { title: 'Privacy notice' };
@@ -70,21 +71,26 @@ const SECTIONS: { title: string; body: string[] }[] = [
 export default async function PrivacyPage() {
   const { email } = await getSiteSettings();
   return (
-    <Section>
-      <div className="max-w-[68ch]">
-        <h1 className="type-section">Privacy notice</h1>
-        <p className="mt-4 text-text-muted">For the public site and the Builder Portal. Send any questions to {email}.</p>
-        {SECTIONS.map((section) => (
-          <section key={section.title} className="mt-10">
-            <h2 className="text-lg font-semibold text-text-strong">{section.title}</h2>
-            {section.body.map((paragraph) => (
-              <p key={paragraph} className="mt-3 text-text-muted">
-                {paragraph}
-              </p>
+    <section className="band band-top">
+      <Container>
+        <PageIntro
+          label="Data and privacy"
+          title="Privacy notice"
+          intro={`How data is handled across the public site and the Builder Portal. Send any questions to ${email}.`}
+        />
+        <div className="policy-content">
+          <div className="policy-sections">
+            {SECTIONS.map((section) => (
+              <section key={section.title} className="policy-section">
+                <h2>{section.title}</h2>
+                {section.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </section>
             ))}
-          </section>
-        ))}
-      </div>
-    </Section>
+          </div>
+        </div>
+      </Container>
+    </section>
   );
 }

@@ -571,16 +571,19 @@ body {
 }
 
 /* Shared identity across portal and admin: the four programme colours as one stepped strip along the top of the rail. */
-.portal-rail {
-  position: relative;
-}
+@layer components {
+  .portal-rail {
+    position: relative;
+    scrollbar-width: thin;
+  }
 
-.portal-rail::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  background: linear-gradient(90deg, var(--color-sbg-purple) 0 25%, var(--color-sbg-blue) 25% 50%, var(--color-sbg-magenta) 50% 75%, var(--color-sbg-mint) 75%);
+  .portal-rail::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-sbg-purple) 0 25%, var(--color-sbg-blue) 25% 50%, var(--color-sbg-magenta) 50% 75%, var(--color-sbg-mint) 75%);
+  }
 }
 
 /* The projector check-in view stays dark on a light admin page; on the dark theme it has no background of its own.

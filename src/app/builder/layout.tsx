@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import '@/styles/portal.css';
 
 // Every portal page is personal, so none is indexed or cached.
 export const metadata: Metadata = {

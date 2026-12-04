@@ -5,7 +5,7 @@ import type { Project } from '@/generated/prisma/client';
 
 export function MemberProjectForm({ project }: { project?: Project }) {
   return (
-    <AdminForm action={saveMemberProject.bind(null, project?.id ?? null)} submitLabel={project ? 'Save changes' : 'Create draft'}>
+    <AdminForm framed={false} action={saveMemberProject.bind(null, project?.id ?? null)} submitLabel={project ? 'Save changes' : 'Create draft'}>
       <TextField name="title" label="Title" defaultValue={project?.title} />
       <TextArea name="summary" label="Summary" defaultValue={project?.summary} help="One or two sentences (up to 200 characters)." />
       <TextField name="stack" label="Built with" defaultValue={project?.stack.join(', ')} help="Separate with commas, for example: Amazon S3, AWS Lambda, Next.js." />

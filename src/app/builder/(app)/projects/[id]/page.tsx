@@ -30,39 +30,47 @@ export default async function EditProjectPage({ params }: Props) {
 
   return (
     <>
-      <Link href="/builder/projects" className="type-label inline-flex min-h-11 items-center text-text-muted hover:text-text-strong">
+      <Link href="/builder/projects" className="type-label inline-flex min-h-10 items-center text-text-muted hover:text-text-strong">
         Your projects
       </Link>
-      <div className="mt-2 mb-8 flex flex-wrap items-center gap-3">
-        <h1 className="type-section">{project.title}</h1>
+      <div className="mt-2 mb-8 flex flex-wrap items-center gap-3 border-b border-border pb-6">
+        <h1 className="type-section text-text-strong">{project.title}</h1>
         <StatusBadge status={project.status} />
       </div>
-      <div className="grid gap-10 lg:grid-cols-[1fr_300px]">
-        <MemberProjectForm project={project} />
+      <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+        <Panel tone="blue">
+          <MemberProjectForm project={project} />
+        </Panel>
         <div className="flex flex-col gap-6">
-          <Panel title="Status">
+          <Panel tone="mint" title="Status">
             <p className="text-sm text-text-muted">{STATUS_HELP[project.status]}</p>
             {project.reviewNote && (
-              <p className="mt-3 rounded-sm border border-border-strong p-3 text-sm text-text-strong">
+              <p className="mt-3 rounded-sm border border-border-strong bg-bg p-3 text-sm text-text-strong">
                 <span className="type-label block text-text-muted">Reviewer note</span>
                 {project.reviewNote}
               </p>
             )}
             {canSubmit && (
               <form action={submitProjectForReview.bind(null, project.id)} className="mt-4">
-                <button type="submit" disabled={!project.imageUrl} className="inline-flex min-h-11 items-center rounded-sm bg-primary px-5 text-sm font-medium text-on-primary hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50">
+                <button
+                  type="submit"
+                  disabled={!project.imageUrl}
+                  className="inline-flex min-h-11 items-center rounded-sm bg-primary px-5 text-sm font-medium text-on-primary hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                >
                   Submit for review
                 </button>
                 {!project.imageUrl && <p className="mt-2 text-xs text-text-muted">Upload an image before submitting.</p>}
               </form>
             )}
             {project.status === 'APPROVED' && (
-              <Link href={`/projects/${project.slug}`} className="mt-3 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">
+              <Link href={`/projects/${project.slug}`} className="mt-3 inline-flex min-h-10 items-center text-sm font-medium underline underline-offset-4">
                 View public page
               </Link>
             )}
           </Panel>
-          <ProjectGuidance />
+          <Panel title="Review checklist">
+            <ProjectGuidance />
+          </Panel>
           <div className="border-t border-border pt-4">
             <ConfirmAction action={deleteMemberProject.bind(null, project.id)} label="Delete project" question="This permanently removes the project from your account and the public site." />
           </div>

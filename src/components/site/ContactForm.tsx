@@ -53,28 +53,15 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
     if (isContactTopic(param)) setTopic(param);
   }, []);
 
-  const orgPlaceholder =
-    topic === 'partnership'
-      ? 'Company, organisation, student association or department'
-      : topic === 'sponsorship'
-        ? 'Company or organisation name'
-        : 'Company, club or department (optional)';
-
-  const subjectPlaceholder =
-    topic === 'partnership'
-      ? 'For example, Co-hosting a cloud workshop or partnering on a bootcamp'
-      : topic === 'speaking'
-        ? 'For example, Guest talk on cloud security or DevOps'
-        : topic === 'sponsorship'
-          ? 'For example, Supporting a campus build session'
-          : 'Short summary of your message (optional)';
+  const activeTopic = CONTACT_TOPICS.find((item) => item.value === topic) ?? CONTACT_TOPICS[0];
+  const showOrg = topic !== 'general';
 
   const mailtoHref = (() => {
     const mailSubject = subject.trim() ? `[${topicLabel(topic)}] ${subject.trim()}` : `[${topicLabel(topic)}] Message from ${name.trim() || 'website visitor'}`;
     const bodyLines = [
       `Topic: ${topicLabel(topic)}`,
       name.trim() ? `Name: ${name.trim()}` : null,
-      organisation.trim() ? `Organisation: ${organisation.trim()}` : null,
+      showOrg && organisation.trim() ? `Organisation: ${organisation.trim()}` : null,
       '',
       message.trim(),
     ].filter((line): line is string => line !== null);
@@ -91,7 +78,15 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ topic, name, email, organisation, subject, message, website }),
+        body: JSON.stringify({
+          topic,
+          name,
+          email,
+          organisation: showOrg ? organisation : '',
+          subject,
+          message,
+          website,
+        }),
       });
       const data = (await response.json().catch(() => ({ ok: false }))) as ApiResponse;
 
@@ -145,7 +140,7 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
           </div>
           <h2 className="section-title mt-4">Thanks for reaching out</h2>
           <p className="mt-4 max-w-[50ch] text-text-muted">
-            Your message has been delivered to the core team inbox. We will reply to <span className="font-medium text-text-strong">{sentTo}</span> as soon as we can.
+            Your message has been delivered to the core team inbox. We will reply to <span className="font-medium text-text-strong">{sentTo}</span> soon.
           </p>
           <div className="mt-8">
             <button type="button" onClick={reset} className="cta cta-line">
@@ -155,21 +150,13 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate className="contact-form">
-          <div className="contact-form-head">
-            <p className="type-label text-lime">Send a message</p>
-            <h2 className="contact-form-title">Write to the core team</h2>
-            <p className="text-sm text-text-muted">
-              Choose a topic below and tell us what you have in mind. Messages go straight to the core team inbox.
-            </p>
-          </div>
-
           <fieldset className="contact-fieldset">
             <legend className="type-label text-text-muted">Topic</legend>
-            <div className="contact-topics">
+            <div className="contact-topic-pills">
               {CONTACT_TOPICS.map((item) => {
                 const selected = topic === item.value;
                 return (
-                  <label key={item.value} className={`contact-topic ${selected ? 'is-selected' : ''}`}>
+                  <label key={item.value} className={`contact-topic-pill ${selected ? 'is-selected' : ''}`}>
                     <input
                       type="radio"
                       name="topic"
@@ -178,15 +165,13 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
                       onChange={() => setTopic(item.value)}
                       className="sr-only"
                     />
-                    <span className="contact-topic-top">
-                      <span className={`swatch swatch-${item.tone}`} aria-hidden="true" />
-                      <span className="contact-topic-label">{item.label}</span>
-                    </span>
-                    <span className="contact-topic-note">{item.note}</span>
+                    <span className={`swatch swatch-${item.tone}`} aria-hidden="true" />
+                    <span>{item.label}</span>
                   </label>
                 );
               })}
             </div>
+            <p className="contact-topic-hint">{activeTopic.note}</p>
             {errors.topic && (
               <p className="contact-error" role="alert">
                 {errors.topic}
@@ -246,30 +231,32 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
             </div>
           </div>
 
-          <div className="contact-row">
-            <div className="contact-field">
-              <label htmlFor="contact-org" className="type-label">
-                Company, club or department <span className="contact-opt">(optional)</span>
-              </label>
-              <input
-                id="contact-org"
-                name="organisation"
-                type="text"
-                autoComplete="organization"
-                maxLength={120}
-                value={organisation}
-                onChange={(e) => setOrganisation(e.target.value)}
-                placeholder={orgPlaceholder}
-                aria-invalid={!!errors.organisation}
-                aria-describedby={errors.organisation ? 'contact-org-error' : undefined}
-                className="contact-input"
-              />
-              {errors.organisation && (
-                <p id="contact-org-error" className="contact-error">
-                  {errors.organisation}
-                </p>
-              )}
-            </div>
+          <div className={showOrg ? 'contact-row' : 'grid'}>
+            {showOrg && (
+              <div className="contact-field">
+                <label htmlFor="contact-org" className="type-label">
+                  Organisation <span className="contact-opt">(optional)</span>
+                </label>
+                <input
+                  id="contact-org"
+                  name="organisation"
+                  type="text"
+                  autoComplete="organization"
+                  maxLength={120}
+                  value={organisation}
+                  onChange={(e) => setOrganisation(e.target.value)}
+                  placeholder="e.g. Computer Science Society"
+                  aria-invalid={!!errors.organisation}
+                  aria-describedby={errors.organisation ? 'contact-org-error' : undefined}
+                  className="contact-input"
+                />
+                {errors.organisation && (
+                  <p id="contact-org-error" className="contact-error">
+                    {errors.organisation}
+                  </p>
+                )}
+              </div>
+            )}
 
             <div className="contact-field">
               <label htmlFor="contact-subject" className="type-label">
@@ -282,7 +269,7 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
                 maxLength={140}
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder={subjectPlaceholder}
+                placeholder="Short summary (optional)"
                 aria-invalid={!!errors.subject}
                 aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
                 className="contact-input"
@@ -308,11 +295,11 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
               id="contact-message"
               name="message"
               required
-              rows={6}
+              rows={5}
               maxLength={MAX_MESSAGE}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Tell us about your company, organisation or question, along with any preferred dates or details."
+              placeholder="Share your question or idea, plus any preferred dates."
               aria-invalid={!!errors.message}
               aria-describedby={errors.message ? 'contact-message-error' : undefined}
               className="contact-input contact-textarea"
@@ -347,7 +334,6 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
               <span>{status === 'sending' ? 'Sending message' : 'Send message'}</span>
               <ArrowRight size={17} className="cta-arrow-icon" aria-hidden />
             </button>
-            <p className="text-xs text-text-muted">We reply to the email address you enter above.</p>
           </div>
         </form>
       )}

@@ -24,7 +24,10 @@ export default async function AttendancePage({ params, searchParams }: Props) {
   const { display } = await searchParams;
   const event = await db.event.findUnique({
     where: { id },
-    include: { checkIns: { orderBy: { createdAt: 'asc' }, include: { user: { select: { email: true, profile: { select: { displayName: true, handle: true } } } } } } },
+    include: {
+      checkIns: { orderBy: { createdAt: 'asc' }, include: { user: { select: { email: true, profile: { select: { displayName: true, handle: true } } } } } },
+      feedback: { orderBy: { createdAt: 'desc' }, include: { user: { select: { email: true, profile: { select: { displayName: true, handle: true } } } } } },
+    },
   });
   if (!event) notFound();
   const now = new Date();
@@ -156,6 +159,50 @@ export default async function AttendancePage({ params, searchParams }: Props) {
                     <td className={TD}>
                       <ToggleButton action={removeAttendee.bind(null, event.id, c.userId)} label="Remove" />
                     </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableWrap>
+        )}
+      </section>
+
+      <section className="mt-10">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold">
+            Session feedback <span className="font-display text-text-muted">({event.feedback.length})</span>
+          </h2>
+          {event.feedback.length > 0 && (
+            <span className="font-display text-sm text-lime">
+              Average {(event.feedback.reduce((sum, item) => sum + item.rating, 0) / event.feedback.length).toFixed(1)} / 5
+            </span>
+          )}
+        </div>
+        {event.feedback.length === 0 ? (
+          <p className="text-text-muted">No attendee feedback submitted yet.</p>
+        ) : (
+          <TableWrap>
+            <table className={TABLE}>
+              <thead>
+                <tr>
+                  <th className={TH}>Member</th>
+                  <th className={TH}>Rating</th>
+                  <th className={TH}>Requested topic</th>
+                  <th className={TH}>Comment</th>
+                </tr>
+              </thead>
+              <tbody>
+                {event.feedback.map((item) => (
+                  <tr key={item.id}>
+                    <td className={TD}>
+                      <Link href={`/admin/members/${item.userId}`} className={LINK}>
+                        {item.user.profile?.displayName ?? item.user.email}
+                      </Link>
+                      <span className="block font-display text-xs text-text-muted">@{item.user.profile?.handle}</span>
+                    </td>
+                    <td className={`${TD} font-display text-sm font-medium text-lime`}>{item.rating} / 5</td>
+                    <td className={TD}>{item.topicRequest ?? 'None'}</td>
+                    <td className={TD}>{item.comment ?? 'None'}</td>
                   </tr>
                 ))}
               </tbody>

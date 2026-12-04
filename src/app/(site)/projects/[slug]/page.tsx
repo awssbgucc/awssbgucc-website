@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </header>
         {project.imageUrl && (
-          <div className="project-hero-shot" data-reveal="mask" data-vt-dest="art">
+          <div className="project-hero-shot" data-vt-dest="art">
             <Image src={project.imageUrl} alt={`${project.title}, screenshot or architecture`} fill priority sizes="(min-width: 1280px) 1280px, 100vw" />
           </div>
         )}

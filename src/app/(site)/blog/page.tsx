@@ -43,7 +43,7 @@ export default async function BlogPage() {
           <PageIntro
             label="Recaps and notes"
             title="Writing"
-            intro="What happened at our talks and bootcamp sessions: who spoke, what we built, and what went wrong on the way."
+            intro="Session recaps, lab walkthroughs and community notes from what we have built together at UCC."
           >
             {posts.length > 0 && (
               <dl className="intro-stats">

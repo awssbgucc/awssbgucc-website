@@ -75,7 +75,7 @@ export function PostDetail({
       </header>
 
       {post.coverImage && (
-        <div className="reading-cover" data-reveal="mask" data-vt-dest="art">
+        <div className="reading-cover" data-vt-dest="art">
           <Image
             src={post.coverImage}
             alt=""

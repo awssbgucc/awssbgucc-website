@@ -17,47 +17,12 @@
   --build: steps(6, end);
 }
 
-/* ---------- Hero: pixel to picture ---------- */
-.pixel-reveal { position: absolute; inset: 0; pointer-events: none; }
-.pixel-level { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; opacity: 0; }
-.cell-photo figcaption { z-index: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  /* Each layer is shown only while its animation runs (fill backwards covers the delay), coarsest on top.
-     Brand colours first, then the photo's own colours at 8 and 16 cells across, then the photograph. */
-  .pixel-level { animation: pixel-hold steps(1, end) backwards; animation-delay: 0ms; }
-  .pixel-level-0 { z-index: 3; animation-duration: calc(var(--px-delay) + 520ms); }
-  .pixel-level-1 { z-index: 2; animation-duration: calc(var(--px-delay) + 760ms); }
-  .pixel-level-2 { z-index: 1; animation-duration: calc(var(--px-delay) + 980ms); }
-}
-@keyframes pixel-hold { from, to { opacity: 1; } }
-
-/* ---------- Hero: build field and cursor ---------- */
-.build-field {
-  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.95), rgb(0 0 0 / 0.5) 70%, transparent);
-}
+/* ---------- Hero: cursor ---------- */
 .hero-cursor { display: inline-block; width: 0.42em; height: 0.78em; margin-left: 0.08em; vertical-align: -0.04em; background: var(--color-sbg-mint); }
 @media (prefers-reduced-motion: no-preference) {
   .hero-cursor { animation: cursor-blink 1060ms steps(1, end) 1300ms 3; }
 }
 @keyframes cursor-blink { 50% { opacity: 0; } }
-
-/* Leaving the hero: the photo cells drift at different rates, so the grid gains depth as it scrolls away.
-   Scroll-driven where supported; elsewhere nothing moves. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-    .hero-mosaic .cell-photo > img {
-      animation: photo-settle 1400ms var(--ease-brand) both, cell-drift linear both;
-      animation-delay: calc(var(--i) * 85ms + 260ms), 0ms;
-      animation-timeline: auto, view();
-      animation-range: normal, exit 0% exit 100%;
-    }
-    .m-main { --drift: -6%; }
-    .m-portrait { --drift: -14%; }
-    .m-detail { --drift: -22%; }
-  }
-}
-@keyframes cell-drift { to { translate: 0 var(--drift, -8%); } }
 
 /* ---------- Route transitions ---------- */
 /* The header stays put while the page under it changes. */
@@ -264,7 +229,7 @@ html[data-vt-phase='new'] [data-vt-dest='art'][data-reveal] > * { clip-path: non
 .edition-hero .max-w-\[1200px\] { position: relative; }
 .edition-label { color: var(--ed-accent); }
 .edition-layout { display: grid; gap: 40px; margin-top: 20px; }
-.edition-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 6vw, 76px); line-height: 1; letter-spacing: -0.055em; color: var(--color-text-strong); text-wrap: balance; }
+.edition-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 5.4vw, 68px); line-height: 1.04; letter-spacing: -0.03em; color: var(--color-text-strong); text-wrap: balance; }
 .edition-facts { display: grid; gap: 1px; margin-top: 28px; background: var(--color-border-strong); border: 1px solid var(--color-border-strong); }
 .edition-facts > div { padding: 14px 16px; background: var(--color-bg); }
 .edition-facts dt { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); }
@@ -313,7 +278,7 @@ html[data-vt-phase='new'] [data-vt-dest='art'][data-reveal] > * { clip-path: non
 
 .edition-speakers { display: grid; gap: 28px 20px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .edition-speaker-block { display: flex; align-items: flex-end; aspect-ratio: 1; padding: 14px; font-family: var(--font-display); font-size: 48px; letter-spacing: -0.06em; line-height: 1; }
-.edition-speaker-name { margin-top: 14px; font-family: var(--font-display); font-size: 19px; letter-spacing: -0.03em; color: var(--color-text-strong); }
+.edition-speaker-name { margin-top: 14px; font-family: var(--font-sans); font-weight: 600; font-size: 18px; letter-spacing: -0.015em; color: var(--color-text-strong); }
 .edition-speaker-role { margin-top: 4px; font-size: 14px; color: var(--color-text-muted); }
 .edition-split { display: grid; gap: 48px; }
 .edition-venue { font-size: 20px; color: var(--color-text-strong); margin-bottom: 12px; }

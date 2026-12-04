@@ -79,7 +79,6 @@ export function PhotoReel({ photos, label }: { photos: ReelPhoto[]; label: strin
             <span className="type-label text-lime" aria-live="polite">
               {String(activeIndex + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
             </span>
-            <span className="reel-hint">Use arrows or swipe horizontally, or select any photo to enlarge</span>
           </div>
           {photos.length > 1 && (
             <div className="reel-controls">

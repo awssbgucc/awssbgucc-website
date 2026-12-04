@@ -15,7 +15,7 @@ export default function NotFound() {
             <h1 className="page-title">Page not found</h1>
             <p className="page-lead">This page does not exist, or it may have moved.</p>
             <div className="flex flex-wrap gap-4">
-              <Cta href="/">Back to the home page</Cta>
+              <Cta href="/" variant="mint">Back to the home page</Cta>
               <Cta href="/events" variant="line">Browse events</Cta>
             </div>
           </div>

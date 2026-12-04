@@ -10,7 +10,6 @@ import { Link } from '@/components/site/motion/TransitionLink';
 import { PixelMap } from '@/components/site/PixelMap';
 import { SectionHead } from '@/components/site/SectionHead';
 import { TAG_LABEL, TAG_TONE } from '@/components/site/tone';
-import { DISCIPLINES, STATUS_LABEL } from '@/lib/content/disciplines';
 import { PUBLIC_FAQS } from '@/lib/content/faqs';
 import { getEvents, getPosts, getSiteSettings } from '@/lib/content/queries';
 import { photo, type PhotoId } from '@/lib/content/media';
@@ -19,14 +18,14 @@ import { formatDate } from '@/lib/format';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'A student-led community at the University of Cape Coast, part of the AWS Student Builder Groups program. Open to every department.',
+  description: 'A student-led community at the University of Cape Coast in the AWS Student Builder Groups program. Open to all UCC students.',
 };
 
 const FORMATS = [
-  { title: 'Online talks', text: 'Evening sessions on Google Meet with people working in the industry, on getting started, DevOps, certifications and careers.' },
-  { title: 'Training bootcamps', text: 'Structured programmes that pair a certification syllabus with practical work on AWS. The first, Zero to Cloud Practitioner, runs with CITSA.' },
-  { title: 'Hands-on sessions', text: 'In-person sessions on campus where members build, test and troubleshoot on AWS, with facilitators beside them.' },
-  { title: 'Projects', text: 'Members share what they build, at a session or on their own, through the Builder Portal, which also holds session materials.' },
+  { title: 'Online talks', text: 'Evening sessions on Google Meet with engineers and cloud practitioners covering careers, DevOps and real-world systems.' },
+  { title: 'Training bootcamps', text: 'Structured study tracks pairing certification prep with practical labs, starting with Zero to Cloud Practitioner with CITSA.' },
+  { title: 'Hands-on build sessions', text: 'In-person labs on campus where students deploy real projects on AWS and debug issues side by side with facilitators.' },
+  { title: 'Member projects', text: 'Students share what they build, from session labs or personal ideas, in the showcase through the Builder Portal.' },
 ];
 
 // The bootcamp is a programme, not an event record (Joel, 11 Nov 2026), so its milestones are listed here by hand.
@@ -72,8 +71,6 @@ export default async function AboutPage() {
       href: !m.postSlug ? '/events#bootcamp' : recapSlugs.has(m.postSlug) ? `/blog/${m.postSlug}` : null,
     })),
   ].sort((a, b) => a.at.getTime() - b.at.getTime());
-  const covered = DISCIPLINES.filter((d) => d.status === 'covered');
-  const open = DISCIPLINES.filter((d) => d.status !== 'covered');
 
   return (
     <>
@@ -82,21 +79,24 @@ export default async function AboutPage() {
           <PageIntro
             label="Who we are"
             title="About"
-            intro="Students at the University of Cape Coast who learn cloud computing, software development, AI and more by building things together, and who try to make the first step easier for whoever comes next."
+            intro="Students at the University of Cape Coast learning and building together with AWS cloud, software and AI tools."
           />
           <div className="about-split">
             <div className="about-text" data-reveal="rise">
-              <h2 className="section-title">Why the group exists</h2>
+              <h2 className="section-title">Who we are</h2>
               <p>
-                Cloud computing, software and AI are often treated as Computer Science subjects, but they sit behind services in finance, health,
-                education, agriculture and research. We started the group so that students from any department can learn how these technologies
-                work and build with them, whether or not they have written code before.
+                AWS Student Builder Groups (formerly AWS Cloud Clubs) are student-led campus communities focused on hands-on building. At UCC, we
+                bring students together to explore cloud computing, software development and AI through practical labs, workshops and collaborative
+                projects that go beyond classroom lectures.
               </p>
-              {first && (
+              {first ? (
                 <p>
-                  Since launching on {formatDate(first.startsAt)}, we have run {past.length} {past.length === 1 ? 'event' : 'events'} and started
-                  the Zero to Cloud Practitioner bootcamp. Most of that work has been cloud fundamentals, career guidance and getting websites online.
+                  Membership is free and open to any UCC student, regardless of department or prior experience. Since launching on{' '}
+                  {formatDate(first.startsAt)}, we have run {past.length} {past.length === 1 ? 'event' : 'events'} and started the 12-week Zero to
+                  Cloud Practitioner bootcamp with CITSA.
                 </p>
+              ) : (
+                <p>Membership is free and open to any UCC student, regardless of department or prior experience.</p>
               )}
               <blockquote className="about-quote">
                 <p>You don&apos;t have to know everything before you start. What matters is your willingness to learn, practise, collaborate, and keep building.</p>
@@ -105,7 +105,7 @@ export default async function AboutPage() {
             </div>
             <figure className="about-photo" data-reveal="mask">
               <Image src={lead.src} alt={lead.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" />
-              <figcaption>Facilitators at the bootcamp. Sat 31 Oct 2026</figcaption>
+              <figcaption data-theme="dark">Facilitators at the bootcamp. Sat 31 Oct 2026</figcaption>
             </figure>
           </div>
         </Container>
@@ -123,34 +123,6 @@ export default async function AboutPage() {
               </li>
             ))}
           </ol>
-        </Container>
-      </section>
-
-      <section className="band" aria-labelledby="areas-title">
-        <Container>
-          <SectionHead label="Beyond certifications" title="What members explore" id="areas-title">
-            The talks and the bootcamp focus on AWS. The group is for anyone who wants to build, whether that is software, data, security or AI.
-          </SectionHead>
-          <div className="area-groups" data-reveal="rise">
-            {[
-              { label: STATUS_LABEL.covered, items: covered },
-              { label: 'Not covered yet', items: open },
-            ].map((group) => (
-              <div key={group.label}>
-                <h3 className="type-label text-text-muted">{group.label}</h3>
-                <ul className="area-list">
-                  {group.items.map((d) => (
-                    <li key={d.id}>
-                      <Link href={`/#explore-${d.id}`}>
-                        <span className={`swatch swatch-${d.tone}`} aria-hidden="true" />
-                        {d.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
         </Container>
       </section>
 
@@ -201,8 +173,8 @@ export default async function AboutPage() {
               <Image src="/brand/sbg-chip-purple.svg" alt="" width={56} height={56} unoptimized />
               <h2 id="programme-title" className="section-title">Part of a global program, run by UCC students</h2>
               <p>
-                AWS Student Builder Groups give members access to hands-on learning, technical events and AWS resources. The group at UCC is run
-                independently by students. It is not operated by AWS or by the university.
+                AWS Student Builder Groups connect campus communities worldwide to hands-on learning, technical events, AWS Skill Builder courses
+                and the AWS Builder Center. Our group at UCC is run independently by students, not operated by AWS or the university.
               </p>
               <div className="flex flex-wrap gap-6">
                 <Cta href={s.meetupUrl} variant="mint">Join on Meetup</Cta>

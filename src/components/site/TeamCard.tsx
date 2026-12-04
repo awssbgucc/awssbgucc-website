@@ -24,20 +24,22 @@ export function TeamCard({ person }: { person: TeamMember }) {
           <span className="team-initials" aria-hidden="true">{initials(person.name)}</span>
         )}
       </div>
-      <p className="type-label team-role"><span className={`swatch swatch-${tone}`} aria-hidden="true" />{person.role}</p>
-      <h3>{person.name}</h3>
-      {(person.programme || person.level) && <p className="text-sm text-text-muted">{[person.programme, person.level].filter(Boolean).join(', ')}</p>}
-      {links.length > 0 && (
-        <ul className="team-socials" aria-label={`${person.name} social links`}>
-          {links.map(({ kind, href, label }) => (
-            <li key={kind}>
-              <a href={href} aria-label={label} title={label} target="_blank" rel="noopener noreferrer" className="team-social-link">
-                <SocialIcon kind={kind} size={16} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+      <div className="team-person-body">
+        <p className="type-label team-role"><span className={`swatch swatch-${tone}`} aria-hidden="true" />{person.role}</p>
+        <h3>{person.name}</h3>
+        {(person.programme || person.level) && <p className="mt-1 text-sm text-text-muted">{[person.programme, person.level].filter(Boolean).join(', ')}</p>}
+        {links.length > 0 && (
+          <ul className="team-socials" aria-label={`${person.name} social links`}>
+            {links.map(({ kind, href, label }) => (
+              <li key={kind}>
+                <a href={href} aria-label={label} title={label} target="_blank" rel="noopener noreferrer" className="team-social-link">
+                  <SocialIcon kind={kind} size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </article>
   );
 }

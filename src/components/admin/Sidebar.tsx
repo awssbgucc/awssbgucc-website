@@ -7,9 +7,10 @@ import { SidebarNav, type NavGroup } from './SidebarNav';
 import { SignOutButton } from './SignOutButton';
 
 export async function Sidebar({ role, email }: { role: Role; email: string }) {
-  const [pendingSubmissions, pendingProjects, pendingRedemptions, openPrivacy, activeSubscribers] = await Promise.all([
+  const [pendingSubmissions, pendingProjects, draftCerts, pendingRedemptions, openPrivacy, activeSubscribers] = await Promise.all([
     db.submission.count({ where: { status: 'PENDING' } }),
     db.project.count({ where: { status: 'PENDING' } }),
+    db.memberCertification.count({ where: { status: 'DRAFT' } }),
     role === 'ADMIN' ? db.redemption.count({ where: { status: 'PENDING' } }) : Promise.resolve(0),
     role === 'ADMIN' ? db.privacyRequest.count({ where: { status: 'OPEN' } }) : Promise.resolve(0),
     db.newsletterSubscriber.count({ where: { status: 'SUBSCRIBED' } }),
@@ -28,7 +29,7 @@ export async function Sidebar({ role, email }: { role: Role; email: string }) {
         { href: '/admin/announcements', label: 'Announcements', icon: 'megaphone' },
         { href: '/admin/team', label: 'Team', icon: 'users' },
         { href: '/admin/partners', label: 'Partners', icon: 'handshake' },
-        { href: '/admin/certifications', label: 'Certifications', icon: 'award' },
+        { href: '/admin/certifications', label: 'Certifications', icon: 'award', badge: draftCerts, badgeTone: 'purple' },
         { href: '/admin/scd', label: 'Community Day', icon: 'sparkles' },
       ],
     },
@@ -65,7 +66,7 @@ export async function Sidebar({ role, email }: { role: Role; email: string }) {
   const initial = email.trim().charAt(0).toUpperCase() || 'A';
 
   return (
-    <aside className="portal-rail border-b border-border bg-bg p-4 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-68 lg:shrink-0 lg:flex-col lg:overflow-y-auto lg:border-r lg:border-b-0 lg:p-5">
+    <aside className="portal-rail overscroll-contain border-b border-border bg-bg p-4 lg:sticky lg:top-0 lg:self-start lg:flex lg:h-dvh lg:w-68 lg:shrink-0 lg:flex-col lg:overflow-y-auto lg:border-r lg:border-b-0 lg:p-5">
       <SidebarNav
         groups={groups}
         footer={
