@@ -61,6 +61,10 @@ export default async function ContactPage() {
                   <span>Member FAQs</span>
                   <ArrowUpRight size={15} aria-hidden />
                 </Link>
+                <Link href="/team#volunteer-teams" className="contact-quick-link">
+                  <span>Join a volunteer team</span>
+                  <ArrowUpRight size={15} aria-hidden />
+                </Link>
               </div>
             </div>
 

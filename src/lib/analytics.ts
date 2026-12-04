@@ -4,7 +4,7 @@ import { db } from '@/lib/db';
 import { clientIp } from '@/lib/http';
 
 export type AnalyticsDevice = 'desktop' | 'mobile' | 'tablet';
-export type ServerAnalyticsEventType = 'newsletter_subscribe' | 'contact_submit';
+export type ServerAnalyticsEventType = 'newsletter_subscribe' | 'contact_submit' | 'volunteer_apply';
 
 export const analyticsPayloadSchema = z.object({
   eventType: z.enum(['pageview', 'cta_click']),

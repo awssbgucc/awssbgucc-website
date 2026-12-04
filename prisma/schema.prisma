@@ -843,3 +843,41 @@ model SessionFeedback {
   @@index([eventId])
   @@index([userId])
 }
+
+enum VolunteerStatus {
+  NEW
+  REVIEWED
+  ACCEPTED
+  ARCHIVED
+}
+
+model VolunteerTeam {
+  id           String                 @id @default(cuid())
+  slug         String                 @unique
+  name         String
+  leadRole     String?
+  summary      String
+  open         Boolean                @default(true)
+  order        Int                    @default(0)
+  updatedBy    String?
+  updatedAt    DateTime               @updatedAt
+  applications VolunteerApplication[]
+}
+
+model VolunteerApplication {
+  id        String          @id @default(cuid())
+  teamId    String
+  team      VolunteerTeam   @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  name      String
+  email     String
+  programme String?
+  level     String?
+  phone     String?
+  note      String
+  status    VolunteerStatus @default(NEW)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@index([teamId, createdAt])
+  @@index([status])
+}

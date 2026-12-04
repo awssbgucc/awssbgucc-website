@@ -8,6 +8,7 @@ import { requireRole } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { deleteUnused, imageError } from '@/lib/uploads/s3';
 import { teamSchema } from '@/lib/validation/team';
+import { VOLUNTEER_STATUS_VALUES, volunteerSlugify, volunteerTeamCreateSchema, type VolunteerStatusValue } from '@/lib/validation/volunteer';
 
 export async function saveMember(id: string | null, _state: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireRole();
@@ -46,4 +47,65 @@ export async function deleteMember(id: string) {
   const member = await db.teamMember.delete({ where: { id } });
   await deleteUnused([member.photoUrl]);
   redirect('/admin/team');
+}
+
+export async function toggleVolunteerTeam(id: string, open: boolean) {
+  const admin = await requireRole();
+  await db.volunteerTeam.update({ where: { id }, data: { open, updatedBy: admin.email } });
+  revalidatePath('/team');
+  revalidatePath('/admin/team');
+}
+
+export async function createVolunteerTeam(_state: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireRole();
+  const raw = {
+    name: String(formData.get('name') ?? ''),
+    leadRole: String(formData.get('leadRole') ?? ''),
+    summary: String(formData.get('summary') ?? ''),
+    open: formData.get('open') === 'on',
+  };
+  const parsed = volunteerTeamCreateSchema.safeParse(raw);
+  if (!parsed.success) {
+    const errors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) {
+      const key = String(issue.path[0] ?? 'name');
+      if (!errors[key]) errors[key] = issue.message;
+    }
+    return { errors, message: 'Check the highlighted fields.', values: { name: raw.name, leadRole: raw.leadRole, summary: raw.summary } };
+  }
+
+  const base = volunteerSlugify(parsed.data.name) || 'student-team';
+  const existing = await db.volunteerTeam.findUnique({ where: { slug: base }, select: { id: true } });
+  const slug = existing ? `${base}-${Date.now().toString(36)}` : base;
+  const last = await db.volunteerTeam.aggregate({ _max: { order: true } });
+
+  await db.volunteerTeam.create({
+    data: {
+      slug,
+      name: parsed.data.name,
+      leadRole: parsed.data.leadRole,
+      summary: parsed.data.summary,
+      open: parsed.data.open,
+      order: (last._max.order ?? 0) + 1,
+      updatedBy: admin.email,
+    },
+  });
+
+  revalidatePath('/team');
+  revalidatePath('/admin/team');
+  return { saved: true };
+}
+
+export async function deleteVolunteerTeam(id: string) {
+  await requireRole();
+  await db.volunteerTeam.delete({ where: { id } });
+  revalidatePath('/team');
+  revalidatePath('/admin/team');
+}
+
+export async function updateVolunteerApplicationStatus(id: string, status: VolunteerStatusValue) {
+  await requireRole();
+  if (!VOLUNTEER_STATUS_VALUES.includes(status)) return;
+  await db.volunteerApplication.update({ where: { id }, data: { status } });
+  revalidatePath('/admin/team');
 }

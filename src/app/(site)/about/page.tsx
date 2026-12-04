@@ -5,14 +5,14 @@ import { Container } from '@/components/ui/Container';
 import { Cta } from '@/components/site/Cta';
 import { FaqList } from '@/components/site/FaqList';
 import { PageIntro } from '@/components/site/PageIntro';
-import { PhotoWall } from '@/components/site/PhotoWall';
+import { PhotoWall, type WallPhoto } from '@/components/site/PhotoWall';
 import { Link } from '@/components/site/motion/TransitionLink';
 import { PixelMap } from '@/components/site/PixelMap';
 import { SectionHead } from '@/components/site/SectionHead';
 import { TAG_LABEL, TAG_TONE } from '@/components/site/tone';
 import { PUBLIC_FAQS } from '@/lib/content/faqs';
 import { getEvents, getPosts, getSiteSettings } from '@/lib/content/queries';
-import { photo, type PhotoId } from '@/lib/content/media';
+import { eventPhoto, photo, type EventPhotoId, type PhotoId } from '@/lib/content/media';
 import { pastEvents } from '@/lib/content/selectors';
 import { formatDate } from '@/lib/format';
 
@@ -34,14 +34,26 @@ const BOOTCAMP_MILESTONES = [
   { at: new Date('2026-10-31T16:30:00Z'), title: 'Bootcamp week 3: a first website on Amazon S3', text: 'Every participant deployed a Hostel Finder website, working through bucket policy errors on the way.', postSlug: 'first-website-on-amazon-s3' },
 ];
 
-// Bootcamp photographs not used on the home page. Dates come from the photo filenames.
-const GALLERY: { id: PhotoId; caption: string; shape: string }[] = [
-  { id: 'helping', caption: 'Helping a classmate along the bench. Sat 24 Oct 2026', shape: 'tall' },
-  { id: 'room-working', caption: 'Week 3 at LT5. Sat 31 Oct 2026', shape: 'wide' },
-  { id: 'smile-portrait', caption: 'Week 2 of the bootcamp. Sat 24 Oct 2026', shape: 'square' },
-  { id: 'prize', caption: 'AWS swag for the quiz podium. Sat 31 Oct 2026', shape: 'square' },
-  { id: 'concentrating', caption: 'Heads down in week 3. Sat 31 Oct 2026', shape: 'wide' },
-  { id: 'front-of-room', caption: 'Following along from the front bench. Sat 24 Oct 2026', shape: 'square' },
+type GalleryEntry =
+  | { source: 'event'; id: EventPhotoId; caption: string; shape: WallPhoto['shape']; group: string; groupLabel: string }
+  | { source: 'community'; id: PhotoId; caption: string; shape: WallPhoto['shape']; group: string; groupLabel: string };
+
+const GALLERY: GalleryEntry[] = [
+  { source: 'event', id: 'fcc-lab-bench', caption: 'Working through the hands-on build along the lab bench. Sat 14 Nov 2026', shape: 'wide', group: 'fcc', groupLabel: 'From Code to Cloud, Nov 14' },
+  { source: 'event', id: 'fcc-team-holding-banner', caption: 'Core team with the Student Builder Group banner. Sat 14 Nov 2026', shape: 'tall', group: 'fcc', groupLabel: 'From Code to Cloud, Nov 14' },
+  { source: 'event', id: 'fcc-at-the-title-slide', caption: 'Opening the From Code to Cloud session. Sat 14 Nov 2026', shape: 'square', group: 'fcc', groupLabel: 'From Code to Cloud, Nov 14' },
+  { source: 'event', id: 'fcc-laptops-along-bench', caption: 'Deploying student portfolios during the lab. Sat 14 Nov 2026', shape: 'square', group: 'fcc', groupLabel: 'From Code to Cloud, Nov 14' },
+  { source: 'event', id: 'fcc-three-at-screen', caption: 'Facilitators debugging live alongside students. Sat 14 Nov 2026', shape: 'square', group: 'fcc', groupLabel: 'From Code to Cloud, Nov 14' },
+  { source: 'event', id: 'fcc-working-together', caption: 'Two students pairing on their first deployment. Sat 14 Nov 2026', shape: 'square', group: 'fcc', groupLabel: 'From Code to Cloud, Nov 14' },
+  { source: 'event', id: 'fcc-pointing-it-out', caption: 'Walking through AWS console steps together. Sat 14 Nov 2026', shape: 'square', group: 'fcc', groupLabel: 'From Code to Cloud, Nov 14' },
+  { source: 'event', id: 'fcc-team-four-banner', caption: 'Organising team after From Code to Cloud. Sat 14 Nov 2026', shape: 'wide', group: 'fcc', groupLabel: 'From Code to Cloud, Nov 14' },
+  { source: 'event', id: 'fcc-speaking', caption: 'Leading the session at the Computer Lab. Sat 14 Nov 2026', shape: 'square', group: 'fcc', groupLabel: 'From Code to Cloud, Nov 14' },
+  { source: 'community', id: 'helping', caption: 'Helping a classmate along the bench. Sat 24 Oct 2026', shape: 'tall', group: 'bootcamp', groupLabel: 'Bootcamp, Oct 2026' },
+  { source: 'community', id: 'room-working', caption: 'Week 3 at LT5. Sat 31 Oct 2026', shape: 'wide', group: 'bootcamp', groupLabel: 'Bootcamp, Oct 2026' },
+  { source: 'community', id: 'smile-portrait', caption: 'Week 2 of the bootcamp. Sat 24 Oct 2026', shape: 'square', group: 'bootcamp', groupLabel: 'Bootcamp, Oct 2026' },
+  { source: 'community', id: 'prize', caption: 'AWS swag for the quiz podium. Sat 31 Oct 2026', shape: 'square', group: 'bootcamp', groupLabel: 'Bootcamp, Oct 2026' },
+  { source: 'community', id: 'concentrating', caption: 'Heads down in week 3. Sat 31 Oct 2026', shape: 'wide', group: 'bootcamp', groupLabel: 'Bootcamp, Oct 2026' },
+  { source: 'community', id: 'front-of-room', caption: 'Following along from the front bench. Sat 24 Oct 2026', shape: 'square', group: 'bootcamp', groupLabel: 'Bootcamp, Oct 2026' },
 ];
 
 export default async function AboutPage() {
@@ -50,7 +62,18 @@ export default async function AboutPage() {
   const past = pastEvents(events, now);
   const first = past[past.length - 1];
   const recapSlugs = new Set(posts.filter((p) => !p.externalUrl).map((p) => p.slug));
-  const lead = photo('facilitators');
+  const lead = eventPhoto('fcc-everyone');
+  const galleryPhotos: WallPhoto[] = GALLERY.map((item) => {
+    const asset = item.source === 'event' ? eventPhoto(item.id) : photo(item.id);
+    return {
+      src: asset.src,
+      alt: asset.alt,
+      caption: item.caption,
+      shape: item.shape,
+      group: item.group,
+      groupLabel: item.groupLabel,
+    };
+  });
   const milestones = [
     ...past.map((event) => ({
       key: event.id,
@@ -104,8 +127,7 @@ export default async function AboutPage() {
               </blockquote>
             </div>
             <figure className="about-photo" data-reveal="mask">
-              <Image src={lead.src} alt={lead.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" />
-              <figcaption data-theme="dark">Facilitators at the bootcamp. Sat 31 Oct 2026</figcaption>
+              <Image src={lead.src} alt={lead.alt} fill priority sizes="(min-width: 1024px) 46vw, 100vw" style={{ objectPosition: '50% 52%' }} />
             </figure>
           </div>
         </Container>
@@ -151,11 +173,15 @@ export default async function AboutPage() {
 
       <section className="band" aria-labelledby="gallery-title">
         <Container>
-          <SectionHead label="Zero to Cloud Practitioner" title="Inside the bootcamp" id="gallery-title" />
-          <PhotoWall
-            label="Bootcamp photographs"
-            photos={GALLERY.map((item) => ({ ...photo(item.id), caption: item.caption, shape: item.shape }))}
-          />
+          <SectionHead
+            label="Gallery"
+            title="Moments from our sessions"
+            id="gallery-title"
+            action={<Cta href="/events/from-code-to-cloud" variant="arrow">All build day photos</Cta>}
+          >
+            Photos from our hands-on campus build days and study sessions. Click any photo to view it full screen.
+          </SectionHead>
+          <PhotoWall label="Community session photographs" photos={galleryPhotos} />
         </Container>
       </section>
 

@@ -23,7 +23,7 @@ const PARTNER_CALL = [
     num: '01',
     tone: 'mint',
     title: 'Campus associations and clubs',
-    text: 'Co-host a workshop, study track or lab for students in your department or club, like our Saturday bootcamp with CITSA.',
+    text: 'Co-host a workshop, study track or lab for students in your department or club.',
   },
   {
     num: '02',
@@ -66,9 +66,9 @@ export default async function HomePage() {
   const now = new Date();
   const next = upcomingEvents(events, now)[0];
   const past = pastEvents(events, now);
-  const recent = past.slice(0, 3);
+  const recent = past;
   const sitePosts = posts.filter((p) => !p.externalUrl);
-  const recaps = new Map(sitePosts.map((p) => [p.id, p.slug]));
+  const recaps = Object.fromEntries(sitePosts.map((p) => [p.id, p.slug]));
   const weekThree = sitePosts.find((p) => p.slug === 'first-website-on-amazon-s3');
   const first = [...events].sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime())[0];
   const buildDay = past.find((e) => e.slug === 'from-code-to-cloud');

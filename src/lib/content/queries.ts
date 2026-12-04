@@ -22,6 +22,10 @@ export const getEvent = cache((slug: string) => db.event.findFirst({ where: { sl
 
 export const getTeam = cache(() => db.teamMember.findMany({ where: { active: true }, orderBy: { order: 'asc' } }));
 
+export const getVolunteerTeams = cache(() =>
+  db.volunteerTeam.findMany({ orderBy: [{ order: 'asc' }, { name: 'asc' }] }),
+);
+
 export const getPartners = cache(() => db.partner.findMany({ where: { status: 'PUBLISHED' }, orderBy: { order: 'asc' } }));
 
 export const getCertifications = cache(() =>

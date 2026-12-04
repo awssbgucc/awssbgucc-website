@@ -39,17 +39,14 @@ export const teamMembers = [
   member(6, 'Rhoda Korantemaa', 'Operations and Documentation Lead', 'EVENTS'),
 ];
 
-function partner(order: number, name: string, status: 'DRAFT' | 'PUBLISHED') {
-  return { id: `seed-partner-${order}`, name, type: 'CAMPUS' as const, order, status };
-}
-
-// TODO(joel): logos and links for every partner.
-export const partners = [
-  partner(1, 'CITSA', 'PUBLISHED'),
-  partner(2, 'AmaliTech Coding Club', 'PUBLISHED'),
-  // TODO(joel): CANSSAG full name and logo
-  partner(3, 'CANSSAG', 'DRAFT'),
-];
+// Confirmed partners are added from the admin dashboard once agreements are finalised.
+export const partners: {
+  id: string;
+  name: string;
+  type: 'CAMPUS' | 'SPONSOR' | 'COMMUNITY';
+  order: number;
+  status: 'DRAFT' | 'PUBLISHED';
+}[] = [];
 
 // Builder portal configuration. These are rules, not content, and the core team can change them in the dashboard.
 // TODO(joel): review the XP and credit values before launch.
@@ -101,6 +98,45 @@ export const rewards = [
 function swag(slug: string, name: string, category: string, unitLabel: string, receivedTotal: number, lowStockThreshold: number, notes: string | null = null) {
   return { id: `seed-swag-${slug}`, slug, name, category, unitLabel, quantity: 0, receivedTotal, lowStockThreshold, notes };
 }
+
+export const volunteerTeams = [
+  {
+    id: 'seed-vteam-media',
+    slug: 'media-and-photography',
+    name: 'Media and Photography',
+    leadRole: 'Marketing and Communications',
+    summary: 'Capture photos and short clips at campus sessions, edit event recaps and help archive community moments.',
+    open: true,
+    order: 1,
+  },
+  {
+    id: 'seed-vteam-publicity',
+    slug: 'publicity-and-communications',
+    name: 'Publicity and Communications',
+    leadRole: 'Marketing and Communications',
+    summary: 'Design session graphics, write clear event updates and help share sessions across campus channels.',
+    open: true,
+    order: 2,
+  },
+  {
+    id: 'seed-vteam-technical',
+    slug: 'technical-and-lab-support',
+    name: 'Technical and Lab Support',
+    leadRole: 'Technical Lead',
+    summary: 'Test workshop steps before sessions and help fellow students debug labs during hands-on build days.',
+    open: true,
+    order: 3,
+  },
+  {
+    id: 'seed-vteam-events',
+    slug: 'events-and-operations',
+    name: 'Events and Operations',
+    leadRole: 'Events Director',
+    summary: 'Support venue setup, check-in desks, seating and smooth logistics on event days.',
+    open: false,
+    order: 4,
+  },
+];
 
 export const swagItems = [
   swag('cotton-twill-cap-black', 'Cotton Twill Cap - Black', 'Apparel', 'pcs', 13, 3, 'AWS swag orders: 5 + 4 + 4 (20 pts each)'),

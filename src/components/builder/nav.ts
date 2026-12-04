@@ -1,6 +1,6 @@
 export type NavItem = { href: string; label: string; icon: IconName };
 
-export type IconName = 'home' | 'sessions' | 'checkin' | 'challenges' | 'projects' | 'progress' | 'rewards' | 'community' | 'notifications' | 'profile';
+export type IconName = 'home' | 'sessions' | 'checkin' | 'challenges' | 'lab' | 'projects' | 'progress' | 'rewards' | 'community' | 'notifications' | 'profile';
 
 export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   {
@@ -10,6 +10,7 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       { href: '/builder/sessions', label: 'Sessions', icon: 'sessions' },
       { href: '/builder/check-in', label: 'Check in', icon: 'checkin' },
       { href: '/builder/challenges', label: 'Challenges', icon: 'challenges' },
+      { href: '/builder/lab', label: 'Cloud lab', icon: 'lab' },
       { href: '/builder/projects', label: 'Projects', icon: 'projects' },
     ],
   },

@@ -1,6 +1,6 @@
 'use client';
 
-import { Bell, CalendarDays, FolderGit2, Gift, Home, MoreHorizontal, QrCode, TrendingUp, Trophy, User, Users, X, type LucideIcon } from 'lucide-react';
+import { Bell, CalendarDays, FolderGit2, Gift, Home, MoreHorizontal, QrCode, Terminal, TrendingUp, Trophy, User, Users, X, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -11,6 +11,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   sessions: CalendarDays,
   checkin: QrCode,
   challenges: Trophy,
+  lab: Terminal,
   projects: FolderGit2,
   progress: TrendingUp,
   rewards: Gift,

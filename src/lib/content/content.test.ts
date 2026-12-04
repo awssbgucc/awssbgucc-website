@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { adminUsers, partners as seedPartners, siteSettings as seedSettings, swagItems, teamMembers } from '../../../prisma/seed-data';
+import { adminUsers, partners as seedPartners, siteSettings as seedSettings, swagItems, teamMembers, volunteerTeams } from '../../../prisma/seed-data';
 import { findCopyIssues } from '@/lib/copy-rules';
 import { countdown, dateParts, formatDate, formatTime, formatTimeRange } from '@/lib/format';
 import { externalLabel, homeStats, initials, pastEvents, upcomingEvents } from './selectors';
@@ -91,11 +91,11 @@ describe('seed data', () => {
     expect(seedSettings.scdPageEnabled).toBe(false);
     expect(seedSettings.uccCrestApproved).toBe(false);
     expect(teamMembers.every((person) => !person.active)).toBe(true);
-    expect(seedPartners.find((p) => p.name === 'CANSSAG')?.status).toBe('DRAFT');
+    expect(seedPartners).toEqual([]);
   });
 
   it('passes the copy rules', () => {
-    expect(findCopyIssues(JSON.stringify({ teamMembers, seedPartners, seedSettings, swagItems }))).toEqual([]);
+    expect(findCopyIssues(JSON.stringify({ teamMembers, seedPartners, seedSettings, swagItems, volunteerTeams }))).toEqual([]);
   });
 
   it('seeds all 16 deduplicated swag items totalling 178 received units', () => {
