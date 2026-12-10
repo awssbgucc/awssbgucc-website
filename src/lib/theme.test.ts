@@ -122,8 +122,8 @@ describe('theme tokens', () => {
     }
   });
 
-  it('never changes the official brand fills', () => {
-    for (const name of Object.keys(light)) expect(name.startsWith('--color-sbg-') || name === '--color-logo-purple' || name === '--color-grey-850', name).toBe(false);
+  it('never changes the brand fills, black or white between themes', () => {
+    for (const name of Object.keys(light)) expect(name.startsWith('--color-sbg-') || name === '--color-black' || name === '--color-white', name).toBe(false);
   });
 });
 
@@ -150,7 +150,7 @@ function contrast(a: Rgb, b: Rgb) {
 describe('light theme contrast (WCAG AA)', () => {
   const surfaces = ['--color-bg', '--color-bg-alt', '--color-card', '--color-card-raised'].map((name) => [name, parse(light[name])] as const);
   const text = ['--color-text', '--color-text-strong', '--color-text-muted'];
-  const accents = ['--color-lime', '--color-purple', '--color-lavender', '--color-sky', '--color-cyan', '--color-blue', '--color-magenta', '--color-danger', '--color-success', '--color-warning'];
+  const accents = ['--color-lime', '--color-purple', '--color-lavender', '--color-sky', '--color-cyan', '--color-blue', '--color-pink', '--color-orange', '--color-danger', '--color-success', '--color-warning'];
 
   it.each([...text, ...accents])('%s is at least 4.5:1 on every surface', (name) => {
     for (const [surface, rgb] of surfaces) expect(contrast(parse(light[name]), rgb), `${name} on ${surface}`).toBeGreaterThanOrEqual(4.5);
@@ -173,9 +173,32 @@ describe('light theme contrast (WCAG AA)', () => {
     }
   });
 
-  it('keeps the Grey 850 text on brand blocks readable', () => {
-    for (const fill of ['--color-sbg-purple', '--color-sbg-mint', '--color-sbg-blue', '--color-sbg-magenta']) {
-      expect(contrast(parse(theme['--color-grey-850']), parse(theme[fill])), fill).toBeGreaterThanOrEqual(4.5);
+  it('keeps the black text on every brand fill readable', () => {
+    for (const fill of ['--color-sbg-orange', '--color-sbg-green', '--color-sbg-blue', '--color-sbg-purple', '--color-sbg-pink']) {
+      expect(contrast(parse(theme['--color-black']), parse(theme[fill])), fill).toBeGreaterThanOrEqual(4.5);
     }
+  });
+});
+
+// The kit is dark first, so the dark values are held to the same targets as the light ones.
+describe('dark theme contrast (WCAG AA)', () => {
+  const surfaces = ['--color-bg', '--color-bg-alt', '--color-card', '--color-card-raised'].map((name) => [name, parse(theme[name])] as const);
+  const roles = ['--color-text', '--color-text-strong', '--color-text-muted', '--color-lime', '--color-purple', '--color-lavender', '--color-sky', '--color-cyan', '--color-blue', '--color-pink', '--color-orange', '--color-danger', '--color-success', '--color-warning'];
+
+  it.each(roles)('%s is at least 4.5:1 on every surface and on its own 8%% tint', (name) => {
+    const colour = parse(theme[name]);
+    for (const [surface, rgb] of surfaces) {
+      expect(contrast(colour, rgb), `${name} on ${surface}`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(colour, mix(colour, 0.08, rgb)), `${name} on its tint over ${surface}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('keeps the primary button, focus ring and input borders readable', () => {
+    for (const [surface, rgb] of surfaces) {
+      expect(contrast(parse(theme['--color-focus']), rgb), `focus on ${surface}`).toBeGreaterThanOrEqual(3);
+      expect(contrast(parse(theme['--color-input-border']), rgb), `input border on ${surface}`).toBeGreaterThanOrEqual(3);
+      expect(contrast(parse(theme['--color-primary']), rgb), `primary fill on ${surface}`).toBeGreaterThanOrEqual(3);
+    }
+    expect(contrast(parse(theme['--color-on-primary']), parse(theme['--color-primary']))).toBeGreaterThanOrEqual(4.5);
   });
 });

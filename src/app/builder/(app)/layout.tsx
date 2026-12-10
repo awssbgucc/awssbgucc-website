@@ -76,7 +76,7 @@ export default async function BuilderLayout({ children }: { children: ReactNode 
           </Link>
           <Link href="/builder/notifications" aria-label={`Notifications${unread > 0 ? `, ${unread} unread` : ''}`} className="relative inline-flex size-10 items-center justify-center rounded-sm text-text-muted hover:text-text-strong">
             <Bell size={18} aria-hidden />
-            {unread > 0 && <span aria-hidden className="absolute top-2 right-2 size-2 rounded-full bg-lime" />}
+            {unread > 0 && <span aria-hidden className="absolute top-2 right-2 size-2 bg-lime" />}
           </Link>
           <Link href="/builder/profile" aria-label={`Your profile, ${initials(profile.displayName)}`} className="flex size-10 items-center justify-center">
             <Avatar name={profile.displayName} accent={profile.accentKey} frame={profile.frameKey} size="sm" />

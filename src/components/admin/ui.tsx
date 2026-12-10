@@ -89,11 +89,11 @@ export function TableWrap({ children }: { children: ReactNode }) {
 export function StatusPill({ published, labels = ['Draft', 'Published'] }: { published: boolean; labels?: [string, string] }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${
+      className={`inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${
         published ? 'border-lime/40 bg-lime/10 text-lime' : 'border-border-strong bg-bg-alt text-text-muted'
       }`}
     >
-      <span aria-hidden className={`size-1.5 rounded-full ${published ? 'bg-lime' : 'bg-text-faint'}`} />
+      <span aria-hidden className={`size-1.5 ${published ? 'bg-lime' : 'bg-text-faint'}`} />
       {published ? labels[1] : labels[0]}
     </span>
   );
@@ -110,7 +110,7 @@ export function Empty({
 }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border-strong bg-card/60 px-6 py-10 text-center">
-      <div className="mb-3 flex size-10 items-center justify-center rounded-full border border-border-strong bg-bg-alt text-text-muted">
+      <div className="mb-3 flex size-10 items-center justify-center border border-border-strong bg-bg-alt text-text-muted">
         {icon ?? <Inbox aria-hidden size={18} />}
       </div>
       <p className="max-w-md text-sm text-text-muted">{children}</p>
@@ -157,13 +157,13 @@ export function ToggleButton({ action, label }: { action: () => Promise<void>; l
   );
 }
 
-type StatTone = 'lime' | 'purple' | 'blue' | 'magenta' | 'neutral';
+type StatTone = 'lime' | 'purple' | 'blue' | 'pink' | 'neutral';
 
 const STAT_TONES: Record<StatTone, string> = {
   lime: 'border-lime/35 bg-lime/10 text-lime',
   purple: 'border-purple/35 bg-purple/10 text-purple',
   blue: 'border-blue/35 bg-blue/10 text-blue',
-  magenta: 'border-magenta/35 bg-magenta/10 text-magenta',
+  pink: 'border-pink/35 bg-pink/10 text-pink',
   neutral: 'border-border-strong bg-bg-alt text-text-muted',
 };
 
@@ -260,7 +260,7 @@ export function FilterPills({
           <span>{item.label}</span>
           {item.count !== undefined && (
             <span
-              className={`rounded-full px-1.5 py-0.5 font-display text-[11px] leading-none tabular-nums ${
+              className={`px-1.5 py-0.5 font-display text-[11px] leading-none tabular-nums ${
                 item.active ? 'bg-on-primary/15 text-on-primary' : 'bg-bg-alt text-text-muted'
               }`}
             >

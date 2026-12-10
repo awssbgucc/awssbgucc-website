@@ -1,13 +1,23 @@
+import type { BrandTone } from '@/lib/brand';
+import type { GlyphName } from '@/lib/brand-glyphs';
 import type { EventTag } from '@/lib/content/types';
-import type { SbgTone } from './SbgIcon';
 
-/** One meaning per palette colour across the site: see docs/research/CREATIVE_DIRECTION.md. */
-export const TAG_TONE: Record<EventTag, SbgTone> = {
+/** One meaning per kit colour across the site (docs/DESIGN.md, New SBG identity). Green also means "now or next". */
+export const TAG_TONE: Record<EventTag, BrandTone> = {
   BOOTCAMP: 'purple',
-  BUILD: 'magenta',
+  BUILD: 'pink',
   TALK: 'blue',
-  NETWORKING: 'mint',
-  COMMUNITY_DAY: 'blue',
+  NETWORKING: 'green',
+  COMMUNITY_DAY: 'orange',
+};
+
+/** The glyph tile that marks each kind of event, in its tag colour. */
+export const TAG_GLYPH: Record<EventTag, GlyphName> = {
+  BOOTCAMP: 'spark',
+  BUILD: 'link',
+  TALK: 'split-d',
+  NETWORKING: 'trio',
+  COMMUNITY_DAY: 'five-dots',
 };
 
 export const TAG_LABEL: Record<EventTag, string> = {

@@ -3,7 +3,7 @@ import { optionalText, requiredHttpsUrl, requiredText, status } from './shared';
 
 export type CertLevelValue = 'FOUNDATIONAL' | 'ASSOCIATE' | 'PROFESSIONAL' | 'SPECIALTY';
 export type CertPathwayValue = 'BOOTCAMP_VOUCHER' | 'AMALITECH' | 'SELF_STUDY' | 'OTHER';
-export type CertTone = 'mint' | 'blue' | 'purple' | 'magenta';
+export type CertTone = 'green' | 'blue' | 'purple' | 'pink';
 
 export const CERT_LEVELS: { value: CertLevelValue; label: string }[] = [
   { value: 'FOUNDATIONAL', label: 'Foundational' },
@@ -28,10 +28,10 @@ export const CERT_LEVEL_LABEL: Record<CertLevelValue, string> = {
 };
 
 export const CERT_LEVEL_TONE: Record<CertLevelValue, CertTone> = {
-  FOUNDATIONAL: 'mint',
+  FOUNDATIONAL: 'green',
   ASSOCIATE: 'blue',
   PROFESSIONAL: 'purple',
-  SPECIALTY: 'magenta',
+  SPECIALTY: 'pink',
 };
 
 export const CERT_PATHWAY_LABEL: Record<CertPathwayValue, string> = {

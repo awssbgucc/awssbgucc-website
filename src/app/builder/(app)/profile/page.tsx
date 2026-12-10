@@ -37,7 +37,7 @@ export default async function ProfilePage() {
   const shareUrl = profile.visibility === 'PUBLIC' ? `${SITE_URL}/builders/${profile.handle}` : `${SITE_URL}/sign-in`;
   let qrDataUrl: string | null = null;
   try {
-    qrDataUrl = await QRCode.toDataURL(shareUrl, { margin: 1, width: 220, color: { dark: '#161d26', light: '#ffffff' } });
+    qrDataUrl = await QRCode.toDataURL(shareUrl, { margin: 1, width: 220, color: { dark: '#000000', light: '#ffffff' } });
   } catch {
     qrDataUrl = null;
   }
@@ -59,7 +59,7 @@ export default async function ProfilePage() {
               <a
                 key={href}
                 href={href}
-                className="inline-flex min-h-9 items-center rounded-full border border-border-strong bg-card px-3 text-xs font-medium text-text-strong hover:border-text-muted"
+                className="inline-flex min-h-9 items-center border border-border-strong bg-card px-3 text-xs font-medium text-text-strong hover:border-text-muted"
               >
                 {label}
               </a>
@@ -203,7 +203,7 @@ export default async function ProfilePage() {
                               }`}
                             >
                               {kind === 'BANNER' && <span aria-hidden="true" className={`banner-${option.key} h-4 w-6 rounded-xs border border-border-strong`} />}
-                              {kind === 'ACCENT' && accentClass && <span aria-hidden="true" className={`size-3 rounded-full ${accentClass.bg}`} />}
+                              {kind === 'ACCENT' && accentClass && <span aria-hidden="true" className={`size-3 ${accentClass.bg}`} />}
                               {kind === 'FRAME' && <Avatar name={profile.displayName} accent={profile.accentKey} frame={option.key} size="sm" />}
                               <span>{option.label}</span>
                             </button>

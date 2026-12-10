@@ -1,10 +1,15 @@
 import type { ReactNode } from 'react';
+import { GlyphTile } from '@/components/ui/brand/GlyphTile';
 
-/** Page opening: label, a large mono title, one paragraph, and optional facts. The stepped blocks repeat the hero's grid. */
+/** Page opening: label, a large mono title, one paragraph, and optional facts. Two glyph tiles sit on the rule, a cell apart. */
 export function PageIntro({ title, intro, label = 'AWS SBG UCC', children }: { title: string; intro: string; label?: string; children?: ReactNode }) {
   return (
     <header className="page-intro">
-      <div className="page-intro-steps" aria-hidden="true"><span /><span /><span /></div>
+      <div className="page-intro-steps" aria-hidden="true">
+        <GlyphTile glyph="quad-petal" tone="blue" />
+        <span />
+        <GlyphTile glyph="five-dots" tone="green" />
+      </div>
       <p className="type-label text-text-muted">{label}</p>
       <div className="page-intro-grid">
         <h1 className="page-title">{title}</h1>

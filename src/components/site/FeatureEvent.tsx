@@ -29,7 +29,7 @@ export function FeatureEvent({ event, now, headingLevel = 2 }: { event: Event; n
           <div className="col-span-full"><dt>Where</dt><dd>{event.venue ?? 'Online'}</dd></div>
         </dl>
         <div className="feature-actions">
-          {event.meetupUrl && <Cta href={event.meetupUrl} variant="mint">RSVP on Meetup</Cta>}
+          {event.meetupUrl && <Cta href={event.meetupUrl} variant="green">RSVP on Meetup</Cta>}
           <Cta href={`/events/${event.slug}`} variant="arrow">Session details</Cta>
         </div>
       </div>

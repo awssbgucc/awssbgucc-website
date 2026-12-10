@@ -168,12 +168,12 @@ export function WelcomeForm({ name, handle: initialHandle, email }: { name: stri
                   {pickedInterests.length > 0 && (
                     <div className="mt-2.5 flex flex-wrap gap-1">
                       {pickedInterests.slice(0, 3).map((item) => (
-                        <span key={item} className="rounded-full border border-lime/40 bg-lime/10 px-2 py-0.5 text-[11px] font-medium text-lime">
+                        <span key={item} className="border border-lime/40 bg-lime/10 px-2 py-0.5 text-[11px] font-medium text-lime">
                           {item}
                         </span>
                       ))}
                       {pickedInterests.length > 3 && (
-                        <span className="rounded-full border border-border-strong px-2 py-0.5 text-[11px] text-text-muted">+{pickedInterests.length - 3}</span>
+                        <span className="border border-border-strong px-2 py-0.5 text-[11px] text-text-muted">+{pickedInterests.length - 3}</span>
                       )}
                     </div>
                   )}
@@ -205,7 +205,7 @@ export function WelcomeForm({ name, handle: initialHandle, email }: { name: stri
           </div>
           <div className="mt-2 grid grid-cols-3 gap-1.5" aria-hidden="true">
             {STEPS.map((s, idx) => (
-              <div key={s.title} className={`h-1.5 rounded-full transition-colors ${idx <= step ? 'bg-lime' : 'bg-card-raised'}`} />
+              <div key={s.title} className={`h-1.5 transition-colors ${idx <= step ? 'bg-lime' : 'bg-card-raised'}`} />
             ))}
           </div>
         </div>
@@ -329,7 +329,7 @@ export function WelcomeForm({ name, handle: initialHandle, email }: { name: stri
                           onChange={() => toggleInterest(interest)}
                           className="peer sr-only"
                         />
-                        <span className="inline-flex min-h-10 items-center rounded-full border border-border-strong bg-bg px-3.5 text-sm font-medium text-text-muted transition-colors duration-150 ease-brand peer-checked:border-lime peer-checked:bg-lime/10 peer-checked:text-lime peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus hover:text-text-strong">
+                        <span className="inline-flex min-h-10 items-center border border-border-strong bg-bg px-3.5 text-sm font-medium text-text-muted transition-colors duration-150 ease-brand peer-checked:border-lime peer-checked:bg-lime/10 peer-checked:text-lime peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus hover:text-text-strong">
                           {interest}
                         </span>
                       </label>

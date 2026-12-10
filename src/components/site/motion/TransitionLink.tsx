@@ -14,6 +14,13 @@ export function settleNavigation() {
   settle = null;
 }
 
+/** Marks a navigation as under way, for RouteProgress. NavigationSettled clears it; a timer clears it if nothing commits. */
+function markPending() {
+  const root = document.documentElement;
+  root.dataset.routePending = '';
+  window.setTimeout(() => { delete root.dataset.routePending; }, 12_000);
+}
+
 /** How long the old page may stay frozen while the next one loads. After this the swap happens without animation. */
 const MAX_WAIT_MS = 1600;
 
@@ -43,7 +50,9 @@ export function Link({ onClick, ...props }: ComponentProps<typeof NextLink>) {
           event.currentTarget.dataset.pending = 'true';
           return;
         }
-        if (!doc.startViewTransition || reducedMotion() || url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
+        const sameOrigin = url.origin === window.location.origin;
+        if (sameOrigin && url.pathname !== window.location.pathname) markPending();
+        if (!doc.startViewTransition || reducedMotion() || !sameOrigin || url.pathname === window.location.pathname) return;
         event.preventDefault();
 
         const root = document.documentElement;

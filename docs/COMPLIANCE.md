@@ -2,10 +2,12 @@
 
 These rules come from the AWS Student Builder Group Leader Handbook, the AWS Student Community Day Playbook, and the public AWS Trademark Guidelines (updated 17 July 2026). Do not change anything here without Joel's sign-off.
 
+Joel, 10 Dec 2026: the interim identity kit in `brand-kit/` is applied as the kit shows it. Where a rule here disagreed with the kit (orange, the campus name, the chip, the share image), it has been rewritten to match.
+
 ## What the program allows
 
 - The handbook says leaders may create social media accounts and websites for their group.
-- Use the official Student Builder Group logo from the Leader's Library on Box. A custom group logo is the official logo with the campus name at the bottom: "University of Cape Coast".
+- Use the official Student Builder Group logo. Since Dec 2026 that is the identity in `brand-kit/`: the aws + pixel mark + "Builder Groups" lockup (interim) and the standalone pixel mark (final). The campus name goes in a separate chip next to the lockup, the way the Brand Asset Generator adds it.
 - Do not present the group as an AWS employee group.
 - The SCD Playbook says logos and fonts are provided in Box, logos must not be recoloured or stretched, and the primary font is Amazon Ember.
 
@@ -13,12 +15,13 @@ These rules come from the AWS Student Builder Group Leader Handbook, the AWS Stu
 
 ### Logos
 
-1. Use only the logo files from Box, placed in `public/brand/`. Never redraw, recolour, stretch, crop, add effects to, or animate them. The one exception is the pixel chip in rule 4.
-   - Joel, 11 Nov 2026: trimming the empty Grey 850 panel around the wordmark lettering is approved, as is setting "University of Cape Coast" under it. The letter outlines stay untouched.
-2. Never use the standalone AWS smile logo or the "Powered by AWS" logo. We have no licence for them.
+1. Use only the logo files from the kit, placed in `public/brand/` and named in `src/lib/brand.ts`. Never redraw, recolour, stretch, crop or add effects to them, and never place anything inside them. The lockup never moves; the pixel mark may move only as its own squares appearing and disappearing in place (Joel, 10 Dec 2026, docs/DESIGN.md Motion). The standalone mark is 25 flat squares, so `<PixelMark>` draws it exactly from the kit's values.
+   - The lockup only exists with white lettering. On light backgrounds use the `-on-black` file or the standalone pixel mark.
+   - The campus name is a separate chip beside or under the lockup, never part of it.
+2. Never use the AWS logo on its own or the "Powered by AWS" logo. The aws mark appears only inside the SBG lockup from the kit.
    - Joel, 11 Nov 2026: our own published event flyers may be shown whole, as published, even where the artwork includes the AWS logo (the Freshers Onboarding flyer). The site itself still never places the logo.
-3. The SBG logo appears in the nav lockup and the footer. It is never larger than the content around it and never used as a background pattern.
-4. The pixel chip in `assets/pixel-art/sbg-chip.json` traces the official logo cell for cell. It may appear only on the 404 and admin sign-in pages, in the logo purple, at its exact proportions, static. It never stands in for the logo in the nav, footer, metadata or social images.
+3. The SBG lockup appears in the header, the footer brand row, the portal and dashboard marks and the share image. It is never larger than the content around it and never used as a background pattern.
+4. The standalone pixel mark is the final SBG logo. Use it where the lockup does not fit or the background is light: the 404, admin sign-in, About and the pass download. Its colours and row order never change. (The old purple pixel chip is retired.)
 
 ### UCC crest
 
@@ -35,7 +38,7 @@ These rules come from the AWS Student Builder Group Leader Handbook, the AWS Stu
 
 ### Look and feel
 
-10. The AWS Trademark Guidelines forbid imitating the look and feel of any AWS website, including its branding, colour combinations, fonts and graphic designs. So: no copy of the AWS or Builder Center header, nav, footer or page chrome; no AWS product icons; no orange AWS accent. Our own layout using the SBG program identity is fine.
+10. The AWS Trademark Guidelines forbid imitating the look and feel of any AWS website. So: no copy of the AWS or Builder Center header, nav, footer or page chrome, and no AWS product icons. The SBG identity is the program's own look and is used in full, including orange as one of its five brights (Joel, 10 Dec 2026).
 
 ### Affiliation wording
 
@@ -65,7 +68,7 @@ These rules come from the AWS Student Builder Group Leader Handbook, the AWS Stu
 
 ### Social sharing images
 
-22. Social media posts about the program must be made with the Brand Asset Generator. That rule covers social posts, not the website. Open Graph images for the site are generated from our own tokens and must not imitate the generator's templates.
+22. Social media posts about the program must be made with the Brand Asset Generator. That rule covers social posts, not the website. The site's Open Graph image is generated in code from `BRAND_HEX` and follows the identity: black, square cells, the brand row and a glyph column.
 
 ## Program documents to check against
 

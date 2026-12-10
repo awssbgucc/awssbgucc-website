@@ -25,7 +25,7 @@ export default async function ResourcesPage() {
       url: r.url,
       category: 'Session materials',
       source: shortEvent,
-      tone: 'mint',
+      tone: 'green',
       eventHref: `/events/${r.event.slug}`,
     };
   });
@@ -65,7 +65,7 @@ export default async function ResourcesPage() {
             id="portal-materials-title"
             action={
               <div className="flex flex-wrap items-center gap-4">
-                <Cta href="/builder/sessions" variant="mint">Open the Builder Portal</Cta>
+                <Cta href="/builder/sessions" variant="green">Open the Builder Portal</Cta>
                 <Cta href="/certifications" variant="arrow">See certified members</Cta>
               </div>
             }

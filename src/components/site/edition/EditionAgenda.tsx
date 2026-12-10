@@ -6,7 +6,7 @@ import { formatTime } from '@/lib/format';
 
 /**
  * The edition agenda. A room filter appears only when sessions name more than one room. On the day, the session in
- * progress carries the mint cell and "Now", and finished ones dim; the state is worked out in the browser every
+ * progress carries the green cell and "Now", and finished ones dim; the state is worked out in the browser every
  * minute, so the page can stay static. Without JavaScript the full agenda shows with no live marking.
  */
 export function EditionAgenda({ sessions }: { sessions: AgendaSession[] }) {

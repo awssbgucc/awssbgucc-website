@@ -13,7 +13,7 @@ export type RoadmapTrack = {
   code: string;
   title: string;
   level: CertLevelValue;
-  tone: 'mint' | 'magenta' | 'blue';
+  tone: 'green' | 'pink' | 'blue';
   summary: string;
   examUrl: string;
   skillBuilderUrl: string;
@@ -26,7 +26,7 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
     code: 'CLF-C02',
     title: 'AWS Certified Cloud Practitioner',
     level: 'FOUNDATIONAL',
-    tone: 'mint',
+    tone: 'green',
     summary: 'Matches the weekly campus bootcamp: cloud concepts, core AWS services, security, billing and architecture basics.',
     examUrl: 'https://aws.amazon.com/certification/certified-cloud-practitioner/',
     skillBuilderUrl: 'https://explore.skillbuilder.aws/learn/course/external/view/elearning/134/aws-cloud-practitioner-essentials',
@@ -69,7 +69,7 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
     code: 'AIF-C01',
     title: 'AWS Certified AI Practitioner',
     level: 'FOUNDATIONAL',
-    tone: 'magenta',
+    tone: 'pink',
     summary: 'Covers practical AI, machine learning, foundation models, prompt engineering and responsible AI on AWS.',
     examUrl: 'https://aws.amazon.com/certification/certified-ai-practitioner/',
     skillBuilderUrl: 'https://skillbuilder.aws/',
@@ -203,7 +203,7 @@ const INTEREST_RECOMMENDATIONS: Record<string, Omit<RecommendedItem, 'id' | 'cat
     description: 'Guided labs with Amazon SageMaker and foundational ML workflows.',
     url: 'https://workshops.aws/categories/AI%20%26%20Machine%20Learning',
     source: 'AWS Workshops',
-    tone: 'magenta',
+    tone: 'pink',
     matchLabel: 'Matches AI and machine learning',
   },
   'Generative AI': {
@@ -212,7 +212,7 @@ const INTEREST_RECOMMENDATIONS: Record<string, Omit<RecommendedItem, 'id' | 'cat
     description: 'Practical exercises covering prompts, RAG knowledge bases and Bedrock agents.',
     url: 'https://workshops.aws/categories/Generative%20AI',
     source: 'AWS Workshops',
-    tone: 'magenta',
+    tone: 'pink',
     matchLabel: 'Matches Generative AI',
   },
   'DevOps and CI/CD': {
@@ -248,7 +248,7 @@ const INTEREST_RECOMMENDATIONS: Record<string, Omit<RecommendedItem, 'id' | 'cat
     description: 'Ship React and Next.js web apps with Amazon S3, CloudFront or Amplify.',
     url: 'https://docs.amplify.aws/',
     source: 'AWS Amplify',
-    tone: 'mint',
+    tone: 'green',
     matchLabel: 'Matches Web development',
   },
   'Mobile development': {
@@ -257,7 +257,7 @@ const INTEREST_RECOMMENDATIONS: Record<string, Omit<RecommendedItem, 'id' | 'cat
     description: 'Add authentication, file storage and APIs to Android, iOS or React Native apps.',
     url: 'https://docs.amplify.aws/',
     source: 'AWS Docs',
-    tone: 'mint',
+    tone: 'green',
     matchLabel: 'Matches Mobile development',
   },
 };

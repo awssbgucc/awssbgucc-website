@@ -8,7 +8,7 @@ import type { SbgTone } from '@/components/site/SbgIcon';
  * Community Day). See docs/MOTION_SYSTEM.md, "Event editions".
  */
 export type EditionTheme = {
-  /** Leads the hero blocks, the agenda's live marker is always mint. */
+  /** Leads the hero blocks, the agenda's live marker is always green. */
   accent: SbgTone;
   second: SbgTone;
   /** Which signature builds in the hero when there is no official artwork. */
@@ -26,7 +26,7 @@ export const EDITIONS = {
     id: 'scd',
     name: 'AWS Student Builder Groups Student Community Day Cape Coast',
     label: 'Student Community Day',
-    theme: { accent: 'purple', second: 'mint', motif: 'stairs', artwork: null },
+    theme: { accent: 'purple', second: 'green', motif: 'stairs', artwork: null },
     // TODO(joel): add past Community Days here once one has happened, with a link to its record.
     past: [],
   },

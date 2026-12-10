@@ -4,10 +4,9 @@ import { ArrowRight } from 'lucide-react';
 import { focusFor } from '@/lib/content/media';
 import type { Event } from '@/lib/content/types';
 import { dateParts, formatTimeRange } from '@/lib/format';
-import { SbgIcon } from './SbgIcon';
-import { TAG_LABEL, TAG_TONE } from './tone';
+import { GlyphTile } from '@/components/ui/brand/GlyphTile';
+import { TAG_GLYPH, TAG_LABEL, TAG_TONE } from './tone';
 
-const ICON = { BOOTCAMP: 'ladder', BUILD: 'wrench', TALK: 'speaker', NETWORKING: 'teams', COMMUNITY_DAY: 'teams' } as const;
 
 /** One archive row. The flyer shows as a cropped detail; the facts are always text beside it. */
 export function EventRow({ event, attendance, recapSlug }: { event: Event; attendance?: number | null; recapSlug?: string }) {
@@ -24,7 +23,7 @@ export function EventRow({ event, attendance, recapSlug }: { event: Event; atten
         {event.coverImage ? (
           <Image src={event.coverImage} alt="" fill sizes="200px" style={{ objectPosition: focusFor(event.coverImage) }} />
         ) : (
-          <SbgIcon name={ICON[event.tag]} tone={tone} size={40} />
+          <GlyphTile glyph={TAG_GLYPH[event.tag]} tone={tone} size={40} />
         )}
       </div>
       <div className="row-body">

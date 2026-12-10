@@ -24,7 +24,7 @@ export function NewsletterBand({
           <div className="newsletter-grid">
             <div className="newsletter-copy">
               <p className="flex items-center gap-2 type-label text-text-muted">
-                <span className="swatch swatch-mint" aria-hidden="true" />
+                <span className="swatch swatch-green" aria-hidden="true" />
                 Newsletter
               </p>
               <h2 id={`${id}-title`} className="section-title">

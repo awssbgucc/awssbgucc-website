@@ -127,7 +127,7 @@ export default async function CommunityPage({ searchParams }: Props) {
         <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
           <Link
             href={filterUrl({ collab: collabOnly ? '' : '1' })}
-            className={`inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors ${
+            className={`inline-flex min-h-8 items-center gap-1.5 border px-3 text-xs font-medium transition-colors ${
               collabOnly ? 'border-lime bg-lime/10 text-lime' : 'border-border-strong bg-bg text-text-muted hover:text-text-strong'
             }`}
           >
@@ -136,7 +136,7 @@ export default async function CommunityPage({ searchParams }: Props) {
           </Link>
           <Link
             href={filterUrl({ saved: savedOnly ? '' : '1' })}
-            className={`inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${
+            className={`inline-flex min-h-8 items-center border px-3 text-xs font-medium transition-colors ${
               savedOnly ? 'border-cyan bg-cyan/10 text-cyan' : 'border-border-strong bg-bg text-text-muted hover:text-text-strong'
             }`}
           >

@@ -30,11 +30,12 @@ for (const { path, heading } of PAGES) {
   });
 }
 
-test('the official SBG lockup leads the header, with the campus name', async ({ page }) => {
+test('the SBG lockup leads the header, with the campus chip beside it', async ({ page }) => {
   await page.goto('/');
   const home = page.getByRole('banner').getByRole('link', { name: 'AWS Student Builder Group at University of Cape Coast, home' });
   await expect(home).toBeVisible();
-  await expect(home.locator('img[src="/brand/sbg-wordmark-white.svg"]')).toHaveCount(1);
+  await expect(home.locator('img[src="/brand/sbg-logo-builder-groups-transparent-dark-bg-only.png"]')).toHaveCount(1);
+  await expect(home.locator('img[src="/brand/sbg-logo-builder-groups-on-black.png"]')).toHaveCount(1);
   await expect(home).toContainText('University of Cape Coast');
 });
 

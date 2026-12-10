@@ -12,7 +12,7 @@ export async function NoEvents() {
         <p className="type-label text-text-muted">Upcoming sessions</p>
         <h3 className="section-title">No upcoming events yet</h3>
         <p>Join us on Meetup to get notified as soon as the next talk, lab or bootcamp session is announced.</p>
-        <Cta href={meetupUrl} variant="mint">Join on Meetup</Cta>
+        <Cta href={meetupUrl} variant="green">Join on Meetup</Cta>
       </div>
     </div>
   );

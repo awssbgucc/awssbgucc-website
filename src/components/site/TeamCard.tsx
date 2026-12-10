@@ -3,7 +3,7 @@ import { initials } from '@/lib/content/selectors';
 import type { RoleGroup, TeamMember } from '@/lib/content/types';
 import { SocialIcon, type SocialKind } from './SocialIcons';
 
-const TONE: Record<RoleGroup, string> = { LEADER: 'purple', TECHNICAL: 'blue', EVENTS: 'mint', COMMUNITY: 'magenta' };
+const TONE: Record<RoleGroup, string> = { LEADER: 'purple', TECHNICAL: 'blue', EVENTS: 'green', COMMUNITY: 'pink' };
 
 /** Portrait when one was supplied; otherwise initials on the role colour, which never pretends to be a photo. */
 export function TeamCard({ person }: { person: TeamMember }) {

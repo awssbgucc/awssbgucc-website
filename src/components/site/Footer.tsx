@@ -1,10 +1,22 @@
 import { Link } from '@/components/site/motion/TransitionLink';
 import { Container } from '@/components/ui/Container';
+import { BrandRow } from '@/components/ui/brand/BrandRow';
+import { GlyphTile } from '@/components/ui/brand/GlyphTile';
 import { AppearanceRow } from '@/components/ui/ThemeSelector';
+import type { BrandTone } from '@/lib/brand';
+import type { GlyphName } from '@/lib/brand-glyphs';
 import { getSiteSettings } from '@/lib/content/queries';
 import { AWS_EVENT_TERMS_URL } from '@/lib/site';
-import { Logo } from './Logo';
 import { SocialIcon, type SocialKind } from './SocialIcons';
+
+// Tiles set in a checkerboard with empty cells between them, as the exports scatter them.
+const FOOTER_GLYPHS: ({ glyph: GlyphName; tone: BrandTone } | null)[] = [
+  { glyph: 'split-d', tone: 'orange' },
+  null,
+  { glyph: 'trio', tone: 'green' },
+  null,
+  { glyph: 'spark', tone: 'purple' },
+];
 
 function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
@@ -58,12 +70,19 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="site-footer">
-      <div className="footer-steps" aria-hidden="true"><span /><span /><span /><span /><span /></div>
+    // The footer is the kit's own black in both themes, so the brand row sits on the surface it was made for.
+    <footer className="site-footer" data-theme="dark">
       <Container>
+        <div className="footer-head">
+          <Link href="/" className="footer-brand-link" aria-label="AWS Student Builder Group at University of Cape Coast, home">
+            <BrandRow />
+          </Link>
+          <div className="footer-glyphs" aria-hidden="true">
+            {FOOTER_GLYPHS.map((tile, i) => (tile ? <GlyphTile key={i} glyph={tile.glyph} tone={tile.tone} /> : <span key={i} />))}
+          </div>
+        </div>
         <div className="footer-grid">
           <div className="footer-brand">
-            <Logo size="large" />
             <p>Hands-on labs, certification bootcamps, industry talks and student projects across cloud, software and AI at UCC. Free and open to all students.</p>
             <div className="footer-meta">
               <p className="font-display text-xs text-text-muted">University of Cape Coast, Ghana</p>

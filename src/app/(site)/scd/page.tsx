@@ -15,7 +15,7 @@ import { AWS_EVENT_TERMS_URL } from '@/lib/site';
 
 export const metadata: Metadata = { title: 'Student Community Day' };
 
-const TONES = ['purple', 'blue', 'magenta', 'mint'] as const;
+const TONES = ['purple', 'blue', 'pink', 'green'] as const;
 
 // Everything here comes from the dashboard. The page is off until the event is confirmed (scdPageEnabled).
 // The layout and theme come from the Community Day edition in src/lib/editions.ts; empty sections render nothing.
@@ -36,7 +36,7 @@ export default async function ScdPage() {
         ]}
         action={s.scdRegisterUrl ? (
           <>
-            <Cta href={s.scdRegisterUrl} variant="mint">Register</Cta>
+            <Cta href={s.scdRegisterUrl} variant="green">Register</Cta>
             <p className="edition-terms">
               By registering, you agree to the <a href={AWS_EVENT_TERMS_URL}>AWS Event Terms and Conditions</a>.
             </p>

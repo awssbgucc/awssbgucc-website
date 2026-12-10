@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from '@/components/site/motion/TransitionLink';
 import type { ReactNode } from 'react';
 
-type Variant = 'solid' | 'mint' | 'line' | 'arrow';
+type Variant = 'solid' | 'green' | 'line' | 'arrow';
 
 /** Public call to action. External links get the out-arrow, so it is clear they leave the site. */
 export function Cta({ href, variant = 'solid', children, className = '' }: { href: string; variant?: Variant; children: ReactNode; className?: string }) {

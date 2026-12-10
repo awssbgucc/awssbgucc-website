@@ -191,9 +191,7 @@ Previews: `ucc-crest-preview.png` and `sbg-chip-preview.png` in the same folder.
 
 ### SBG chip
 
-- This grid is a cell-for-cell trace of the official logo, which is already pixel art. It is a decorative motif, not a replacement for the logo. The nav and footer lockups still use the official file from Box.
-- Placement: the 404 page (large, centred, with `Page not found` under it) and the admin sign-in screen. Nowhere else, so it stays special.
-- Rendered static, in the logo purple, at its exact shape and proportions, with the same 2px gap as the other grids. Never recoloured, animated, stretched, or combined with other shapes.
+Retired on 10 Dec 2026. The 404, the admin sign-in and About now show the standalone pixel mark from the new kit (see New SBG identity below). The grid file stays only as a fixture for `grid.test.ts`.
 
 ### Later additions (not in v1)
 
@@ -336,26 +334,24 @@ Warning uses the sky tone of "Changes requested". There is no orange (COMPLIANCE
 
 ### Colour in two tiers
 
-1. **Brand fills** (`--color-sbg-purple`, `-mint`, `-blue`, `-magenta`) never change. Blocks, the staircase, the next-session block, swatches, pixel icons, corner blocks, the portal stripe and the footer steps look the same in both themes. Text on them is always `--color-grey-850`.
-2. **Role colours** (`--color-lime`, `-purple`, `-lavender`, `-sky`, `-cyan`, `-blue`, `-magenta`) are for text, lines up to 2px and small marks up to 12px: tags, badges, labels, the nav marker, live dots, bullets, board traces and outlines, participation cells. They equal the brand colour in dark and deepen in light, where the official colours fall to 1.5 to 3.3:1 on paper.
+1. **Brand fills** (`--color-sbg-orange`, `-green`, `-blue`, `-purple`, `-pink`) never change. Blocks, the staircase, the next-session block, swatches, glyph tiles, chips, pixel icons, the brand strip and the pixel mark look the same in both themes. Text on them is always `--color-black`.
+2. **Role colours** (`--color-lime`, `-purple`, `-lavender`, `-sky`, `-cyan`, `-blue`, `-pink`, `-orange`) are for text, lines up to 2px and small marks up to 12px: tags, badges, labels, the nav marker, live dots, bullets, board traces and outlines, participation cells. In dark they are the kit colour (blue and purple lifted one step to pass 4.5:1 on black); in light they deepen.
 
-So mint still means "here and now" in both themes: official Mint on the blocks, deep mint (#00683f) where it is text or a small mark. The board's `--tone` fills blocks and `--tone-line` draws traces and outlines.
+So green still means "here and now" in both themes: kit green on the blocks, deep green (#356f26) where it is text or a small mark on light. The board's `--tone` fills blocks and `--tone-line` draws traces and outlines.
 
 ### Light palette and contrast
 
-Warm paper and Grey 850 ink: the two panel colours of the official kit. Hairlines are Grey 850 at low opacity, so they sit in the paper. Cards differ from the page by surface, not by shadow; there are no card shadows in either theme.
+Neutral light grey (#f5f5f5) and black ink, the light counterpart of the kit's black. Hairlines are black at low opacity. Cards differ from the page by surface, not by shadow; there are no card shadows in either theme.
 
 Measured (and enforced by `theme.test.ts`):
 
-- **Body and strong text:** 12.3:1 or better.
-- **Muted text:** 5.5:1 on the darkest surface.
-- **Role colours:** 4.5:1 on every surface and on their own 8% tint.
-- **Interface edges:** the primary fill, input borders and focus ring are 3:1 or better on every surface.
-- **Brand blocks:** Grey 850 on any brand fill is at least 4.65:1.
+- **Text and role colours:** 4.5:1 or better on every surface and on their own 8% tint, in both themes.
+- **Interface edges:** the primary fill, input borders and focus ring are 3:1 or better on every surface, in both themes.
+- **Brand fills:** black on any fill is at least 5.14:1 (blue is the lowest; orange 7.0, purple 5.5, pink 6.7, green 13.2).
 
 ### Logo
 
-The white wordmark shows on dark and the kit's Grey 850 wordmark (`public/brand/sbg-wordmark-grey850.svg`, from the brandmark file named Magenta) on light. The outlines are identical byte for byte. The trim and view box are those of the approved white file. Both are in the markup; `.only-dark` and `.only-light` show one. The purple chip works on both. Never recolour either file.
+Superseded on 10 Dec 2026 by the New SBG identity section: the transparent lockup on dark, the on-black lockup on light, both in the markup behind `.only-dark` and `.only-light`.
 
 ### Surfaces that stay dark
 
@@ -369,8 +365,8 @@ The check-in QR code keeps a white background with its quiet zone in both themes
 ### Pixel art in light
 
 - **Map:** the row colours come from the role tokens, so the map is purple to blue on paper.
-- **Cape Coast cell:** official Mint with a 1px Grey 850 outline in light only (`--marker-outline`). The halo, ring and label use deep mint.
-- **Crest and chip:** their own colours, unchanged.
+- **Cape Coast cell:** kit green with a 1px black outline in light only (`--marker-outline`). The halo, ring and label use deep green.
+- **Crest and pixel mark:** their own colours, unchanged.
 
 ### The selector
 
@@ -388,7 +384,76 @@ The check-in QR code keeps a white background with its quiet zone in both themes
 ### Rules for new components
 
 - Use role tokens. Never `text-white`, `bg-white` or a raw `rgb()` for something that should follow the theme; literal white is for the QR code only.
-- Text and thin lines take role colours; large fills take brand colours with Grey 850 text.
+- Text and thin lines take role colours; large fills take brand colours with black text.
 - A new tint or translucent surface needs a token with a dark value equal to what dark uses today, and a light value in the light block (both copies).
 - Content over a photograph goes in the dark scope.
 - Check every new screen in both themes at 375 and 1280 before calling it done.
+
+## New SBG identity, 10 Dec 2026
+
+AWS rolled out a new Student Builder Groups identity. Joel supplied the interim kit in `brand-kit/` (from Brand Asset Generator exports) and asked for it to be applied fully: where an older rule in this file or in COMPLIANCE.md disagrees with the kit, the kit wins. This section supersedes the palette, logo and chip notes above.
+
+### What is final and what is interim
+
+| Piece | Status | Where it lives |
+|---|---|---|
+| Standalone 5x5 pixel mark | Final | `public/brand/sbg-logo-standalone.svg`, drawn exactly by `<PixelMark>` from `PIXEL_MARK_ROWS` |
+| Profile picture | Final | `public/brand/sbg-profile-picture-1200.png` |
+| Favicons | Final | `src/app/icon.svg`, `favicon.ico`, `apple-icon.png` |
+| Palette | Final | `@theme` in `globals.css`, mirrored in `BRAND_HEX` for canvas, email and the share image |
+| aws + pixel mark + "Builder Groups" lockup | Interim, raster | `BRAND.lockup` and `BRAND.lockupCells` in `src/lib/brand.ts` |
+| Glyph tiles | Interim, traced | `src/lib/brand-glyphs.ts` (same names as the kit's files) |
+| Fonts | Interim | Geist Mono and Geist, loaded in `layout.tsx` |
+
+When the official kit arrives: replace the files and paths named in `src/lib/brand.ts` and `brand-glyphs.ts`, keep the names, and swap the fonts in `layout.tsx`. Nothing else should need to change.
+
+### Palette
+
+- **Dark is pure black** (#000000) with neutral steps for raised surfaces (#0a0a0b, #111113, #19191c). Rules are the kit's #656871.
+- **Light** is the neutral counterpart: #f5f5f5 page, white cards, black ink.
+- **Five brights,** each with one meaning across the site: orange (Community Day, warnings, changes requested), green (now or next, success), blue (talks, links, focus), purple (bootcamps), pink (build sessions).
+- **Darks** (#a6360d, #3b4400, #013357, #580e98, #8f0a3e) appear only inside the pixel mark.
+- Nothing is rounded: the radius tokens are all 0, and there are no pills.
+- No gradients. The one multi-colour element is the **brand strip**: the five brights in pixel-mark order as 4px hard-edged bands (`.brand-strip`, `--brand-strip`), on the hero frame, the contact panel, the portal rail and the pass.
+
+### Logos
+
+- **Header:** below 640px the standalone pixel mark fills one header cell, the way Builder Center sets it, with a "UCC" chip; from 640px the lockup (40px) with the campus as a separate green chip beside it, the way the generator adds it. The chip reads "UCC" where space is tight (below 640px, and 1280 to 1535px), "University of Cape Coast" elsewhere.
+- **Light backgrounds:** the on-black lockup (its own black plate) or the standalone pixel mark. Never the transparent lockup.
+- **Footer:** always dark (`data-theme="dark"`), opening with the brand row the exports close on: lockup cells, a white "Student Builder Group" chip and the green campus chip, then a glyph column from 1024px.
+- **Portal, dashboard and sign-in:** `BrandMark`, the lockup with a label chip under it.
+- **404, admin sign-in, About:** the standalone pixel mark.
+- Never add anything inside the lockup or the mark, and never recolour or stretch them. The lockup never moves. The mark may move only as its squares appearing and disappearing in place (see Motion below).
+
+### Chips
+
+One cell tall (`--chip-h`, defaulting to the cell), solid fill, black mono text, no radius. White (`primary`) for the group name, green for the campus, other brights only where the colour carries its meaning. Component: `Chip` in `src/components/ui/brand/`.
+
+### Glyph tiles
+
+One cell each: a bright square with a black shape, never with text. Stacked in a column on an edge or set in a checkerboard with empty cells between them.
+
+- **Event types:** bootcamp spark on purple, build session link on pink, talk split-d on blue, networking trio on green, Community Day five-dots on orange (`TAG_GLYPH`, `TAG_TONE` in `tone.ts`). They replace the old pixel icons in event rows, the staircase and recent events.
+- **Edges:** a five-tile column beside the hero photo (from 1024px) and in the footer head; a checkerboard in the page intro and the phone menu.
+- Old pixel icons stay where they name a subject (the discipline explorer, the builder pillars).
+
+### Share image
+
+`opengraph-image.tsx` uses the system: black, 75px cells with rules, the brand row along the top, a glyph column down the right edge and a mono headline. Colours come from `BRAND_HEX`, because CSS variables are not available there.
+
+### Motion and signature moments (10 Dec 2026)
+
+Joel asked for the identity to move, with Builder Center (builder.aws.com) as the reference: mono type, the mark filling a header cell, solid states, a sense of things being built. Everything below is stepped (`steps()`), so it reads as pixels and never as a smooth glow, and nothing moves under reduced motion.
+
+- **Pixel mark** (`PixelMark motion`): `hover` ripples the squares corner to corner; `build` assembles them once; `loop` builds and clears them for waiting states. Squares only appear and disappear in place, so the mark itself never changes.
+- **First-visit intro** (`IntroCurtain`, `INTRO_SCRIPT`): on black the mark builds, "AWS Student Builder Group / UCC" types in, the brand strip fills in five steps, then five columns lift away in pixel-mark order trailing their colours. About 1.7 seconds, once per browser session, never on the portal, dashboard or sign-in, CSS only, never takes a click. The hero waits for it before its own entrance.
+- **Route changes:** the next page paints over the last in eight rows (`route-cells`) while the old one dims; the header stays put. While a route is on its way the brand strip fills across the top of the window (`RouteProgress`). No route-level `loading.tsx` (see tasks/lessons.md).
+- **Reading progress:** the brand strip along the header's bottom edge uncovers as the page scrolls, where scroll-driven animation is supported.
+- **Hero:** a green block cursor after the headline blinks a few times; the glyph column builds in cell by cell, then turns one tile over every 2.6 seconds like a split-flap board (`GlyphColumn`); the hairline grid lights under the pointer in the five brights (`BuildField`).
+- **Ticker:** a one-cell band under the hero carries the five event types as glyph tiles and mono labels, drifting left, pausing on hover.
+- **Wayfinding rows** (`WayRows`): the closing section lists the ways in as the kit does, with a glyph tile, a large mono label, an arrow and 1px rules. Hover or focus fills the row with its colour in eight steps and turns the text black, so the tile melts into the row.
+- **Buttons:** fills wipe in six steps instead of smoothly.
+
+### The UCC crest in the header
+
+Considered and declined (10 Dec 2026). The lockup is one piece and nothing is swapped into it; the crest does not read at header size and clashes with the square-cell system; and it is the university's mark, already gated on their approval. The campus stays a chip. The pixel crest can take a cell in About or the footer once UCC approves.

@@ -49,7 +49,7 @@ export function InterestsField({ selected }: { selected: string[] }) {
                 onChange={() => toggle(interest)}
                 className="peer sr-only"
               />
-              <span className="inline-flex min-h-10 items-center rounded-full border border-border-strong bg-bg px-3.5 text-sm font-medium text-text-muted transition-colors duration-150 ease-brand peer-checked:border-lime peer-checked:bg-lime/10 peer-checked:text-lime peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus hover:text-text-strong">
+              <span className="inline-flex min-h-10 items-center border border-border-strong bg-bg px-3.5 text-sm font-medium text-text-muted transition-colors duration-150 ease-brand peer-checked:border-lime peer-checked:bg-lime/10 peer-checked:text-lime peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus hover:text-text-strong">
                 {interest}
               </span>
             </label>

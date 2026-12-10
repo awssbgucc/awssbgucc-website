@@ -1,0 +1,38 @@
+/*
+  AWS Student Builder Group (UCC) design tokens
+  Source: Brand Asset Generator exports, Dec 2026. Colors are exact pixel samples
+  from the exports; fonts are stand-ins until the official kit is shared.
+*/
+:root {
+  /* Surfaces */
+  --sbg-black: #000000;
+  --sbg-white: #FFFFFF;
+  --sbg-rule: #656871;          /* grid lines and dividers */
+
+  /* Accent pairs: bright / dark. Brights are used for tiles and chips,
+     darks only appear inside the pixel mark. */
+  --sbg-orange: #FF6200;   --sbg-orange-dark: #A6360D;
+  --sbg-green:  #6EE750;   --sbg-green-dark:  #3B4400;
+  --sbg-blue:   #0578FF;   --sbg-blue-dark:   #013357;
+  --sbg-purple: #B052FF;   --sbg-purple-dark: #580E98;
+  --sbg-pink:   #FF4D8B;   --sbg-pink-dark:   #8F0A3E;
+
+  /* Text */
+  --sbg-text: #FFFFFF;
+  --sbg-text-on-accent: #000000;   /* black text on every bright chip */
+
+  /* Type (stand-ins: swap when the kit's fonts arrive) */
+  --sbg-font-display: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --sbg-font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --sbg-font-label: var(--sbg-font-display);
+
+  /* Layout: everything sits on square cells. Exports use width/8 (square posts)
+     up to width/16 (16:9). On the web, one cell = 64px desktop, 48px mobile. */
+  --sbg-cell: 64px;
+  --sbg-rule-width: 1px;
+  --sbg-radius: 0;                 /* nothing in the system is rounded */
+}
+
+@media (max-width: 640px) {
+  :root { --sbg-cell: 48px; }
+}

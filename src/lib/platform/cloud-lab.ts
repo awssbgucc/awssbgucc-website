@@ -1,4 +1,4 @@
-export type LabTone = 'purple' | 'blue' | 'magenta' | 'mint';
+export type LabTone = 'purple' | 'blue' | 'pink' | 'green';
 
 export type ArchitectureNode = {
   id: string;
@@ -71,7 +71,7 @@ export const ARCHITECTURE_BLUEPRINTS: ArchitectureBlueprint[] = [
         whyItIsHere: 'Gives visitors a verified padlock without manually renewing certificates every 90 days.',
         commonMistake: 'Creating the CloudFront ACM certificate in eu-west-1 instead of us-east-1 (N. Virginia), where CloudFront requires it.',
         examTip: 'For CloudFront distributions, public ACM certificates must live in us-east-1.',
-        tone: 'magenta',
+        tone: 'pink',
       },
       {
         id: 'oac',
@@ -81,7 +81,7 @@ export const ARCHITECTURE_BLUEPRINTS: ArchitectureBlueprint[] = [
         whyItIsHere: 'Keeps the S3 bucket completely private with Block Public Access turned on.',
         commonMistake: 'Leaving Block Public Access off or setting a wildcard public read policy when CloudFront already proxies every asset.',
         examTip: 'Origin Access Control (OAC) replaced older Origin Access Identity (OAI) as the recommended S3 pattern.',
-        tone: 'mint',
+        tone: 'green',
       },
       {
         id: 's3',
@@ -129,7 +129,7 @@ export const ARCHITECTURE_BLUEPRINTS: ArchitectureBlueprint[] = [
         whyItIsHere: 'Scales from zero requests overnight to dozens of concurrent event check-ins in seconds.',
         commonMistake: 'Opening a new database connection inside every invocation handler without reusing connections across warm containers.',
         examTip: 'Lambda execution roles grant permissions to AWS services; never bake static keys into environment variables.',
-        tone: 'mint',
+        tone: 'green',
       },
       {
         id: 'dynamodb',
@@ -139,7 +139,7 @@ export const ARCHITECTURE_BLUEPRINTS: ArchitectureBlueprint[] = [
         whyItIsHere: 'Fits serverless workloads well because it connects over HTTPS rather than holding TCP connection pools.',
         commonMistake: 'Using Scan operations on large tables instead of Query on a well-chosen partition key.',
         examTip: 'Choose On-Demand capacity mode when traffic is spiky or unpredictable.',
-        tone: 'magenta',
+        tone: 'pink',
       },
       {
         id: 'cloudwatch',
@@ -187,7 +187,7 @@ export const ARCHITECTURE_BLUEPRINTS: ArchitectureBlueprint[] = [
         whyItIsHere: 'Keeps model instructions, guardrails and retrieval logic strictly on the server.',
         commonMistake: 'Calling the LLM directly without grounding it on verified notes, leading to confident guesses.',
         examTip: 'Retrieval-Augmented Generation (RAG) pairs an indexed knowledge source with a foundation model.',
-        tone: 'mint',
+        tone: 'green',
       },
       {
         id: 'bedrock',
@@ -197,7 +197,7 @@ export const ARCHITECTURE_BLUEPRINTS: ArchitectureBlueprint[] = [
         whyItIsHere: 'No GPU clusters to rent or patch, and requests stay inside your AWS account boundary.',
         commonMistake: 'Requesting bedrock:InvokeModel without scoping the IAM resource ARN to the specific model IDs.',
         examTip: 'Amazon Bedrock is the managed service for invoking and customising foundation models on AWS.',
-        tone: 'magenta',
+        tone: 'pink',
       },
       {
         id: 'docs-store',

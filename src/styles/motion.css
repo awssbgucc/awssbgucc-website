@@ -18,9 +18,9 @@
 }
 
 /* ---------- Hero: cursor ---------- */
-.hero-cursor { display: inline-block; width: 0.42em; height: 0.78em; margin-left: 0.08em; vertical-align: -0.04em; background: var(--color-sbg-mint); }
+.hero-cursor { display: inline-block; width: 0.42em; height: 0.78em; margin-left: 0.08em; vertical-align: -0.04em; background: var(--color-sbg-green); }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-cursor { animation: cursor-blink 1060ms steps(1, end) 1300ms 3; }
+  .hero-cursor { animation: cursor-blink 1060ms steps(1, end) 1300ms 6; }
 }
 @keyframes cursor-blink { 50% { opacity: 0; } }
 
@@ -29,8 +29,9 @@
 .site-header { view-transition-name: site-header; }
 ::view-transition-group(site-header) { animation: none; }
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) { animation: route-out 160ms var(--ease-exit) both; }
-  ::view-transition-new(root) { animation: route-in 420ms var(--ease-brand) both; }
+  /* The next page paints over the last one in rows, like cells filling in, while the old page dims under it. */
+  ::view-transition-old(root) { animation: route-dim 360ms linear both; }
+  ::view-transition-new(root) { animation: route-cells 360ms steps(8, end) both; }
   /* Shared elements move with the brand ease; the rest of the page only fades. */
   ::view-transition-group(vt-art), ::view-transition-group(vt-title), ::view-transition-group(vt-date), ::view-transition-group(vt-photo) { animation-duration: 520ms; animation-timing-function: var(--ease-brand); }
   ::view-transition-old(vt-art), ::view-transition-new(vt-art), ::view-transition-old(vt-photo), ::view-transition-new(vt-photo) { height: 100%; object-fit: cover; }
@@ -43,6 +44,35 @@
 }
 @keyframes route-out { to { opacity: 0; } }
 @keyframes route-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes route-cells { from { clip-path: inset(0 0 100% 0); } }
+@keyframes route-dim { to { opacity: 0.35; } }
+
+/* ---------- First-visit intro (IntroCurtain) ---------- */
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; pointer-events: none; }
+.intro-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.intro-cols > span { background: var(--color-black); border-bottom: 8px solid var(--tone); margin-bottom: -8px; }
+.intro-stage { position: relative; display: grid; justify-items: center; gap: 22px; }
+.intro-label { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; color: var(--color-text-muted); }
+.intro-strip { width: 88px; height: 4px; background: var(--brand-strip); }
+html[data-intro='seen'] .intro { display: none; }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .intro { animation: intro-done 1ms linear 1750ms both; }
+  .intro .pixel-mark-build rect { animation-delay: calc(var(--d) * 48ms); }
+  .intro-label { animation: intro-type 560ms steps(31, end) 260ms both; }
+  .intro-strip { animation: intro-type 500ms steps(5, end) 420ms both; }
+  .intro-stage { animation: intro-stage-out 200ms steps(2, end) 980ms both; }
+  .intro-cols > span { animation: intro-lift 520ms cubic-bezier(0.7, 0, 0.2, 1) both; animation-delay: calc(1080ms + var(--i) * 60ms); }
+}
+@keyframes intro-type { from { clip-path: inset(0 100% 0 0); } }
+@keyframes intro-stage-out { to { opacity: 0; } }
+@keyframes intro-lift { to { transform: translateY(calc(-100% - 8px)); } }
+@keyframes intro-done { to { visibility: hidden; } }
+
+/* ---------- Route pending (RouteProgress) ---------- */
+/* While a public route loads, the brand strip fills across the top in five steps, then holds until the page commits. */
+.route-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: 3px; background: var(--brand-strip); clip-path: inset(0 100% 0 0); pointer-events: none; }
+html[data-route-pending] .route-progress { clip-path: inset(0 10% 0 0); transition: clip-path 1600ms steps(5, end); }
 /* Destination of a card's morph: only named after the old page has been captured, so names never clash. */
 html[data-vt-phase='new'] [data-vt-dest='art'] { view-transition-name: vt-art; }
 html[data-vt-phase='new'] [data-vt-dest='title'] { view-transition-name: vt-title; }
@@ -75,11 +105,12 @@ html[data-vt-phase='new'] [data-vt-dest='art'][data-reveal] > * { clip-path: non
 .status-explore .board-fill { border: 2px dashed var(--color-text-muted); }
 .board-tile[aria-selected='true'] .board-fill { width: 56px; }
 /* --tone fills blocks with the official colour; --tone-line draws lines, outlines and small cells, and deepens on
-   light so they stay visible. On dark the two are the same colour. */
+   light so they stay visible. On dark they are the kit colour, lifted a step for blue and purple. */
+.tone-orange { --tone: var(--color-sbg-orange); --tone-line: var(--color-orange); }
 .tone-purple { --tone: var(--color-sbg-purple); --tone-line: var(--color-purple); }
-.tone-mint { --tone: var(--color-sbg-mint); --tone-line: var(--color-lime); }
+.tone-green { --tone: var(--color-sbg-green); --tone-line: var(--color-lime); }
 .tone-blue { --tone: var(--color-sbg-blue); --tone-line: var(--color-blue); }
-.tone-magenta { --tone: var(--color-sbg-magenta); --tone-line: var(--color-magenta); }
+.tone-pink { --tone: var(--color-sbg-pink); --tone-line: var(--color-pink); }
 .tone-white { --tone: var(--color-text-strong); --tone-line: var(--color-text-strong); }
 
 .board-traces { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; display: none; }
@@ -135,7 +166,7 @@ html[data-vt-phase='new'] [data-vt-dest='art'][data-reveal] > * { clip-path: non
 @keyframes step-complete-down { from { transform: scaleY(0); } }
 
 /* ---------- Photos: viewer, filmstrip, wall ---------- */
-.photo-viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(22 29 38 / 0.97); color: var(--color-text); }
+.photo-viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / 0.96); color: var(--color-text); }
 .photo-viewer[open] { display: flex; flex-direction: column; }
 .photo-viewer::backdrop { background: rgb(0 0 0 / 0.7); }
 .photo-viewer-top, .photo-viewer-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; }
@@ -192,14 +223,15 @@ html[data-vt-phase='new'] [data-vt-dest='art'][data-reveal] > * { clip-path: non
 @keyframes portal-pending { from { transform: scaleX(0); } }
 @keyframes cta-pending { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
 
-/* Mobile menu: the current page carries the mint cell, and the stepped strip builds as the sheet opens. */
+/* Mobile menu: the current page carries the green cell, and the stepped strip builds as the sheet opens. */
 .mobile-sheet-links a[aria-current='page']::after { content: ''; width: 10px; height: 10px; margin-left: auto; align-self: center; background: var(--color-lime); }
 @media (prefers-reduced-motion: no-preference) {
-  .mobile-sheet[open] .mobile-sheet-steps span { animation: cell-build 420ms steps(4, end) both; }
-  .mobile-sheet[open] .mobile-sheet-steps span:nth-child(1) { animation-delay: 260ms; }
-  .mobile-sheet[open] .mobile-sheet-steps span:nth-child(2) { animation-delay: 340ms; }
-  .mobile-sheet[open] .mobile-sheet-steps span:nth-child(3) { animation-delay: 420ms; }
-  .mobile-sheet[open] .mobile-sheet-steps span:nth-child(4) { animation-delay: 500ms; }
+  .mobile-sheet[open] .mobile-sheet-glyphs > * { animation: cell-build 420ms steps(4, end) both; }
+  .mobile-sheet[open] .mobile-sheet-glyphs > :nth-child(1) { animation-delay: 260ms; }
+  .mobile-sheet[open] .mobile-sheet-glyphs > :nth-child(2) { animation-delay: 340ms; }
+  .mobile-sheet[open] .mobile-sheet-glyphs > :nth-child(3) { animation-delay: 420ms; }
+  .mobile-sheet[open] .mobile-sheet-glyphs > :nth-child(4) { animation-delay: 500ms; }
+  .mobile-sheet[open] .mobile-sheet-glyphs > :nth-child(5) { animation-delay: 580ms; }
   .mobile-sheet[open] .mobile-sheet-actions { animation: rise-in 420ms var(--ease-brand) both 320ms; }
 }
 
@@ -214,7 +246,7 @@ html[data-vt-phase='new'] [data-vt-dest='art'][data-reveal] > * { clip-path: non
 /* ---------- Projects ---------- */
 /* The stack reads left to right on hover: each chip lights in turn, the corner block grows to meet them. */
 .project-card .chip-row li { transition: border-color var(--dur-hover), color var(--dur-hover); transition-delay: calc(var(--i, 0) * 60ms); }
-.project-card:hover .chip-row li { border-color: var(--color-sbg-magenta); color: var(--color-text-strong); }
+.project-card:hover .chip-row li { border-color: var(--color-sbg-pink); color: var(--color-text-strong); }
 /* Empty state: the three slots are drawn as dashed outlines, then each fills its number cell in turn. */
 .project-slots li { position: relative; }
 .project-slots li::before { content: ''; position: absolute; inset: 8px; border: 1px dashed var(--color-border-strong); pointer-events: none; opacity: 0; transition: opacity var(--dur-hover); }
@@ -239,11 +271,11 @@ html[data-vt-phase='new'] [data-vt-dest='art'][data-reveal] > * { clip-path: non
 .edition-terms a { text-decoration: underline; text-underline-offset: 4px; }
 .edition-art { position: relative; aspect-ratio: 16 / 9; margin: 0; border: 1px solid var(--color-border-strong); }
 .edition-art img { object-fit: contain; }
-/* Motif: six steps in the edition's colours, the last one mint for "the day". */
+/* Motif: six steps in the edition's colours, the last one green for "the day". */
 .edition-motif { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; gap: 6px; height: 220px; }
 .edition-motif span { height: calc((var(--i) + 1) * 16.6%); background: var(--ed-accent); }
 .edition-motif span:nth-child(even) { background: var(--ed-second); }
-.edition-motif span:last-child { background: var(--color-sbg-mint); }
+.edition-motif span:last-child { background: var(--color-sbg-green); }
 @media (min-width: 640px) { .edition-facts { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1024px) {
   .edition-hero { padding: 64px 0 80px; }
@@ -302,6 +334,6 @@ html[data-vt-phase='new'] [data-vt-dest='art'][data-reveal] > * { clip-path: non
 [data-fade='waiting'] .pixel-marker, [data-fade='waiting'] .pixel-ring { animation: none; }
 
 /* Dev-only concept page (/styleguide/motion) */
-.concept-label { padding: 12px 16px; font-family: var(--font-display); font-size: 12px; color: var(--color-grey-850); background: var(--color-sbg-mint); }
+.concept-label { padding: 12px 16px; font-family: var(--font-display); font-size: 12px; color: var(--color-black); background: var(--color-sbg-green); }
 .concept-held { margin-top: 28px; display: grid; gap: 10px; color: var(--color-text); }
 .concept-held .type-label { display: block; color: var(--color-text-muted); }

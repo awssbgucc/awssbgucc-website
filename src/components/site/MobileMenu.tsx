@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { Link } from '@/components/site/motion/TransitionLink';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { GlyphTile } from '@/components/ui/brand/GlyphTile';
 import { ThemeSelector } from '@/components/ui/ThemeSelector';
 import { Cta } from './Cta';
 
@@ -80,7 +81,7 @@ export function MobileMenu({ meetupUrl, whatsappUrl, links }: Props) {
           </ul>
         </nav>
         <div className="mobile-sheet-actions">
-          <Cta href={meetupUrl} variant="mint">Join on Meetup</Cta>
+          <Cta href={meetupUrl} variant="green">Join on Meetup</Cta>
           <Cta href="/builder" variant="line">Builder Portal</Cta>
           {whatsappUrl && <Cta href={whatsappUrl} variant="arrow">WhatsApp community</Cta>}
         </div>
@@ -88,7 +89,13 @@ export function MobileMenu({ meetupUrl, whatsappUrl, links }: Props) {
           <p className="type-label text-text-muted" aria-hidden>Appearance</p>
           <ThemeSelector labelled />
         </div>
-        <div className="mobile-sheet-steps" aria-hidden="true"><span /><span /><span /><span /></div>
+        <div className="mobile-sheet-glyphs" aria-hidden="true">
+          <GlyphTile glyph="split-d" tone="orange" />
+          <span />
+          <GlyphTile glyph="link" tone="blue" />
+          <span />
+          <GlyphTile glyph="arc" tone="pink" />
+        </div>
       </dialog>
     </div>
   );

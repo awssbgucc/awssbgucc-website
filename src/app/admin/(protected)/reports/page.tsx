@@ -53,7 +53,7 @@ export default async function ReportsPage() {
           icon={<Activity aria-hidden size={18} />}
           tone="purple"
         />
-        <StatCard label="Check-ins recorded" value={checkIns} icon={<CheckSquare aria-hidden size={18} />} tone="magenta" />
+        <StatCard label="Check-ins recorded" value={checkIns} icon={<CheckSquare aria-hidden size={18} />} tone="pink" />
         <StatCard label="Approved projects" value={approvedProjects} icon={<FolderGit2 aria-hidden size={18} />} tone="lime" />
         {submissions.map((s) => (
           <StatCard
@@ -123,8 +123,8 @@ export default async function ReportsPage() {
                           <span className="truncate text-text">{label}</span>
                           <span className="font-display text-xs text-text-muted tabular-nums">{count}</span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-bg-alt">
-                          <div className="h-full rounded-full bg-lime" style={{ width }} />
+                        <div className="h-1.5 w-full overflow-hidden bg-bg-alt">
+                          <div className="h-full bg-lime" style={{ width }} />
                         </div>
                       </li>
                     );

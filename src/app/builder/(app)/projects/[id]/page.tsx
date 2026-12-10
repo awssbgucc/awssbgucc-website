@@ -42,7 +42,7 @@ export default async function EditProjectPage({ params }: Props) {
           <MemberProjectForm project={project} />
         </Panel>
         <div className="flex flex-col gap-6">
-          <Panel tone="mint" title="Status">
+          <Panel tone="green" title="Status">
             <p className="text-sm text-text-muted">{STATUS_HELP[project.status]}</p>
             {project.reviewNote && (
               <p className="mt-3 rounded-sm border border-border-strong bg-bg p-3 text-sm text-text-strong">

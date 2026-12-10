@@ -57,7 +57,7 @@ export default async function ProjectPage({ params }: Props) {
             )}
             {(project.demoUrl || project.repoUrl) && (
               <div className="project-links">
-                {project.demoUrl && <Cta href={project.demoUrl} variant="mint">View live project</Cta>}
+                {project.demoUrl && <Cta href={project.demoUrl} variant="green">View live project</Cta>}
                 {project.repoUrl && <Cta href={project.repoUrl} variant="line">Source code</Cta>}
               </div>
             )}

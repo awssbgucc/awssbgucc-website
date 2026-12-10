@@ -2,9 +2,9 @@ import { expect, test, type Page } from '@playwright/test';
 import { cleanUp, isLocalDatabase, makeAdmin, makeUser, signIn } from './helpers';
 
 // Appearance: System, Light and Dark, across the public site, the Builder Portal and the dashboard.
-// The page background is the plainest proof of which theme is showing: Grey 850 on dark, paper on light.
-const DARK_BG = 'rgb(22, 29, 38)';
-const LIGHT_BG = 'rgb(244, 242, 237)';
+// The page background is the plainest proof of which theme is showing: black on dark, light grey on light.
+const DARK_BG = 'rgb(0, 0, 0)';
+const LIGHT_BG = 'rgb(245, 245, 245)';
 const KEY = 'sbg-theme';
 
 const theme = (page: Page) => page.evaluate(() => ({ theme: document.documentElement.dataset.theme, pref: document.documentElement.dataset.themePref }));
@@ -222,7 +222,7 @@ test.describe('surfaces that stay dark, and the phone menu', () => {
     await thumb.click();
     const viewer = page.locator('dialog.photo-viewer[open]');
     await expect(viewer).toBeVisible();
-    expect(await viewer.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(22, 29, 38, 0.97)');
+    expect(await viewer.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0.96)');
     expect(await viewer.locator('.photo-viewer-button').first().evaluate((el) => getComputedStyle(el).color)).toBe('rgb(255, 255, 255)');
     await page.keyboard.press('Escape');
     await context.close();

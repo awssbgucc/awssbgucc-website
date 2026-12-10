@@ -1,7 +1,7 @@
 import data from '@assets/pixel-art/sbg-icons.json';
 
 export type SbgIconName = keyof typeof data.icons;
-export type SbgTone = 'purple' | 'mint' | 'blue' | 'magenta' | 'white';
+export type SbgTone = 'orange' | 'purple' | 'green' | 'blue' | 'pink' | 'white';
 
 // Each official icon ships in every palette colour, so a tone picks one of those variants. Cells are merged by row.
 export function SbgIcon({ name, tone = 'white', size = 32, label }: { name: SbgIconName; tone?: SbgTone; size?: number; label?: string }) {

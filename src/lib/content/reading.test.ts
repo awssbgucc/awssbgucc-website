@@ -74,7 +74,7 @@ describe('postCategory', () => {
     expect(postCategory({ externalUrl: 'https://example.com/post', title: 'X', excerpt: 'Y' }, true)).toEqual({
       key: 'external',
       label: 'External',
-      tone: 'magenta',
+      tone: 'pink',
     });
     expect(postCategory({ externalUrl: null, title: 'Notes', excerpt: 'Summary' }, true)).toEqual({
       key: 'event',
@@ -89,7 +89,7 @@ describe('postCategory', () => {
     expect(postCategory({ externalUrl: null, title: 'Community update', excerpt: 'General news' }, false)).toEqual({
       key: 'notes',
       label: 'Community notes',
-      tone: 'mint',
+      tone: 'green',
     });
   });
 });

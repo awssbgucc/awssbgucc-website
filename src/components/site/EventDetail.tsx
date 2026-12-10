@@ -64,7 +64,7 @@ export function EventDetail({ event, attendance = null, resources = [], recap = 
           <h1 className="event-title" data-vt-dest="title">{event.title}</h1>
           <p className="event-summary">{event.summary}</p>
         </div>
-        <div className={`event-date block-${past ? tone : 'mint'}`} data-vt-dest="date">
+        <div className={`event-date block-${past ? tone : 'green'}`} data-vt-dest="date">
           <span className="type-label">{when.weekday}</span>
           <span className="event-date-day">{when.day}</span>
           <span className="type-label">{when.month} {when.year}</span>
@@ -79,7 +79,7 @@ export function EventDetail({ event, attendance = null, resources = [], recap = 
           <div><dt>Where</dt><dd>{event.venue ?? 'Online'}</dd></div>
         </dl>
         <div className="fact-strip-action">
-          {event.meetupUrl && <Cta href={event.meetupUrl} variant={past ? 'line' : 'mint'}>{past ? 'View Meetup listing' : 'RSVP on Meetup'}</Cta>}
+          {event.meetupUrl && <Cta href={event.meetupUrl} variant={past ? 'line' : 'green'}>{past ? 'View Meetup listing' : 'RSVP on Meetup'}</Cta>}
         </div>
       </div>
 

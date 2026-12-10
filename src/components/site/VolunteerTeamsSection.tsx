@@ -123,7 +123,7 @@ export function VolunteerTeamsSection({ teams }: { teams: VolunteerTeamItem[] })
                   <button
                     type="button"
                     onClick={() => openFormFor(team.slug)}
-                    className={`cta ${isSelected ? 'cta-line' : 'cta-mint'}`}
+                    className={`cta ${isSelected ? 'cta-line' : 'cta-green'}`}
                   >
                     <span>{isSelected ? 'Selected below' : 'Apply to join'}</span>
                     <ArrowRight size={16} aria-hidden />
@@ -333,7 +333,7 @@ export function VolunteerTeamsSection({ teams }: { teams: VolunteerTeamItem[] })
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="cta cta-mint disabled:cursor-not-allowed disabled:opacity-60"
+                  className="cta cta-green disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <span>{status === 'submitting' ? 'Submitting' : 'Submit application'}</span>
                   <ArrowRight size={16} aria-hidden />

@@ -53,7 +53,7 @@ export default async function MemberSignInPage({ searchParams }: Props) {
               {WHAT_YOU_DO.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <span key={item.title} className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-card px-2.5 py-1 text-xs font-medium text-text-strong">
+                  <span key={item.title} className="inline-flex items-center gap-1.5 border border-border-strong bg-card px-2.5 py-1 text-xs font-medium text-text-strong">
                     <Icon size={12} aria-hidden className={item.tone} />
                     <span>{item.title}</span>
                   </span>
@@ -69,7 +69,7 @@ export default async function MemberSignInPage({ searchParams }: Props) {
                   <div>
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-semibold text-text-strong">Sample Builder Pass</p>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-lime/40 bg-lime/10 px-2 py-0.5 font-display text-[10px] font-medium text-lime">
+                      <span className="inline-flex items-center gap-1 border border-lime/40 bg-lime/10 px-2 py-0.5 font-display text-[10px] font-medium text-lime">
                         <Sparkles size={10} aria-hidden />
                         Checked in
                       </span>

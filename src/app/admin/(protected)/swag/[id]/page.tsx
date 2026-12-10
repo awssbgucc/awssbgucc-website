@@ -81,7 +81,7 @@ export default async function EditSwagItemPage({ params }: Props) {
                           </td>
                           <td className={`${TD} text-xs`}>{move.actorEmail}</td>
                           <td className={TD}>
-                            <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${badge.classes}`}>
+                            <span className={`inline-flex items-center border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${badge.classes}`}>
                               {badge.label}
                             </span>
                           </td>

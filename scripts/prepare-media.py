@@ -74,27 +74,8 @@ def main():
     if not KIT.exists():
         print('Brand kit not extracted to', KIT, '- skipping brand files')
         return
-    brand = ROOT / 'public/brand'
-    # Wordmark: the white-text brandmark. Its Grey 850 panel is dropped and the view box trimmed to the
-    # lettering plus clear space. The letter outlines are copied unchanged.
-    svg = (KIT / 'Brandmarks/Primary/SVG/AWS Student Builder Group_RGB_Brandmark_Mint.svg').read_text()
-    paths = re.findall(r'<path [^>]*/>', svg)
-    # The matching PNG shares the 3000 by 750 canvas, so its light pixels give the lettering bounds.
-    raster = Image.open(KIT / 'Brandmarks/Primary/PNG/AWS Student Builder Group_RGB_Brandmark_Purple.png').convert('L')
-    x0, y0, x1, y1 = raster.point(lambda v: 255 if v > 128 else 0).getbbox()
-    pad = round((y1 - y0) / 2)
-    view = f'{x0 - pad} {y0 - pad} {x1 - x0 + 2 * pad} {y1 - y0 + 2 * pad}'
-    brand.mkdir(parents=True, exist_ok=True)
-    (brand / 'sbg-wordmark-white.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" fill="none">{"".join(paths)}</svg>\n')
-    print('wordmark viewBox', view)
-    # The light theme's wordmark: the kit's Grey 850 lettering (the file named Magenta, on a white panel). Same
-    # outlines byte for byte, same trim and view box; only the panel is dropped (Joel, 17 Nov 2026).
-    svg = (KIT / 'Brandmarks/Primary/SVG/AWS Student Builder Group_RGB_Brandmark_Magenta.svg').read_text()
-    paths = re.findall(r'<path [^>]*/>', svg)
-    (brand / 'sbg-wordmark-grey850.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" fill="none">{"".join(paths)}</svg>\n')
-    for name, colour in [('White', 'purple'), ('Purple', 'mint'), ('Grey 850', 'blue'), ('Mint', 'magenta')]:
-        source = (KIT / f'Program Icon/SVG/AWS Student Builder Group_RGB_Program Icon_{name}.svg').read_text()
-        (brand / f'sbg-chip-{colour}.svg').write_text(source)
+    # The logo files in public/brand come from the Dec 2026 identity kit (brand-kit/, src/lib/brand.ts), not from
+    # this archive. Only the pixel icons are still traced from it.
     # Every icon ships in every palette colour, and several files are misnamed, so each shape is stored
     # once as a cell grid and rendered in an official palette colour by the SbgIcon component.
     icons = {'bolt': 'Bolt_Mint', 'clock': 'Clock_Mint', 'brackets-double': 'Double Bracket Smile_Grey 850',

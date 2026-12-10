@@ -3,8 +3,8 @@
 import { useEffect, useRef } from 'react';
 import { reducedMotion } from '@/lib/motion';
 
-// The order the official SBG backgrounds step through.
-const TONES = ['--color-sbg-purple', '--color-sbg-blue', '--color-sbg-magenta', '--color-sbg-mint'];
+// The kit's five brights, in pixel-mark order.
+const TONES = ['--color-sbg-orange', '--color-sbg-green', '--color-sbg-blue', '--color-sbg-purple', '--color-sbg-pink'];
 // A lit cell fades out in three steps, like the stepped blocks, never a smooth glow.
 const STEPS = [
   { until: 160, alpha: 0.34 },
@@ -15,7 +15,7 @@ const STEPS = [
 type Lit = { col: number; row: number; tone: number; born: number };
 
 /**
- * The hero's hairline grid, alive: cells under the pointer light in the programme colours and step back out, as if the
+ * The hero's hairline grid, alive: cells under the pointer light in the kit colours and step back out, as if the
  * visitor were placing blocks. A tap on the open grid lights a three-step stair. It draws only while cells are lit,
  * stops off screen and in background tabs, and does nothing under reduced motion. Decorative, so it is hidden from
  * assistive technology.

@@ -14,8 +14,8 @@ export const BANNERS: Option[] = [
 ];
 
 export const ACCENTS: Option[] = [
-  { key: 'lime', label: 'Lime', free: true },
-  { key: 'cyan', label: 'Cyan', free: true },
+  { key: 'lime', label: 'Green', free: true },
+  { key: 'cyan', label: 'Blue', free: true },
   { key: 'sky', label: 'Sky', free: false },
   { key: 'lavender', label: 'Lavender', free: false },
 ];

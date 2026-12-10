@@ -27,7 +27,7 @@ export function CountdownBadge({ startsAtIso, initialNowMs }: { startsAtIso: str
   }, [targetMs]);
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan/40 bg-cyan/8 px-2.5 py-0.5 font-display text-xs font-medium text-cyan">
+    <span className="inline-flex items-center gap-1.5 border border-cyan/40 bg-cyan/8 px-2.5 py-0.5 font-display text-xs font-medium text-cyan">
       <Clock size={12} aria-hidden />
       <span>{label}</span>
     </span>

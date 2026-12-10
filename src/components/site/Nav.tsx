@@ -24,7 +24,7 @@ export async function Nav() {
           <Link href="/builder" className="nav-link">
             Builder Portal
           </Link>
-          <Cta href={meetupUrl} variant="mint">Join on Meetup</Cta>
+          <Cta href={meetupUrl} variant="green">Join on Meetup</Cta>
         </div>
         <MobileMenu meetupUrl={meetupUrl} whatsappUrl={whatsappUrl} links={links} />
       </Container>

@@ -5,7 +5,7 @@ import { useCallback, useLayoutEffect, useRef } from 'react';
 import { Link } from './motion/TransitionLink';
 
 /**
- * Marks the section you are in with a mint cell, the same cell that marks Cape Coast on the map. The cell slides to
+ * Marks the section you are in with a green cell, the same cell that marks Cape Coast on the map. The cell slides to
  * whichever link the pointer or keyboard focus is on, and back to the current page when it leaves. Without
  * JavaScript the current page keeps its static marker from CSS.
  */

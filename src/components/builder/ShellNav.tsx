@@ -25,7 +25,7 @@ const ALL = NAV_GROUPS.flatMap((group) => group.items);
 function Count({ value }: { value: number }) {
   if (value === 0) return null;
   return (
-    <span className="ml-auto rounded-full bg-sbg-mint px-1.5 font-display text-[11px] leading-5 font-medium text-grey-850">
+    <span className="ml-auto bg-sbg-green px-1.5 font-display text-[11px] leading-5 font-medium text-black">
       <span className="sr-only">, </span>
       {value > 99 ? '99+' : value}
       <span className="sr-only"> unread</span>
@@ -103,7 +103,7 @@ export function MobileNav({ unread, footer }: { unread: number; footer: ReactNod
                   aria-current={active ? 'page' : undefined}
                   className={`relative flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-medium ${active ? 'text-text-strong' : 'text-text-muted'}`}
                 >
-                  {active && <span aria-hidden className="absolute top-0 h-0.5 w-8 rounded-full bg-lime" />}
+                  {active && <span aria-hidden className="absolute top-0 h-0.5 w-8 bg-lime" />}
                   <Icon aria-hidden size={18} className={active ? 'text-lime' : ''} />
                   {label}
                 </Link>
@@ -118,10 +118,10 @@ export function MobileNav({ unread, footer }: { unread: number; footer: ReactNod
               onClick={() => setOpen(!open)}
               className={`relative flex min-h-14 w-full flex-col items-center justify-center gap-1 text-[11px] font-medium ${moreActive || open ? 'text-text-strong' : 'text-text-muted'}`}
             >
-              {(moreActive || open) && <span aria-hidden className="absolute top-0 h-0.5 w-8 rounded-full bg-lime" />}
+              {(moreActive || open) && <span aria-hidden className="absolute top-0 h-0.5 w-8 bg-lime" />}
               {open ? <X aria-hidden size={18} /> : <MoreHorizontal aria-hidden size={18} className={moreActive ? 'text-lime' : ''} />}
               More
-              {unread > 0 && <span aria-hidden className="absolute top-2.5 right-[calc(50%-14px)] size-2 rounded-full bg-lime" />}
+              {unread > 0 && <span aria-hidden className="absolute top-2.5 right-[calc(50%-14px)] size-2 bg-lime" />}
               {unread > 0 && <span className="sr-only">, {unread} unread notifications</span>}
             </button>
           </li>
@@ -138,7 +138,7 @@ export function MobileNav({ unread, footer }: { unread: number; footer: ReactNod
             onClick={(e) => e.stopPropagation()}
             className="portal-sheet max-h-[82dvh] overflow-y-auto rounded-t-xl border-t border-border-strong bg-bg px-5 pt-3 pb-6"
           >
-            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-border-strong" aria-hidden="true" />
+            <div className="mx-auto mb-4 h-1 w-10 bg-border-strong" aria-hidden="true" />
             <div className="mb-3 flex items-center justify-between">
               <p className="type-label text-text-muted">Portal pages</p>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="inline-flex size-9 items-center justify-center rounded-sm border border-border-strong text-text-muted hover:text-text-strong">

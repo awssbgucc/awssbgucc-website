@@ -55,7 +55,7 @@ export default async function SessionPage({ params }: Props) {
           </Panel>
 
           {checkIn && (
-            <Panel id="feedback" tone="mint" title="Session feedback" className="scroll-mt-20">
+            <Panel id="feedback" tone="green" title="Session feedback" className="scroll-mt-20">
               <SessionFeedbackForm
                 eventId={event.id}
                 existing={feedback ? { rating: feedback.rating, topicRequest: feedback.topicRequest, comment: feedback.comment } : null}

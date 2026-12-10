@@ -15,7 +15,7 @@ export default async function NewProjectPage() {
         <Panel tone="blue">
           <MemberProjectForm />
         </Panel>
-        <Panel tone="mint" title="Before you submit" className="self-start">
+        <Panel tone="green" title="Before you submit" className="self-start">
           <ProjectGuidance />
         </Panel>
       </div>

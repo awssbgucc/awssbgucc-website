@@ -81,7 +81,7 @@ export function ProjectCommunityCard({
             aria-pressed={hasKudo}
             aria-label={`Give kudos to ${project.title}`}
             className={`inline-flex min-h-9 items-center gap-1.5 rounded-sm border px-2.5 font-display text-xs transition-colors ${
-              hasKudo ? 'border-magenta/60 bg-magenta/10 text-magenta' : 'border-border-strong bg-bg text-text-muted hover:text-text-strong'
+              hasKudo ? 'border-pink/60 bg-pink/10 text-pink' : 'border-border-strong bg-bg text-text-muted hover:text-text-strong'
             }`}
           >
             <Heart size={13} aria-hidden className={hasKudo ? 'fill-current' : ''} />

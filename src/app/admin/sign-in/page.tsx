@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { PixelMark } from '@/components/ui/brand/PixelMark';
 import Link from 'next/link';
 import { GoogleSignIn } from '@/components/admin/GoogleSignIn';
 import { ThemeSelector } from '@/components/ui/ThemeSelector';
@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: 'Sign in' };
 
 type Props = { searchParams: Promise<{ error?: string }> };
 
-// The official chip from the brand kit, used here instead of the pixel trace (W7 in tasks/todo.md).
+// The standalone SBG pixel mark, the final logo from the Dec 2026 kit.
 export default async function SignInPage({ searchParams }: Props) {
   const { error } = await searchParams;
   return (
@@ -18,7 +18,7 @@ export default async function SignInPage({ searchParams }: Props) {
       <div className="w-full max-w-sm rounded-lg border border-border-strong bg-card p-8 text-center">
         {error ? (
           <div className="flex flex-col items-center gap-4">
-            <Image src="/brand/sbg-chip-purple.svg" alt="" width={48} height={48} unoptimized />
+            <PixelMark size={48} />
             <p role="alert" className="text-sm font-medium text-danger">
               {NO_ACCESS_MESSAGE}
             </p>
@@ -28,7 +28,7 @@ export default async function SignInPage({ searchParams }: Props) {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-4">
-            <Image src="/brand/sbg-chip-purple.svg" alt="" width={52} height={52} unoptimized />
+            <PixelMark size={52} />
             <div>
               <h1 className="text-2xl font-semibold tracking-tight text-text-strong">Sign in</h1>
               <p className="mt-1 text-sm text-text-muted">Core team dashboard for AWS SBG UCC.</p>

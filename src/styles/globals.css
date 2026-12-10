@@ -4,76 +4,89 @@
   /* Clears the default palette, so only the tokens below can be used */
   --color-*: initial;
 
+  /* SBG identity, Dec 2026 (brand-kit/, docs/DESIGN.md "New SBG identity"). Dark is the kit's own look: pure black,
+     neutral steps above it, never navy. The light values are in the light block below. */
+
   /* Surfaces */
-  --color-bg: #161d26;
-  --color-bg-alt: #1a222d;
-  --color-card: #1d2630;
-  --color-card-raised: #232e3c;
-  --color-border: rgb(255 255 255 / 0.07);
-  --color-border-strong: rgb(255 255 255 / 0.14);
+  --color-bg: #000000;
+  --color-bg-alt: #0a0a0b;
+  --color-card: #111113;
+  --color-card-raised: #19191c;
+  --color-border: rgb(255 255 255 / 0.1);
+  --color-border-strong: #656871; /* the kit's rule colour */
 
   /* Text */
-  --color-text: #e8ecf2;
-  --color-text-muted: #9aa5b4;
-  --color-text-faint: #6b7685; /* fails 4.5:1 on every surface, so not for text */
+  --color-text: #e7e8ea;
+  --color-text-muted: #a1a4ab;
+  --color-text-faint: #6e7179; /* non-text only: under 4.5:1 on the raised surface */
   --color-white: #ffffff;
+  --color-black: #000000; /* the kit's black: text on every brand fill and glyph tile, in both themes */
 
-  /* Accents. Purple and lime now carry the official SBG Purple and Mint (brand kit SVG fills, 11 Nov 2026). */
-  --color-purple: #ad5cff;
-  --color-lavender: #c4b5fd;
-  --color-sky: #8ab8f8;
-  --color-cyan: #38d9f5;
-  --color-lime: #00e582;
+  /* Role colours: text, lines up to 2px and marks up to 12px. Kit hues; blue and purple are lifted a step because the
+     exact values fall under 4.5:1 on the raised surface. The names predate the kit and stay, because lime, cyan, sky
+     and lavender are stored member accent keys. */
+  --color-lime: #6ee750; /* kit Green: here and now, success */
+  --color-purple: #b660ff; /* kit Purple */
+  --color-lavender: #cfa3ff; /* kit Purple, light */
+  --color-blue: #2388ff; /* kit Blue */
+  --color-sky: #82b8ff; /* kit Blue, light */
+  --color-cyan: #2388ff; /* kit Blue */
+  --color-pink: #ff4d8b; /* kit Pink */
+  --color-orange: #ff6200; /* kit Orange */
 
-  /* Official SBG palette for blocks, with Grey 850 text on them. Amber is not used (COMPLIANCE rule 10). */
-  --color-sbg-purple: #ad5cff;
-  --color-sbg-mint: #00e582;
-  --color-sbg-blue: #42b4ff;
-  --color-sbg-magenta: #ff57e9;
+  /* Brand fills: the kit's brights, exact and the same in both themes, always with black text. */
+  --color-sbg-orange: #ff6200;
+  --color-sbg-green: #6ee750;
+  --color-sbg-blue: #0578ff;
+  --color-sbg-purple: #b052ff;
+  --color-sbg-pink: #ff4d8b;
+  /* The darks of each pair appear only inside the pixel mark, never in the interface. */
+  --color-sbg-orange-dark: #a6360d;
+  --color-sbg-green-dark: #3b4400;
+  --color-sbg-blue-dark: #013357;
+  --color-sbg-purple-dark: #580e98;
+  --color-sbg-pink-dark: #8f0a3e;
+  --color-sbg-rule: #656871;
 
   /* Single-purpose */
-  --color-logo-purple: #ad5cff;
   --color-danger: #f87171;
 
-  /* Appearance roles (17 Nov 2026). Each dark value equals the colour the role used before it had a name, so
-     the dark theme is unchanged. Light values are in the light block below. See docs/DESIGN.md, Appearance. */
-  --color-text-strong: #ffffff; /* headings and the strongest text; was --color-white */
+  /* Appearance roles (17 Nov 2026), on the kit values from 10 Dec 2026. See docs/DESIGN.md, Appearance. */
+  --color-text-strong: #ffffff; /* headings and the strongest text */
   --color-primary: #ffffff; /* primary button fill */
-  --color-on-primary: #161d26; /* text on the primary fill */
-  --color-grey-850: #161d26; /* official Grey 850: text on brand blocks and dark scrims, in both themes */
-  --color-blue: #42b4ff; /* SBG Blue as text and lines; the fill stays --color-sbg-blue */
-  --color-magenta: #ff57e9; /* SBG Magenta as text and lines; the fill stays --color-sbg-magenta */
-  --color-success: #00e582;
-  --color-warning: #8ab8f8; /* sky, as "Changes requested"; no orange (COMPLIANCE rule 10) */
-  --color-focus: #38d9f5;
-  --color-input: #161d26;
-  --color-input-border: rgb(255 255 255 / 0.14);
-  --color-nav: rgb(22 29 38 / 0.94);
-  --color-grid-line: rgb(255 255 255 / 0.05);
-  --color-hover-tint: rgb(255 255 255 / 0.025);
+  --color-on-primary: #000000; /* text on the primary fill */
+  --color-success: #6ee750;
+  --color-warning: #ff6200; /* kit Orange, as "Changes requested" */
+  --color-focus: #2388ff;
+  --color-input: #000000;
+  --color-input-border: #6e7179;
+  --color-nav: rgb(0 0 0 / 0.92);
+  --color-grid-line: rgb(101 104 113 / 0.3); /* the kit's rule colour, at 30% for background cells */
+  --color-hover-tint: rgb(255 255 255 / 0.03);
   --color-press-tint: rgb(255 255 255 / 0.08);
   --color-pending-tint: rgb(255 255 255 / 0.16);
-  --color-overlay: rgb(0 0 0 / 0.6);
+  --color-overlay: rgb(0 0 0 / 0.7);
 
-  /* Type */
+  /* Type. Geist stands in until the official SBG fonts arrive: swap the two files in src/app/layout.tsx. */
   --font-display: var(--font-mono-face), ui-monospace, monospace;
   --font-sans: var(--font-sans-face), system-ui, sans-serif;
 
-  /* Radius: small, consistent */
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  /* Radius: nothing in the kit is rounded, so every radius token is zero. */
+  --radius: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
 
   /* Motion */
   --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 :root {
-  --grad-brand: linear-gradient(90deg, var(--color-purple) 0%, var(--color-sky) 55%, var(--color-cyan) 100%);
-}
-
-:root {
   color-scheme: dark;
-  /* Which logo file shows: the white wordmark on dark, the Grey 850 one on light. */
+  /* Which lockup file shows: the transparent one on dark, the on-black plate on light. */
   --show-on-dark: block;
   --show-on-light: none;
 }
@@ -88,39 +101,40 @@
   color-scheme: light;
   --show-on-dark: none;
   --show-on-light: block;
-  --marker-outline: #161d26;
-  --projector-bg: #1a222d;
-  --color-bg: #f4f2ed;
-  --color-bg-alt: #ebe8e1;
-  --color-card: #fbfaf7;
+  --marker-outline: #000000;
+  --projector-bg: #0a0a0b;
+  --color-bg: #f5f5f5;
+  --color-bg-alt: #ebebeb;
+  --color-card: #fafafa;
   --color-card-raised: #ffffff;
-  --color-border: rgb(22 29 38 / 0.11);
-  --color-border-strong: rgb(22 29 38 / 0.22);
-  --color-text: #1f2731;
-  --color-text-strong: #161d26;
-  --color-text-muted: #525c69;
-  --color-text-faint: #7d8591;
-  --color-purple: #7b33d1;
-  --color-lavender: #5f45b8;
-  --color-sky: #2b5fae;
-  --color-cyan: #00657a;
-  --color-lime: #00683f;
-  --color-blue: #085f97;
-  --color-magenta: #a81690;
+  --color-border: rgb(0 0 0 / 0.1);
+  --color-border-strong: #8c8f96;
+  --color-text: #1c1d20;
+  --color-text-strong: #000000;
+  --color-text-muted: #55585f;
+  --color-text-faint: #7b7e86;
+  --color-purple: #843ebf;
+  --color-lavender: #6e45b0;
+  --color-sky: #2c5ba3;
+  --color-cyan: #045ec7;
+  --color-lime: #356f26;
+  --color-blue: #045ec7;
+  --color-pink: #ab345d;
+  --color-orange: #a64000;
   --color-danger: #b42318;
-  --color-success: #00683f;
-  --color-warning: #2b5fae;
-  --color-primary: #161d26;
+  --color-success: #356f26;
+  --color-warning: #a64000;
+  --color-primary: #000000;
   --color-on-primary: #ffffff;
-  --color-focus: #00657a;
+  --color-focus: #045ec7;
   --color-input: #ffffff;
-  --color-input-border: #7d8591;
-  --color-nav: rgb(244 242 237 / 0.94);
-  --color-grid-line: rgb(22 29 38 / 0.06);
-  --color-hover-tint: rgb(22 29 38 / 0.035);
-  --color-press-tint: rgb(22 29 38 / 0.06);
-  --color-pending-tint: rgb(22 29 38 / 0.12);
-  --color-overlay: rgb(22 29 38 / 0.4);
+  --color-input-border: #75787f;
+  --color-nav: rgb(245 245 245 / 0.94);
+  --color-grid-line: rgb(101 104 113 / 0.22);
+  --color-hover-tint: rgb(0 0 0 / 0.035);
+  --color-press-tint: rgb(0 0 0 / 0.06);
+  --color-pending-tint: rgb(0 0 0 / 0.12);
+  --color-overlay: rgb(0 0 0 / 0.4);
 }
 
 @media (prefers-color-scheme: light) {
@@ -128,39 +142,40 @@
     color-scheme: light;
     --show-on-dark: none;
     --show-on-light: block;
-    --marker-outline: #161d26;
-    --projector-bg: #1a222d;
-    --color-bg: #f4f2ed;
-    --color-bg-alt: #ebe8e1;
-    --color-card: #fbfaf7;
+    --marker-outline: #000000;
+    --projector-bg: #0a0a0b;
+    --color-bg: #f5f5f5;
+    --color-bg-alt: #ebebeb;
+    --color-card: #fafafa;
     --color-card-raised: #ffffff;
-    --color-border: rgb(22 29 38 / 0.11);
-    --color-border-strong: rgb(22 29 38 / 0.22);
-    --color-text: #1f2731;
-    --color-text-strong: #161d26;
-    --color-text-muted: #525c69;
-    --color-text-faint: #7d8591;
-    --color-purple: #7b33d1;
-    --color-lavender: #5f45b8;
-    --color-sky: #2b5fae;
-    --color-cyan: #00657a;
-    --color-lime: #00683f;
-    --color-blue: #085f97;
-    --color-magenta: #a81690;
+    --color-border: rgb(0 0 0 / 0.1);
+    --color-border-strong: #8c8f96;
+    --color-text: #1c1d20;
+    --color-text-strong: #000000;
+    --color-text-muted: #55585f;
+    --color-text-faint: #7b7e86;
+    --color-purple: #843ebf;
+    --color-lavender: #6e45b0;
+    --color-sky: #2c5ba3;
+    --color-cyan: #045ec7;
+    --color-lime: #356f26;
+    --color-blue: #045ec7;
+    --color-pink: #ab345d;
+    --color-orange: #a64000;
     --color-danger: #b42318;
-    --color-success: #00683f;
-    --color-warning: #2b5fae;
-    --color-primary: #161d26;
+    --color-success: #356f26;
+    --color-warning: #a64000;
+    --color-primary: #000000;
     --color-on-primary: #ffffff;
-    --color-focus: #00657a;
+    --color-focus: #045ec7;
     --color-input: #ffffff;
-    --color-input-border: #7d8591;
-    --color-nav: rgb(244 242 237 / 0.94);
-    --color-grid-line: rgb(22 29 38 / 0.06);
-    --color-hover-tint: rgb(22 29 38 / 0.035);
-    --color-press-tint: rgb(22 29 38 / 0.06);
-    --color-pending-tint: rgb(22 29 38 / 0.12);
-    --color-overlay: rgb(22 29 38 / 0.4);
+    --color-input-border: #75787f;
+    --color-nav: rgb(245 245 245 / 0.94);
+    --color-grid-line: rgb(101 104 113 / 0.22);
+    --color-hover-tint: rgb(0 0 0 / 0.035);
+    --color-press-tint: rgb(0 0 0 / 0.06);
+    --color-pending-tint: rgb(0 0 0 / 0.12);
+    --color-overlay: rgb(0 0 0 / 0.4);
   }
 }
 
@@ -176,37 +191,38 @@
   --show-on-dark: block;
   --show-on-light: none;
   --marker-outline: none;
-  --color-bg: #161d26;
-  --color-bg-alt: #1a222d;
-  --color-card: #1d2630;
-  --color-card-raised: #232e3c;
-  --color-border: rgb(255 255 255 / 0.07);
-  --color-border-strong: rgb(255 255 255 / 0.14);
-  --color-text: #e8ecf2;
+  --color-bg: #000000;
+  --color-bg-alt: #0a0a0b;
+  --color-card: #111113;
+  --color-card-raised: #19191c;
+  --color-border: rgb(255 255 255 / 0.1);
+  --color-border-strong: #656871;
+  --color-text: #e7e8ea;
   --color-text-strong: #ffffff;
-  --color-text-muted: #9aa5b4;
-  --color-text-faint: #6b7685;
-  --color-purple: #ad5cff;
-  --color-lavender: #c4b5fd;
-  --color-sky: #8ab8f8;
-  --color-cyan: #38d9f5;
-  --color-lime: #00e582;
-  --color-blue: #42b4ff;
-  --color-magenta: #ff57e9;
+  --color-text-muted: #a1a4ab;
+  --color-text-faint: #6e7179;
+  --color-purple: #b660ff;
+  --color-lavender: #cfa3ff;
+  --color-sky: #82b8ff;
+  --color-cyan: #2388ff;
+  --color-lime: #6ee750;
+  --color-blue: #2388ff;
+  --color-pink: #ff4d8b;
+  --color-orange: #ff6200;
   --color-danger: #f87171;
-  --color-success: #00e582;
-  --color-warning: #8ab8f8;
+  --color-success: #6ee750;
+  --color-warning: #ff6200;
   --color-primary: #ffffff;
-  --color-on-primary: #161d26;
-  --color-focus: #38d9f5;
-  --color-input: #161d26;
-  --color-input-border: rgb(255 255 255 / 0.14);
-  --color-nav: rgb(22 29 38 / 0.94);
-  --color-grid-line: rgb(255 255 255 / 0.05);
-  --color-hover-tint: rgb(255 255 255 / 0.025);
+  --color-on-primary: #000000;
+  --color-focus: #2388ff;
+  --color-input: #000000;
+  --color-input-border: #6e7179;
+  --color-nav: rgb(0 0 0 / 0.92);
+  --color-grid-line: rgb(101 104 113 / 0.3);
+  --color-hover-tint: rgb(255 255 255 / 0.03);
   --color-press-tint: rgb(255 255 255 / 0.08);
   --color-pending-tint: rgb(255 255 255 / 0.16);
-  --color-overlay: rgb(0 0 0 / 0.6);
+  --color-overlay: rgb(0 0 0 / 0.7);
 }
 
 .only-dark {
@@ -215,6 +231,128 @@
 
 .only-light {
   display: var(--show-on-light);
+}
+
+/* Brand pieces (src/components/ui/brand). Square everywhere: nothing in the kit is rounded. */
+:root {
+  /* The five brights as one hard-stop strip, in the pixel mark's column order. */
+  --brand-strip: linear-gradient(
+    90deg,
+    var(--color-sbg-orange) 0 20%,
+    var(--color-sbg-green) 20% 40%,
+    var(--color-sbg-blue) 40% 60%,
+    var(--color-sbg-purple) 60% 80%,
+    var(--color-sbg-pink) 80%
+  );
+}
+.brand-strip {
+  display: block;
+  height: 4px;
+  background: var(--brand-strip);
+}
+.pixel-mark,
+.glyph-tile {
+  display: block;
+  flex: none;
+}
+/* The mark moves only by its squares appearing and disappearing in place, corner to corner along the diagonals
+   (--d, set by PixelMark). Stepped timing, so it reads as pixels and never as a smooth glow. */
+.pixel-mark rect,
+.glyph-tile {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-mark-hover:hover rect,
+  :is(a, button):hover > .pixel-mark-hover rect {
+    animation: mark-ripple 420ms steps(3, end) both;
+    animation-delay: calc(var(--d) * 36ms);
+  }
+  .pixel-mark-build rect {
+    animation: mark-build 360ms steps(3, end) both;
+    animation-delay: calc(var(--d) * 60ms + var(--mark-delay, 0ms));
+  }
+  .pixel-mark-loop rect {
+    animation: mark-loop 2200ms steps(1, end) infinite both;
+    animation-delay: calc(var(--d) * 70ms);
+  }
+}
+@keyframes mark-ripple {
+  50% { transform: scale(0.3); }
+}
+@keyframes mark-build {
+  from { transform: scale(0); }
+}
+@keyframes mark-loop {
+  0% { transform: scale(0); }
+  8% { transform: scale(0.5); }
+  12% { transform: scale(1); }
+  66% { transform: scale(0.5); }
+  72%, 100% { transform: scale(0); }
+}
+.sbg-lockup-logo {
+  display: inline-flex;
+  flex: none;
+}
+.sbg-lockup-logo img {
+  height: 100%;
+  width: auto;
+}
+.sbg-chip {
+  --chip-h: 32px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--chip-h);
+  padding-inline: calc(var(--chip-h) * 0.35);
+  font-family: var(--font-display);
+  font-size: clamp(11px, calc(var(--chip-h) * 0.25), 16px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--color-black);
+}
+.sbg-chip-primary { background: var(--color-primary); color: var(--color-on-primary); }
+.sbg-chip-orange { background: var(--color-sbg-orange); }
+.sbg-chip-green { background: var(--color-sbg-green); }
+.sbg-chip-blue { background: var(--color-sbg-blue); }
+.sbg-chip-purple { background: var(--color-sbg-purple); }
+.sbg-chip-pink { background: var(--color-sbg-pink); }
+
+/* The exports' closing row: aws and the mark as two cells, then the group and campus chips, all one cell tall. */
+.brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  --chip-h: var(--cell, 48px);
+}
+.brand-row .sbg-chip {
+  --chip-h: var(--cell, 48px);
+}
+.brand-row-cells {
+  display: block;
+  width: calc(var(--cell, 48px) * 2);
+  height: var(--cell, 48px);
+}
+
+/* Compact brand for the portal, dashboard and sign-in screens: the lockup with a label chip under it. */
+.brand-mark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  justify-content: center;
+}
+.brand-mark .sbg-lockup-logo {
+  height: 28px;
+}
+.brand-mark .sbg-chip {
+  --chip-h: 20px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* Appearance selector. The chosen option is a solid block, so the state reads by shape as well as colour. It is
@@ -238,7 +376,7 @@
   gap: 8px;
   width: 36px;
   height: 36px;
-  border-radius: 2px;
+  border-radius: 0;
   color: var(--color-text-muted);
   transition: color 150ms, background-color 150ms;
 }
@@ -332,12 +470,6 @@ body {
   .type-section {
     font-size: 40px;
   }
-}
-
-.text-brand-gradient {
-  background: var(--grad-brand);
-  background-clip: text;
-  color: transparent;
 }
 
 /* Faint square grid behind the hero only. It ties into the pixel map. */
@@ -488,7 +620,7 @@ body {
   opacity: 0.7;
 }
 
-/* Official Mint is 1.5:1 on paper, so on light the lit cell gets a Grey 850 outline. Unset on dark. */
+/* Kit Green is 1.5:1 on paper, so on light the lit cell gets a black outline. Unset on dark. */
 .pixel-marker {
   stroke: var(--marker-outline);
   stroke-width: 1px;
@@ -570,7 +702,7 @@ body {
   }
 }
 
-/* Shared identity across portal and admin: the four programme colours as one stepped strip along the top of the rail. */
+/* Shared identity across portal and admin: the five kit brights as one strip along the top of the rail. */
 @layer components {
   .portal-rail {
     position: relative;
@@ -582,7 +714,7 @@ body {
     position: absolute;
     inset: 0 0 auto;
     height: 4px;
-    background: linear-gradient(90deg, var(--color-sbg-purple) 0 25%, var(--color-sbg-blue) 25% 50%, var(--color-sbg-magenta) 50% 75%, var(--color-sbg-mint) 75%);
+    background: var(--brand-strip);
   }
 }
 

@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-const TONE_TOP: Record<'mint' | 'purple' | 'blue' | 'magenta', string> = {
-  mint: 'border-t-2 border-t-sbg-mint',
+const TONE_TOP: Record<'green' | 'purple' | 'blue' | 'pink', string> = {
+  green: 'border-t-2 border-t-sbg-green',
   purple: 'border-t-2 border-t-sbg-purple',
   blue: 'border-t-2 border-t-sbg-blue',
-  magenta: 'border-t-2 border-t-sbg-magenta',
+  pink: 'border-t-2 border-t-sbg-pink',
 };
 
 export function PageTitle({ title, intro, action, label }: { title: string; intro?: ReactNode; action?: ReactNode; label?: string }) {
@@ -34,7 +34,7 @@ export function Panel({
   action?: ReactNode;
   children: ReactNode;
   className?: string;
-  tone?: 'mint' | 'purple' | 'blue' | 'magenta';
+  tone?: 'green' | 'purple' | 'blue' | 'pink';
 }) {
   return (
     <section id={id} className={`min-w-0 rounded-md border border-border-strong bg-card p-5 sm:p-6 ${tone ? TONE_TOP[tone] : ''} ${className}`}>

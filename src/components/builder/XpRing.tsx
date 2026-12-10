@@ -22,7 +22,7 @@ export function XpRing({ level, progress, xp, toNext, size = 'md' }: XpRingProps
           <linearGradient id="sbg-xp-grad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="var(--color-sbg-purple)" />
             <stop offset="50%" stopColor="var(--color-sbg-blue)" />
-            <stop offset="100%" stopColor="var(--color-sbg-mint)" />
+            <stop offset="100%" stopColor="var(--color-sbg-green)" />
           </linearGradient>
         </defs>
         <circle cx={dim / 2} cy={dim / 2} r={r} fill="none" stroke="var(--color-border-strong)" strokeWidth={stroke} />

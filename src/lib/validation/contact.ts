@@ -4,7 +4,7 @@ export const CONTACT_TOPICS = [
   {
     value: 'partnership',
     label: 'Partnership',
-    tone: 'mint',
+    tone: 'green',
     note: 'Campus associations, tech companies and external organisations',
   },
   {
@@ -22,7 +22,7 @@ export const CONTACT_TOPICS = [
   {
     value: 'general',
     label: 'General enquiry',
-    tone: 'magenta',
+    tone: 'pink',
     note: 'Membership, events or anything else',
   },
 ] as const;

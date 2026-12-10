@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { PixelMark } from '@/components/ui/brand/PixelMark';
 import type { CSSProperties } from 'react';
 import { Container } from '@/components/ui/Container';
 import { Cta } from '@/components/site/Cta';
@@ -196,14 +197,14 @@ export default async function AboutPage() {
         <Container>
           <div className="programme-note">
             <div data-reveal="rise">
-              <Image src="/brand/sbg-chip-purple.svg" alt="" width={56} height={56} unoptimized />
+              <PixelMark size={56} />
               <h2 id="programme-title" className="section-title">Part of a global program, run by UCC students</h2>
               <p>
                 AWS Student Builder Groups connect campus communities worldwide to hands-on learning, technical events, AWS Skill Builder courses
                 and the AWS Builder Center. Our group at UCC is run independently by students, not operated by AWS or the university.
               </p>
               <div className="flex flex-wrap gap-6">
-                <Cta href={s.meetupUrl} variant="mint">Join on Meetup</Cta>
+                <Cta href={s.meetupUrl} variant="green">Join on Meetup</Cta>
                 <Cta href="https://builder.aws.com/community/student-builder-groups" variant="arrow">About the programme</Cta>
               </div>
             </div>

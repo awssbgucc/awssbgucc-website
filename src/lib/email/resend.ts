@@ -34,21 +34,21 @@ export function buildContactEmail(payload: ContactPayload, to: string, from = pr
   ]
     .map(
       ([label, value]) =>
-        `<tr><td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;color:#525c69;font-family:monospace;font-size:12px;text-transform:uppercase;width:130px;">${escapeHtml(label)}</td><td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;color:#161d26;font-size:14px;">${escapeHtml(value)}</td></tr>`,
+        `<tr><td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;color:#55585f;font-family:monospace;font-size:12px;text-transform:uppercase;width:130px;">${escapeHtml(label)}</td><td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;color:#000000;font-size:14px;">${escapeHtml(value)}</td></tr>`,
     )
     .join('');
 
   const html = [
-    '<div style="font-family:system-ui,-apple-system,sans-serif;max-width:600px;margin:0 auto;color:#161d26;background:#ffffff;border:1px solid #d1d5db;">',
-    '<div style="height:4px;background:linear-gradient(90deg,#ad5cff 0 25%,#42b4ff 25% 50%,#ff57e9 50% 75%,#00e582 75%);"></div>',
+    '<div style="font-family:system-ui,-apple-system,sans-serif;max-width:600px;margin:0 auto;color:#000000;background:#ffffff;border:1px solid #d1d5db;">',
+    '<div style="height:4px;background:linear-gradient(90deg,#ff6200 0 20%,#6ee750 20% 40%,#0578ff 40% 60%,#b052ff 60% 80%,#ff4d8b 80%);"></div>',
     '<div style="padding:24px;">',
-    '<p style="margin:0 0 8px;font-family:monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#525c69;">AWS SBG UCC Contact Form</p>',
-    `<h1 style="margin:0 0 20px;font-size:20px;line-height:1.3;color:#161d26;">${escapeHtml(payload.subject || category)}</h1>`,
+    '<p style="margin:0 0 8px;font-family:monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#55585f;">AWS SBG UCC Contact Form</p>',
+    `<h1 style="margin:0 0 20px;font-size:20px;line-height:1.3;color:#000000;">${escapeHtml(payload.subject || category)}</h1>`,
     `<table style="width:100%;border-collapse:collapse;border-top:1px solid #e5e7eb;margin-bottom:20px;">${metaRows}</table>`,
-    '<div style="padding:16px;background:#f4f2ed;border:1px solid #e5e7eb;white-space:pre-wrap;font-size:15px;line-height:1.6;color:#161d26;">',
+    '<div style="padding:16px;background:#f5f5f5;border:1px solid #e5e7eb;white-space:pre-wrap;font-size:15px;line-height:1.6;color:#000000;">',
     escapeHtml(payload.message),
     '</div>',
-    '<p style="margin:20px 0 0;font-size:12px;color:#525c69;">Reply directly to this email to answer the sender.</p>',
+    '<p style="margin:20px 0 0;font-size:12px;color:#55585f;">Reply directly to this email to answer the sender.</p>',
     '</div>',
     '</div>',
   ].join('');

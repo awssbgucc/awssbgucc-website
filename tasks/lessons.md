@@ -85,7 +85,17 @@ Rule: when an event passes, change its body to the past tense, label the plan "O
 What happened: the technology board grew to 944 px on phones, but `.public-site { overflow-x: clip }` cut it off, so the page-width check passed while half the board was unreachable.
 Rule: in grids that hold horizontal scrollers, use minmax(0, 1fr) tracks; check element widths, not only document scroll width.
 
+## Letting the compliance doc water down a supplied identity
+
+What happened: for the new SBG identity (10 Dec 2026) the plan kept orange out of the UI, kept the campus name under the logo and held the lockup back on readings of COMPLIANCE.md; Joel said to ignore those restrictions and implement the kit as it is meant to be used.
+Rule: when Joel supplies a brand kit, apply it fully as the kit shows it (palette, logos, lockup, chips, layout). Where COMPLIANCE.md disagrees with the kit, the kit wins: update the doc to match instead of restricting the design.
+
 ## A route-level loading file changes more than the spinner
 
 What happened: a `loading.tsx` in the portal and dashboard made `notFound()` answer 200 (streaming had started) and stopped pages refreshing after some server actions; four e2e flows failed (20 Nov 2026).
 Rule: add loading feedback with `<Suspense>` around a slow section or a pending button state, not a route `loading.tsx`, and run the member and admin flow specs in e2e/dev before calling it done.
+
+## Placing a kit's assets is not a redesign
+
+What happened: the first pass of the new SBG identity (10 Dec 2026) swapped in the palette, logos, chips and glyph tiles, and stopped there. Joel: no creativity, no animation, nothing memorable; it read as amateur.
+Rule: when a new identity lands, design with it as well as applying it. Plan at least one signature moment per surface (loading, hero, navigation, calls to action), use the identity's own grammar for motion (here: square cells, stepped timing, glyph tiles, the five-colour strip), look at the reference site Joel names, and show it moving before calling it done.

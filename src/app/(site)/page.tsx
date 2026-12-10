@@ -6,6 +6,7 @@ import { NewsletterBand } from '@/components/site/NewsletterBand';
 import { BootcampStory } from '@/components/site/home/BootcampStory';
 import { BuilderPillars } from '@/components/site/home/BuilderPillars';
 import { Closing } from '@/components/site/home/Closing';
+import { GlyphTicker } from '@/components/site/home/GlyphTicker';
 import { HeroMosaic } from '@/components/site/home/HeroMosaic';
 import { PhotoReel } from '@/components/site/home/PhotoReel';
 import { RecentEvents } from '@/components/site/home/RecentEvents';
@@ -21,7 +22,7 @@ import { formatDate } from '@/lib/format';
 const PARTNER_CALL = [
   {
     num: '01',
-    tone: 'mint',
+    tone: 'green',
     title: 'Campus associations and clubs',
     text: 'Co-host a workshop, study track or lab for students in your department or club.',
   },
@@ -85,6 +86,7 @@ export default async function HomePage() {
   return (
     <>
       <HeroMosaic meetupUrl={s.meetupUrl} whatsappUrl={s.whatsappUrl} next={next} latest={past[0]} now={now} />
+      <GlyphTicker />
 
       <section className="band" aria-labelledby="pillars-title">
         <Container>
@@ -170,7 +172,7 @@ export default async function HomePage() {
               label="Campus and industry"
               title="Partner with us"
               id="partners-call-title"
-              action={<Cta href="/contact?topic=partnership" variant="mint">Become a partner</Cta>}
+              action={<Cta href="/contact?topic=partnership" variant="green">Become a partner</Cta>}
             >
               Associations, companies and organisations can co-host a workshop, send a speaker or support a bootcamp or event.
             </SectionHead>

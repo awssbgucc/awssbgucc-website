@@ -975,3 +975,36 @@ Checked, 24 Nov 2026
 - [x] Phones: photo strips drift as the page scrolls, as on desktop
 
 Checked: typecheck, lint (0 errors, 11 existing warnings), 333 unit tests, production build on the local database, home captures at 375 and 1280 with motion on (step sizes measured, reel transform changes with scroll), 10 routes at 375 and 1280 in dark and light with no overflow or console errors. Not run: e2e.
+
+## New SBG identity, 10 Dec 2026
+
+AWS rolled out a new Student Builder Groups identity. Joel supplied the interim kit (`brand-kit/`, from Brand Asset Generator exports) and asked for the site, portal and dashboard to follow it in both appearances. Joel, 10 Dec 2026: apply the kit fully; where COMPLIANCE.md disagrees with the kit, the kit wins.
+
+Final in the kit: the standalone 5x5 pixel mark, the profile picture, the favicons, the palette. Interim: the aws + pixel mark + "Builder Groups" lockup (raster), the 12 glyph tiles, the fonts. Interim pieces sit behind one swap point (`src/lib/brand.ts`).
+
+- [x] Tokens: pure black dark baseline with neutral steps, neutral light counterpart, the five kit accents as brand fills (exact) and role colours (legible variants), black ink on every fill, square corners
+- [x] Keep the role token names (`lime`, `cyan`, `sky`, `lavender` are stored member accent keys); repoint their values to kit hues; add orange
+- [x] Brand components: `PixelMark`, `SbgLockup`, `Chip`, `GlyphTile`, all reading `src/lib/brand.ts`
+- [x] Header and footer: lockup plus the campus as a separate green chip beside it; `-on-black` lockup on light
+- [x] Portal, dashboard and sign-in marks; pixel mark on the 404, admin sign-in and About
+- [x] Favicons from the kit; OG image in the new identity
+- [x] Glyph tiles for event types, the hero frame and the footer edge; five-colour portal stripe
+- [x] Theme tests, e2e lockup check, styleguide, BuilderPass colours
+- [x] DESIGN.md section and COMPLIANCE.md updated to match
+- [ ] typecheck, lint, test, check:copy; browser check at 375 and 1280 in both themes
+
+## Identity motion and interaction pass, 10 Dec 2026
+
+Joel, 10 Dec 2026: the first pass placed the assets but has no motion or memorable moments. Improve the UX drastically with the new assets, design the page loading, keep only the SBG mark in the header on phones, take cues from builder.aws.com (code-style mono headline, solid active states, skeleton loading, mono labels, the mark filling a header cell).
+
+Decision on the UCC logo in place of "Builder Groups": no. The lockup is one piece in the kit and nothing may be swapped into it; the crest does not read at header size and clashes with the square-cell system; and it is the university's mark (the pixel crest is already gated on their approval). The campus stays a chip; the crest can take a cell in About or the footer once approved.
+
+- [x] Header: pixel mark plus a "UCC" chip below 640px; the mark's cells ripple on hover
+- [x] First-visit intro: the pixel mark assembles cell by cell on black, then five colour columns wipe up to reveal the page. Once per session, CSS only so it plays before hydration, skipped under reduced motion
+- [x] Route pending: the brand strip fills across the top while a route loads (no route `loading.tsx`, per tasks/lessons.md)
+- [x] Route transitions: stepped row wipe instead of a plain fade; reading progress strip under the header
+- [x] Hero: code-style mono kicker that types in; glyph column that drops in and flips tiles on a slow cycle; pointer-lit grid back on in the kit colours
+- [x] Glyph ticker band under the hero: the five event types as tiles and mono labels, pausing on hover
+- [x] Wayfinding rows in the closing section: large mono label, arrow, 1px rule; hover fills the row in its colour in pixel steps
+- [x] Buttons: stepped (pixel) fill on hover instead of a smooth wipe
+- [ ] Checks, and the browser at 375 and 1280 in both themes

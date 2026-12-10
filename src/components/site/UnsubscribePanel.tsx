@@ -55,7 +55,7 @@ export function UnsubscribePanel({
       )}
       <div className="flex flex-wrap items-center gap-4">
         {status === 'SUBSCRIBED' ? (
-          <button type="button" disabled={busy} onClick={() => toggle('unsubscribe')} className="cta cta-mint disabled:opacity-60">
+          <button type="button" disabled={busy} onClick={() => toggle('unsubscribe')} className="cta cta-green disabled:opacity-60">
             {busy ? 'Updating' : 'Unsubscribe'}
           </button>
         ) : (

@@ -125,7 +125,7 @@ export function NewsletterForm({ source = 'site' }: { source?: string }) {
 
       <div className="newsletter-foot">
         <p className="text-xs text-text-muted">Event announcements and session recaps only. Unsubscribe anytime.</p>
-        <button type="submit" disabled={busy} className="cta cta-mint disabled:opacity-60">
+        <button type="submit" disabled={busy} className="cta cta-green disabled:opacity-60">
           {busy ? <Loader2 aria-hidden size={16} className="animate-spin" /> : null}
           <span>{busy ? 'Subscribing' : 'Subscribe'}</span>
           {!busy && <ArrowRight aria-hidden size={16} className="cta-arrow-icon" />}

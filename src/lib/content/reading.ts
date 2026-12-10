@@ -7,7 +7,7 @@ export type HeadingItem = {
 export type PostCategory = {
   key: 'event' | 'bootcamp' | 'notes' | 'external';
   label: string;
-  tone: 'blue' | 'purple' | 'mint' | 'magenta';
+  tone: 'blue' | 'purple' | 'green' | 'pink';
 };
 
 /** Returns a slug generator that appends numeric suffixes when headings repeat. */
@@ -105,10 +105,10 @@ export function postCategory(
   post: { externalUrl?: string | null; title: string; excerpt: string },
   hasRelatedEvent: boolean,
 ): PostCategory {
-  if (post.externalUrl) return { key: 'external', label: 'External', tone: 'magenta' };
+  if (post.externalUrl) return { key: 'external', label: 'External', tone: 'pink' };
   if (hasRelatedEvent) return { key: 'event', label: 'Event recap', tone: 'blue' };
   if (/bootcamp/i.test(`${post.title} ${post.excerpt}`)) {
     return { key: 'bootcamp', label: 'Bootcamp notes', tone: 'purple' };
   }
-  return { key: 'notes', label: 'Community notes', tone: 'mint' };
+  return { key: 'notes', label: 'Community notes', tone: 'green' };
 }

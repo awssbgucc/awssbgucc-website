@@ -65,7 +65,7 @@ export default async function CertificationsPage() {
                   certification, send us your badge link to be listed.
                 </p>
                 <div className="flex flex-wrap items-center gap-4">
-                  <Cta href="/contact?topic=general" variant="mint">Share your certification</Cta>
+                  <Cta href="/contact?topic=general" variant="green">Share your certification</Cta>
                   <Cta href="/resources" variant="line">Exam prep resources</Cta>
                 </div>
               </div>
@@ -82,7 +82,7 @@ export default async function CertificationsPage() {
             label="Get listed"
             title="Earned an AWS certification?"
             id="cert-submit-title"
-            action={<Cta href="/contact?topic=general" variant="mint">Submit your Credly link</Cta>}
+            action={<Cta href="/contact?topic=general" variant="green">Submit your Credly link</Cta>}
           >
             Any active UCC AWS SBG member with a current AWS certification can be listed here, whether you prepared through our bootcamp, AmaliTech
             training, or self-study. Listings are added only with your consent and a public Credly verification link.

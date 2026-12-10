@@ -90,7 +90,7 @@ export function RewardsStudio({
             <div className="pt-6">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-lg font-semibold text-text-strong">{displayName}</p>
-                {titleLabel && <span className={`rounded-full border px-2.5 py-0.5 font-display text-[11px] ${accent.border} ${accent.text}`}>{titleLabel}</span>}
+                {titleLabel && <span className={`border px-2.5 py-0.5 font-display text-[11px] ${accent.border} ${accent.text}`}>{titleLabel}</span>}
               </div>
               <p className={`font-display text-xs ${accent.text}`}>@{handle}</p>
             </div>
@@ -121,8 +121,8 @@ export function RewardsStudio({
 
                   {reward.kind === 'ACCENT' && reward.value && (
                     <div className="flex h-20 items-center justify-between border-b border-border bg-bg px-5" aria-hidden>
-                      <span className={`size-8 rounded-full ${accentClass.bg}`} />
-                      <span className={`rounded-full border px-3 py-1 font-display text-xs ${accentClass.border} ${accentClass.text}`}>@{handle}</span>
+                      <span className={`size-8 ${accentClass.bg}`} />
+                      <span className={`border px-3 py-1 font-display text-xs ${accentClass.border} ${accentClass.text}`}>@{handle}</span>
                     </div>
                   )}
 
@@ -134,7 +134,7 @@ export function RewardsStudio({
 
                   {reward.kind === 'TITLE' && reward.value && (
                     <div className="flex h-20 items-center justify-center border-b border-border bg-bg px-5" aria-hidden>
-                      <span className={`rounded-full border px-3.5 py-1 font-display text-xs font-medium ${accent.border} ${accent.text}`}>
+                      <span className={`border px-3.5 py-1 font-display text-xs font-medium ${accent.border} ${accent.text}`}>
                         {optionLabel(reward.kind as CustomKind, reward.value) ?? reward.name}
                       </span>
                     </div>

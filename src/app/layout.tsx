@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { NavigationSettled } from '@/components/site/motion/NavigationSettled';
+import { INTRO_SCRIPT } from '@/lib/intro';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import { THEME_COLOURS, THEME_SCRIPT } from '@/lib/theme';
 import '@/styles/globals.css';
@@ -25,11 +26,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   // The font classes sit on <html> so the @theme font variables resolve at :root.
-  // The theme script sets data-theme on <html> before the first paint, so React is told to expect that attribute.
+  // The theme and intro scripts set data-theme and data-intro on <html> before the first paint, so React is told to
+  // expect those attributes.
   return (
     <html lang="en-GB" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       </head>
       <body>
         {children}

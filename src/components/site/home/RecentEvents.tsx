@@ -7,10 +7,8 @@ import { Link } from '@/components/site/motion/TransitionLink';
 import { focusFor } from '@/lib/content/media';
 import type { Event } from '@/lib/content/types';
 import { formatDate } from '@/lib/format';
-import { SbgIcon } from '../SbgIcon';
-import { TAG_LABEL, TAG_TONE } from '../tone';
-
-const ICON = { BOOTCAMP: 'ladder', BUILD: 'wrench', TALK: 'speaker', NETWORKING: 'teams', COMMUNITY_DAY: 'teams' } as const;
+import { GlyphTile } from '@/components/ui/brand/GlyphTile';
+import { TAG_GLYPH, TAG_LABEL, TAG_TONE } from '../tone';
 
 const AUTO_SLIDE_MS = 5500;
 
@@ -252,7 +250,7 @@ export function RecentEvents({ events, recaps }: { events: Event[]; recaps: Reco
                       style={{ objectPosition: focusFor(event.coverImage) }}
                     />
                   ) : (
-                    <SbgIcon name={ICON[event.tag]} tone={tone} size={40} />
+                    <GlyphTile glyph={TAG_GLYPH[event.tag]} tone={tone} size={40} />
                   )}
                 </div>
                 <div className="recent-event-body">

@@ -22,7 +22,7 @@ const GROUPS: { type: PartnerType; title: string }[] = [
 const WAYS_TO_PARTNER = [
   {
     num: '01',
-    tone: 'mint',
+    tone: 'green',
     title: 'Campus associations and clubs',
     text: 'Co-host a workshop, study track or hands-on lab for students in your department or club.',
   },
@@ -94,7 +94,7 @@ export default async function PartnersPage() {
             title="Work with us"
             id="work-title"
             action={
-              <Cta href="/contact?topic=partnership" variant="mint">
+              <Cta href="/contact?topic=partnership" variant="green">
                 Contact the team
               </Cta>
             }

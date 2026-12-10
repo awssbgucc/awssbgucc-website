@@ -29,23 +29,23 @@ const MOVEMENT_OPTIONS = (Object.keys(SWAG_MOVEMENT_LABELS) as SwagMovementTypeV
 function StockStatus({ quantity, threshold }: { quantity: number; threshold: number }) {
   if (quantity === 0) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-danger/40 bg-danger/10 px-2.5 py-0.5 text-xs font-medium text-danger whitespace-nowrap">
-        <span aria-hidden className="size-1.5 rounded-full bg-danger" />
+      <span className="inline-flex items-center gap-1.5 border border-danger/40 bg-danger/10 px-2.5 py-0.5 text-xs font-medium text-danger whitespace-nowrap">
+        <span aria-hidden className="size-1.5 bg-danger" />
         Out of stock
       </span>
     );
   }
   if (quantity <= threshold) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-magenta/40 bg-magenta/10 px-2.5 py-0.5 text-xs font-medium text-magenta whitespace-nowrap">
-        <span aria-hidden className="size-1.5 rounded-full bg-magenta" />
+      <span className="inline-flex items-center gap-1.5 border border-pink/40 bg-pink/10 px-2.5 py-0.5 text-xs font-medium text-pink whitespace-nowrap">
+        <span aria-hidden className="size-1.5 bg-pink" />
         Low stock
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-lime/40 bg-lime/10 px-2.5 py-0.5 text-xs font-medium text-lime whitespace-nowrap">
-      <span aria-hidden className="size-1.5 rounded-full bg-lime" />
+    <span className="inline-flex items-center gap-1.5 border border-lime/40 bg-lime/10 px-2.5 py-0.5 text-xs font-medium text-lime whitespace-nowrap">
+      <span aria-hidden className="size-1.5 bg-lime" />
       In stock
     </span>
   );
@@ -138,7 +138,7 @@ export default async function AdminSwagPage({ searchParams }: Props) {
           value={alertCount}
           hint={`${outOfStockCount} out of stock, ${lowStockCount} low`}
           icon={<AlertTriangle aria-hidden size={18} />}
-          tone={alertCount > 0 ? 'magenta' : 'neutral'}
+          tone={alertCount > 0 ? 'pink' : 'neutral'}
         />
       </div>
 
@@ -336,7 +336,7 @@ export default async function AdminSwagPage({ searchParams }: Props) {
                           </Link>
                         </td>
                         <td className={TD}>
-                          <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${badge.classes}`}>
+                          <span className={`inline-flex items-center border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${badge.classes}`}>
                             {badge.label}
                           </span>
                         </td>
@@ -344,7 +344,7 @@ export default async function AdminSwagPage({ searchParams }: Props) {
                           <span className="text-text-muted">
                             {move.beforeQty} to {move.afterQty}
                           </span>{' '}
-                          <span className={move.delta > 0 ? 'font-semibold text-lime' : move.delta < 0 ? 'font-semibold text-magenta' : 'text-text-muted'}>
+                          <span className={move.delta > 0 ? 'font-semibold text-lime' : move.delta < 0 ? 'font-semibold text-pink' : 'text-text-muted'}>
                             ({signed} {move.item.unitLabel})
                           </span>
                         </td>

@@ -48,7 +48,7 @@ export default async function UsersPage() {
                     </td>
                     <td className={TD}>
                       <span
-                        className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                        className={`inline-flex border px-2.5 py-0.5 text-xs font-medium ${
                           user.role === 'ADMIN' ? 'border-lime/40 bg-lime/10 text-lime' : 'border-border-strong bg-bg-alt text-text-muted'
                         }`}
                       >

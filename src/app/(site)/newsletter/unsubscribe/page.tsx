@@ -37,7 +37,7 @@ export default async function NewsletterUnsubscribePage({ searchParams }: { sear
             <h2 className="section-title">Subscription link not found</h2>
             <p>This unsubscribe link is incomplete or no longer active. If you still want us to remove your email, send us a message.</p>
             <div className="flex flex-wrap items-center gap-4">
-              <Cta href="/contact" variant="mint">
+              <Cta href="/contact" variant="green">
                 Contact the team
               </Cta>
               <Cta href="/" variant="line">

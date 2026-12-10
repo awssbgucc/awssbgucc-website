@@ -2,17 +2,30 @@ import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 import { Container } from '@/components/ui/Container';
+import type { BrandTone } from '@/lib/brand';
+import type { GlyphName } from '@/lib/brand-glyphs';
 import { eventPhoto, focusFor } from '@/lib/content/media';
 import type { Event } from '@/lib/content/types';
 import { countdown, dateParts } from '@/lib/format';
 import { Cta } from '../Cta';
+import { BuildField } from '../motion/BuildField';
+import { GlyphColumn } from '../motion/GlyphColumn';
 import { Link } from '../motion/TransitionLink';
 
 const i = (index: number) => ({ '--i': index }) as CSSProperties;
 
+// The glyph column on the photo's right edge, as the kit's exports stack them. It drops in and then flips tiles slowly.
+const HERO_GLYPHS: { glyph: GlyphName; tone: BrandTone }[] = [
+  { glyph: 'spark', tone: 'purple' },
+  { glyph: 'arc', tone: 'pink' },
+  { glyph: 'split-d', tone: 'orange' },
+  { glyph: 'trio', tone: 'green' },
+  { glyph: 'link', tone: 'blue' },
+];
+
 /**
  * Clean opening split: direct headline and invitation on the left, one real campus photograph and a single
- * session strip on the right. Keeps the official grid background and SBG step colours without visual clutter.
+ * session strip on the right, with the kit's brand strip on top and a glyph column on the photo's edge.
  */
 export function HeroMosaic({
   meetupUrl,
@@ -36,47 +49,49 @@ export function HeroMosaic({
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-field" aria-hidden="true" />
+      <BuildField />
       <Container>
         <p className="type-label hero-eyebrow">
-          <span className="swatch swatch-mint" aria-hidden="true" />
+          <span className="swatch swatch-green" aria-hidden="true" />
           AWS Student Builder Group / University of Cape Coast
         </p>
         <div className="hero-layout">
           <div className="hero-copy">
             <h1 id="hero-title" className="hero-title">
               <span className="hero-line"><span style={i(0)}>Build with cloud</span></span>{' '}
-              <span className="hero-line"><span style={i(1)}>and AI at UCC.</span></span>
+              <span className="hero-line"><span style={i(1)}>and AI at UCC.<span className="hero-cursor" aria-hidden="true" /></span></span>
             </h1>
             <p className="hero-lead">
               A student-led AWS builder community at the University of Cape Coast. Hands-on labs, certification bootcamps, industry talks and
               collaborative projects across cloud, software and AI. Open to all UCC students, with no prior experience needed.
             </p>
             <div className="hero-actions">
-              <Cta href={meetupUrl} variant="mint">Join on Meetup</Cta>
+              <Cta href={meetupUrl} variant="green">Join on Meetup</Cta>
               <Cta href="/events" variant="line">Explore events</Cta>
             </div>
           </div>
 
           <div className="hero-frame">
-            <div className="hero-frame-steps" aria-hidden="true">
-              <span /><span /><span /><span />
+            <div className="hero-frame-steps" aria-hidden="true" />
+            <div className="hero-media">
+              <figure className="hero-photo">
+                <Image
+                  src={main.src}
+                  alt={main.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 46vw, 100vw"
+                  style={{ objectPosition: focusFor(main.src) }}
+                />
+                <figcaption data-theme="dark">From Code to Cloud, New Science Annex</figcaption>
+              </figure>
+              <GlyphColumn tiles={HERO_GLYPHS} className="hero-glyphs" />
             </div>
-            <figure className="hero-photo">
-              <Image
-                src={main.src}
-                alt={main.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 46vw, 100vw"
-                style={{ objectPosition: focusFor(main.src) }}
-              />
-              <figcaption data-theme="dark">From Code to Cloud, New Science Annex</figcaption>
-            </figure>
             {next && when ? (
               <Link href={`/events/${next.slug}`} className="hero-session-bar">
                 <span className="hero-session-main">
                   <span className="type-label hero-session-kicker">
-                    <span className="swatch swatch-mint" aria-hidden="true" />
+                    <span className="swatch swatch-green" aria-hidden="true" />
                     Next session / {when.weekday} {when.day} {when.month}
                     {soon ? ` / ${soon}` : ''}
                   </span>

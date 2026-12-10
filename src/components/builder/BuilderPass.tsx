@@ -4,6 +4,7 @@ import { Check, Copy, Download, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Avatar } from '@/components/ui/Avatar';
+import { BRAND_HEX, BRAND_TONES, PIXEL_MARK_ROWS } from '@/lib/brand';
 import { ACCENT_CLASSES } from '@/lib/platform/customise';
 
 export type BuilderPassProps = {
@@ -27,12 +28,14 @@ export type BuilderPassProps = {
   compact?: boolean;
 };
 
+// The dark values of the accent role tokens (globals.css); the canvas cannot read CSS variables.
 const ACCENT_HEX: Record<string, string> = {
-  lime: '#00e582',
-  cyan: '#38d9f5',
-  sky: '#8ab8f8',
-  lavender: '#ad5cff',
+  lime: '#6ee750',
+  cyan: '#2388ff',
+  sky: '#82b8ff',
+  lavender: '#cfa3ff',
 };
+const MUTED = '#a1a4ab';
 
 export function BuilderPass({
   displayName,
@@ -80,12 +83,11 @@ export function BuilderPass({
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      // Dark Grey 850 pass surface with official 4-colour SBG top bar
-      ctx.fillStyle = '#161d26';
+      // The kit's black, its cell grid in the rule colour, and the five brights along the top
+      ctx.fillStyle = BRAND_HEX.black;
       ctx.fillRect(0, 0, width, height);
 
-      // Subtle architectural grid
-      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      ctx.strokeStyle = 'rgba(101,104,113,0.3)';
       ctx.lineWidth = 1;
       for (let x = 0; x < width; x += 40) {
         ctx.beginPath();
@@ -100,18 +102,25 @@ export function BuilderPass({
         ctx.stroke();
       }
 
-      // 4-colour top bar
-      const stripeW = width / 4;
-      const colors = ['#ad5cff', '#42b4ff', '#ff57e9', '#00e582'];
-      colors.forEach((col, i) => {
-        ctx.fillStyle = col;
+      const stripeW = width / BRAND_TONES.length;
+      BRAND_TONES.forEach((tone, i) => {
+        ctx.fillStyle = BRAND_HEX[tone];
         ctx.fillRect(i * stripeW, 0, stripeW + 1, 10);
       });
 
-      const accentHex = ACCENT_HEX[accentKey] ?? '#00e582';
+      // The standalone pixel mark, top right
+      const cell = 12;
+      for (let row = 0; row < 5; row++) {
+        PIXEL_MARK_ROWS[row % 2].forEach((fill, col) => {
+          ctx.fillStyle = BRAND_HEX[fill as keyof typeof BRAND_HEX];
+          ctx.fillRect(width - 56 - 5 * cell + col * cell, 40 + row * cell, cell, cell);
+        });
+      }
+
+      const accentHex = ACCENT_HEX[accentKey] ?? ACCENT_HEX.lime;
 
       // Top metadata
-      ctx.fillStyle = '#9aa5b4';
+      ctx.fillStyle = MUTED;
       ctx.font = '600 18px monospace';
       ctx.fillText('AWS STUDENT BUILDER GROUP · UNIVERSITY OF CAPE COAST', 56, 68);
 
@@ -135,18 +144,18 @@ export function BuilderPass({
       ctx.fillText(`@${handle}`, 56, 276);
 
       if (titleLabel) {
-        ctx.fillStyle = '#e8ecf2';
+        ctx.fillStyle = '#e7e8ea';
         ctx.font = '600 20px monospace';
         ctx.fillText(titleLabel.toUpperCase(), 56, 326);
       }
 
       const subLine = [programme, levelOfStudy].filter(Boolean).join(' · ') || 'Campus Member';
-      ctx.fillStyle = '#9aa5b4';
+      ctx.fillStyle = MUTED;
       ctx.font = '400 24px system-ui, -apple-system, sans-serif';
       ctx.fillText(subLine.slice(0, 48), 56, titleLabel ? 372 : 334);
 
       // Stats strip
-      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+      ctx.strokeStyle = BRAND_HEX.rule;
       ctx.beginPath();
       ctx.moveTo(56, 488);
       ctx.lineTo(820, 488);
@@ -159,7 +168,7 @@ export function BuilderPass({
       ];
       stats.forEach(([label, val], idx) => {
         const bx = 56 + idx * 240;
-        ctx.fillStyle = '#9aa5b4';
+        ctx.fillStyle = MUTED;
         ctx.font = '500 16px monospace';
         ctx.fillText(label, bx, 534);
         ctx.fillStyle = '#ffffff';
@@ -178,7 +187,7 @@ export function BuilderPass({
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(884, 150, 256, 256);
         ctx.drawImage(img, 898, 164, 228, 228);
-        ctx.fillStyle = '#9aa5b4';
+        ctx.fillStyle = MUTED;
         ctx.font = '500 15px monospace';
         ctx.fillText('SCAN BUILDER PROFILE', 908, 438);
       }
@@ -223,12 +232,12 @@ export function BuilderPass({
         <div className="mt-3">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-lg font-semibold text-text-strong sm:text-xl">{displayName}</p>
-            {titleLabel && <span className={`rounded-full border px-2.5 py-0.5 font-display text-[11px] font-medium ${accent.border} ${accent.text}`}>{titleLabel}</span>}
+            {titleLabel && <span className={`border px-2.5 py-0.5 font-display text-[11px] font-medium ${accent.border} ${accent.text}`}>{titleLabel}</span>}
           </div>
           <p className="mt-0.5 font-display text-xs text-text-muted">@{handle}</p>
           {subMeta && <p className="mt-1.5 text-sm text-text-muted">{subMeta}</p>}
           {openToCollaborate && (
-            <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-lime/40 bg-lime/10 px-2.5 py-0.5 text-xs font-medium text-lime">
+            <div className="mt-2.5 inline-flex items-center gap-1.5 border border-lime/40 bg-lime/10 px-2.5 py-0.5 text-xs font-medium text-lime">
               <Sparkles size={12} aria-hidden />
               <span>Open to collaborate{collabFocus ? `: ${collabFocus}` : ''}</span>
             </div>

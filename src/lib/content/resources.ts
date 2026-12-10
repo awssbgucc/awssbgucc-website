@@ -40,7 +40,7 @@ export function curatedResources(builderCenterUrl: string): PublicResourceItem[]
       url: builderCenterUrl,
       category: 'Getting started',
       source: 'AWS Community',
-      tone: 'mint',
+      tone: 'green',
     },
     {
       id: 'aws-free-tier',
@@ -49,7 +49,7 @@ export function curatedResources(builderCenterUrl: string): PublicResourceItem[]
       url: 'https://aws.amazon.com/free/',
       category: 'Getting started',
       source: 'AWS',
-      tone: 'mint',
+      tone: 'green',
     },
     {
       id: 'aws-workshops',
@@ -58,7 +58,7 @@ export function curatedResources(builderCenterUrl: string): PublicResourceItem[]
       url: 'https://workshops.aws/',
       category: 'Hands-on labs',
       source: 'AWS',
-      tone: 'magenta',
+      tone: 'pink',
     },
     {
       id: 's3-static-hosting',
@@ -67,7 +67,7 @@ export function curatedResources(builderCenterUrl: string): PublicResourceItem[]
       url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html',
       category: 'Hands-on labs',
       source: 'AWS Docs',
-      tone: 'magenta',
+      tone: 'pink',
     },
     {
       id: 'aws-docs',

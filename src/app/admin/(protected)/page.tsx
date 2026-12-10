@@ -110,7 +110,7 @@ export default async function OverviewPage() {
           value={totalTodo}
           hint={totalTodo === 0 ? 'Nothing waiting' : `${todo.length} categories waiting`}
           icon={<Inbox aria-hidden size={18} />}
-          tone={totalTodo > 0 ? 'magenta' : 'neutral'}
+          tone={totalTodo > 0 ? 'pink' : 'neutral'}
           href={todo[0]?.href ?? '/admin/submissions'}
         />
       </div>
@@ -227,7 +227,7 @@ export default async function OverviewPage() {
                   <li key={item.href} className="py-2.5 first:pt-0 last:pb-0">
                     <Link href={item.href} className="flex items-center justify-between gap-3 text-sm font-medium text-text-strong hover:text-lime">
                       <span>{item.label}</span>
-                      <span className="rounded-full border border-purple/40 bg-purple/10 px-2.5 py-0.5 font-display text-xs text-purple">
+                      <span className="border border-purple/40 bg-purple/10 px-2.5 py-0.5 font-display text-xs text-purple">
                         {item.value}
                       </span>
                     </Link>

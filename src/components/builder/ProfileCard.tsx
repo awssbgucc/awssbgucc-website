@@ -24,7 +24,7 @@ export function ProfileCard({ profile, level, nameIsHeading = false }: { profile
         <p className="font-display text-sm text-text-muted">@{profile.handle}</p>
         {title && <p className={`type-label mt-2 ${accent.text}`}>{title}</p>}
         {profile.openToCollaborate && (
-          <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-lime/40 bg-lime/10 px-2.5 py-0.5 text-xs font-medium text-lime">
+          <p className="mt-2.5 inline-flex items-center gap-1.5 border border-lime/40 bg-lime/10 px-2.5 py-0.5 text-xs font-medium text-lime">
             <Sparkles size={12} aria-hidden />
             <span>Open to collaborate{profile.collabFocus ? `: ${profile.collabFocus}` : ''}</span>
           </p>

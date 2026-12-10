@@ -63,7 +63,7 @@ export default async function ProgressPage() {
               <a
                 key={href}
                 href={href}
-                className="inline-flex min-h-9 items-center rounded-full border border-border-strong bg-card px-3 text-xs font-medium text-text-strong hover:border-text-muted"
+                className="inline-flex min-h-9 items-center border border-border-strong bg-card px-3 text-xs font-medium text-text-strong hover:border-text-muted"
               >
                 {label}
               </a>
@@ -93,7 +93,7 @@ export default async function ProgressPage() {
           </div>
         </div>
 
-        <Panel tone="mint" title="How streaks work">
+        <Panel tone="green" title="How streaks work">
           <div className="flex items-start gap-3">
             <Flame size={20} aria-hidden className="mt-0.5 shrink-0 text-lime" />
             <p className="text-sm leading-relaxed text-text-muted">

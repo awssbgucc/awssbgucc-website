@@ -33,7 +33,7 @@ export default async function AttendancePage({ params, searchParams }: Props) {
   const now = new Date();
   const state = checkInState(event, now);
   const link = event.checkInCode ? `${SITE_URL}/builder/check-in?event=${event.slug}&code=${event.checkInCode}` : null;
-  const qr = link ? await QRCode.toDataURL(link, { margin: 1, width: 640, color: { dark: '#161d26', light: '#ffffff' } }) : null;
+  const qr = link ? await QRCode.toDataURL(link, { margin: 1, width: 640, color: { dark: '#000000', light: '#ffffff' } }) : null;
 
   // The projector view: the code and the QR code, large, and nothing else. Dark in both themes, for a projector.
   if (display && event.checkInCode && qr) {

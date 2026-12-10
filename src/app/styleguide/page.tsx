@@ -2,8 +2,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import crest from '@assets/pixel-art/ucc-crest.json';
-import chip from '@assets/pixel-art/sbg-chip.json';
 import { PixelMap } from '@/components/site/PixelMap';
+import { BrandRow } from '@/components/ui/brand/BrandRow';
+import { Chip } from '@/components/ui/brand/Chip';
+import { GlyphTile } from '@/components/ui/brand/GlyphTile';
+import { PixelMark } from '@/components/ui/brand/PixelMark';
+import { SbgLockup } from '@/components/ui/brand/SbgLockup';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -11,24 +15,16 @@ import { FadeOnView } from '@/components/ui/FadeOnView';
 import { PixelGrid } from '@/components/ui/PixelGrid';
 import { Section } from '@/components/ui/Section';
 import { Tag, type EventTag } from '@/components/ui/Tag';
+import { BRAND_TONES } from '@/lib/brand';
+import { GLYPH_NAMES } from '@/lib/brand-glyphs';
 
 export const metadata: Metadata = { title: 'Styleguide', robots: { index: false } };
 
 const TAGS: EventTag[] = ['BOOTCAMP', 'BUILD', 'TALK', 'NETWORKING', 'COMMUNITY_DAY'];
 
 const SWATCHES = [
-  'bg-bg', 'bg-bg-alt', 'bg-card', 'bg-card-raised', 'bg-purple', 'bg-lavender', 'bg-sky', 'bg-cyan', 'bg-lime',
-  'bg-logo-purple', 'bg-danger', 'bg-white',
-];
-
-// Ratios calculated from the token values. The failures stay visible until the brand kit colours are confirmed.
-const CONTRAST_FAILURES = [
-  { label: 'Purple on bg-alt, 4.47', classes: 'bg-bg-alt text-purple' },
-  { label: 'Purple on card, 4.27', classes: 'bg-card text-purple' },
-  { label: 'Purple on card-raised, 3.84', classes: 'bg-card-raised text-purple' },
-  { label: 'Faint on bg, 3.68', classes: 'bg-bg text-text-faint' },
-  { label: 'Faint on card, 3.32', classes: 'bg-card text-text-faint' },
-  { label: 'Faint on card-raised, 2.98', classes: 'bg-card-raised text-text-faint' },
+  'bg-bg', 'bg-bg-alt', 'bg-card', 'bg-card-raised', 'bg-lime', 'bg-blue', 'bg-purple', 'bg-pink', 'bg-orange', 'bg-sky', 'bg-lavender', 'bg-danger',
+  'bg-sbg-orange', 'bg-sbg-green', 'bg-sbg-blue', 'bg-sbg-purple', 'bg-sbg-pink', 'bg-sbg-rule', 'bg-black', 'bg-white',
 ];
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
@@ -51,7 +47,7 @@ export default function StyleguidePage() {
             <h1 className="type-hero">
               Build from
               <br />
-              <span className="text-brand-gradient">Cape Coast.</span>
+              Cape Coast.
             </h1>
             <PixelMap />
           </div>
@@ -108,14 +104,25 @@ export default function StyleguidePage() {
           </div>
         </Block>
 
-        <Block title="Contrast failures, below 4.5:1">
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {CONTRAST_FAILURES.map(({ label, classes }) => (
-              <li key={label} className={`rounded-sm border border-border p-3 text-sm ${classes}`}>
-                {label}
-              </li>
+      </Section>
+
+      <Section alt>
+        <Block title="Brand: lockup (interim), pixel mark (final), chips, glyph tiles (interim)">
+          <div className="flex flex-wrap items-center gap-8">
+            <SbgLockup height={48} />
+            <PixelMark size={64} label="AWS Student Builder Group" />
+            <Chip tone="primary">Student Builder Group</Chip>
+            <Chip tone="green">University of Cape Coast</Chip>
+          </div>
+          <div className="mt-8 bg-black p-6" data-theme="dark">
+            <BrandRow />
+          </div>
+          <span className="brand-strip mt-8" />
+          <div className="mt-8 flex flex-wrap">
+            {GLYPH_NAMES.map((glyph, i) => (
+              <GlyphTile key={glyph} glyph={glyph} tone={BRAND_TONES[i % BRAND_TONES.length]} size={64} label={glyph} />
             ))}
-          </ul>
+          </div>
         </Block>
       </Section>
 
@@ -128,11 +135,6 @@ export default function StyleguidePage() {
               </FadeOnView>
               <figcaption className="mt-3 text-sm font-medium text-text-muted">University of Cape Coast</figcaption>
             </figure>
-          </Block>
-          <Block title="SBG chip, for the 404 and admin sign-in pages only">
-            <div className="w-40 lg:w-60">
-              <PixelGrid data={chip} label="AWS Student Builder Group pixel chip" />
-            </div>
           </Block>
         </div>
       </Section>

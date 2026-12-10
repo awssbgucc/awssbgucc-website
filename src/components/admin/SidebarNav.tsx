@@ -153,7 +153,7 @@ export function SidebarNav({ groups, footer }: { groups: NavGroup[]; footer: Rea
                         <span className="truncate">{label}</span>
                         {badge !== undefined && badge > 0 && (
                           <span
-                            className={`ml-auto rounded-full border px-1.5 py-0.5 font-display text-[11px] leading-none tabular-nums ${BADGE_CLASSES[badgeTone]}`}
+                            className={`ml-auto border px-1.5 py-0.5 font-display text-[11px] leading-none tabular-nums ${BADGE_CLASSES[badgeTone]}`}
                           >
                             {badge}
                           </span>

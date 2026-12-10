@@ -54,7 +54,7 @@ export default async function TeamPage() {
                   Meetup, or reach out through the contact page.
                 </p>
                 <div className="flex flex-wrap gap-4">
-                  <Cta href={meetupUrl} variant="mint">
+                  <Cta href={meetupUrl} variant="green">
                     See events on Meetup
                   </Cta>
                   <Cta href="/contact" variant="line">

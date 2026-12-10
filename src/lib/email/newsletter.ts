@@ -13,7 +13,7 @@ function formatInlineMarkdown(escapedLine: string) {
     (_, label: string, url: string) =>
       `<a href="${url}" style="color:#00683f;text-decoration:underline;text-underline-offset:3px;">${label}</a>`,
   );
-  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong style="color:#161d26;font-weight:600;">$1</strong>');
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong style="color:#000000;font-weight:600;">$1</strong>');
   return html;
 }
 
@@ -41,7 +41,7 @@ export function markdownToEmailHtml(markdown: string) {
     const first = lines[0].trim();
     if (first.startsWith('## ')) {
       parts.push(
-        `<h2 style="margin:22px 0 10px;font-size:19px;line-height:1.3;color:#161d26;">${formatInlineMarkdown(escapeHtml(first.slice(3).trim()))}</h2>`,
+        `<h2 style="margin:22px 0 10px;font-size:19px;line-height:1.3;color:#000000;">${formatInlineMarkdown(escapeHtml(first.slice(3).trim()))}</h2>`,
       );
       if (lines.length > 1) {
         const rest = escapedLines.slice(1).map(formatInlineMarkdown).join('<br />');
@@ -52,7 +52,7 @@ export function markdownToEmailHtml(markdown: string) {
 
     if (first.startsWith('# ')) {
       parts.push(
-        `<h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;color:#161d26;">${formatInlineMarkdown(escapeHtml(first.slice(2).trim()))}</h1>`,
+        `<h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;color:#000000;">${formatInlineMarkdown(escapeHtml(first.slice(2).trim()))}</h1>`,
       );
       if (lines.length > 1) {
         const rest = escapedLines.slice(1).map(formatInlineMarkdown).join('<br />');
@@ -88,17 +88,17 @@ function wrapEmailLayout({
     : '';
   return [
     hiddenPreview,
-    '<div style="font-family:system-ui,-apple-system,sans-serif;max-width:600px;margin:0 auto;color:#161d26;background:#ffffff;border:1px solid #d1d5db;">',
-    '<div style="height:4px;background:linear-gradient(90deg,#ad5cff 0 25%,#42b4ff 25% 50%,#ff57e9 50% 75%,#00e582 75%);"></div>',
+    '<div style="font-family:system-ui,-apple-system,sans-serif;max-width:600px;margin:0 auto;color:#000000;background:#ffffff;border:1px solid #d1d5db;">',
+    '<div style="height:4px;background:linear-gradient(90deg,#ff6200 0 20%,#6ee750 20% 40%,#0578ff 40% 60%,#b052ff 60% 80%,#ff4d8b 80%);"></div>',
     '<div style="padding:28px 24px;">',
-    `<p style="margin:0 0 8px;font-family:monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#525c69;">${escapeHtml(eyebrow)}</p>`,
-    `<h1 style="margin:0 0 20px;font-size:22px;line-height:1.25;color:#161d26;">${escapeHtml(heading)}</h1>`,
+    `<p style="margin:0 0 8px;font-family:monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#55585f;">${escapeHtml(eyebrow)}</p>`,
+    `<h1 style="margin:0 0 20px;font-size:22px;line-height:1.25;color:#000000;">${escapeHtml(heading)}</h1>`,
     contentHtml,
     '<hr style="border:0;border-top:1px solid #e5e7eb;margin:28px 0 16px;" />',
-    '<p style="margin:0 0 8px;font-size:12px;line-height:1.6;color:#525c69;">',
+    '<p style="margin:0 0 8px;font-size:12px;line-height:1.6;color:#55585f;">',
     'AWS Student Builder Group at University of Cape Coast. ',
-    `<a href="${escapeHtml(siteUrl)}" style="color:#525c69;text-decoration:underline;">Visit website</a> &middot; `,
-    `<a href="${escapeHtml(unsubscribeUrl)}" style="color:#525c69;text-decoration:underline;">Unsubscribe</a>`,
+    `<a href="${escapeHtml(siteUrl)}" style="color:#55585f;text-decoration:underline;">Visit website</a> &middot; `,
+    `<a href="${escapeHtml(unsubscribeUrl)}" style="color:#55585f;text-decoration:underline;">Unsubscribe</a>`,
     '</p>',
     '</div>',
     '</div>',
@@ -145,7 +145,7 @@ export function buildWelcomeEmail({
   const contentHtml = [
     `<p style="margin:0 0 16px;color:#1f2731;font-size:15px;line-height:1.65;">${escapeHtml(greeting)}</p>`,
     '<p style="margin:0 0 16px;color:#1f2731;font-size:15px;line-height:1.65;">Thanks for subscribing to updates from the AWS Student Builder Group at University of Cape Coast. You will hear from us when we announce new campus talks, build sessions, bootcamps and community recaps.</p>',
-    `<p style="margin:20px 0 0;"><a href="${escapeHtml(`${siteUrl}/events`)}" style="display:inline-block;padding:10px 18px;background:#00e582;color:#161d26;font-size:14px;font-weight:600;text-decoration:none;">See upcoming events</a></p>`,
+    `<p style="margin:20px 0 0;"><a href="${escapeHtml(`${siteUrl}/events`)}" style="display:inline-block;padding:10px 18px;background:#6ee750;color:#000000;font-size:14px;font-weight:600;text-decoration:none;">See upcoming events</a></p>`,
   ].join('');
 
   return {

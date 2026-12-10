@@ -25,7 +25,7 @@ export function PostCard({
   const href = post.externalUrl ?? `/blog/${post.slug}`;
   const external = !!post.externalUrl;
   const resolvedCategory = categoryLabel ?? (external ? 'External' : 'Community notes');
-  const resolvedTone = tone ?? (external ? 'magenta' : 'blue');
+  const resolvedTone = tone ?? (external ? 'pink' : 'blue');
   const resolvedReadingTime = readingTime ?? estimateReadingTime(post.body).label;
   const metaRight = [post.publishedAt ? formatDate(post.publishedAt) : null, resolvedReadingTime || null].filter(Boolean).join(' / ');
   const ActionIcon = external ? ArrowUpRight : ArrowRight;

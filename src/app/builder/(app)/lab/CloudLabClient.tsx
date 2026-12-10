@@ -7,15 +7,15 @@ import { ARCHITECTURE_BLUEPRINTS, INCIDENT_SCENARIOS, type LabTone } from '@/lib
 const TONE_BORDER: Record<LabTone, string> = {
   purple: 'border-sbg-purple',
   blue: 'border-sbg-blue',
-  magenta: 'border-sbg-magenta',
-  mint: 'border-sbg-mint',
+  pink: 'border-sbg-pink',
+  green: 'border-sbg-green',
 };
 
 const TONE_DOT: Record<LabTone, string> = {
   purple: 'bg-sbg-purple',
   blue: 'bg-sbg-blue',
-  magenta: 'bg-sbg-magenta',
-  mint: 'bg-sbg-mint',
+  pink: 'bg-sbg-pink',
+  green: 'bg-sbg-green',
 };
 
 export function CloudLabClient() {
@@ -160,7 +160,7 @@ export function CloudLabClient() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-display text-[11px] text-text-muted">0{index + 1}</span>
-                        <span aria-hidden className={`size-2 rounded-full ${TONE_DOT[node.tone]}`} />
+                        <span aria-hidden className={`size-2 ${TONE_DOT[node.tone]}`} />
                       </div>
                       <span className="text-sm font-semibold text-text-strong">{node.service}</span>
                       <span className="text-xs text-text-muted">{node.shortLabel}</span>
@@ -217,7 +217,7 @@ export function CloudLabClient() {
                 <dd className="mt-1.5 text-sm leading-relaxed text-text-strong">{activeNode.whyItIsHere}</dd>
               </div>
               <div className="rounded-sm border border-border bg-bg p-4">
-                <dt className="type-label text-magenta">Common mistake</dt>
+                <dt className="type-label text-pink">Common mistake</dt>
                 <dd className="mt-1.5 text-sm leading-relaxed text-text-muted">{activeNode.commonMistake}</dd>
               </div>
               <div className="rounded-sm border border-border bg-bg p-4">
@@ -271,7 +271,7 @@ export function CloudLabClient() {
           {/* Active incident card */}
           <div className="rounded-md border border-border-strong bg-card p-5 sm:p-6">
             <div className="flex items-start gap-2.5">
-              <AlertTriangle size={18} aria-hidden className="mt-1 shrink-0 text-magenta" />
+              <AlertTriangle size={18} aria-hidden className="mt-1 shrink-0 text-pink" />
               <div>
                 <h2 className="text-lg font-semibold text-text-strong sm:text-xl">{scenario.title}</h2>
                 <p className="mt-1.5 max-w-[68ch] text-sm leading-relaxed text-text-muted">{scenario.symptom}</p>

@@ -330,7 +330,7 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
           )}
 
           <div className="contact-submit-row">
-            <button type="submit" disabled={status === 'sending'} className="cta cta-mint disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="submit" disabled={status === 'sending'} className="cta cta-green disabled:cursor-not-allowed disabled:opacity-60">
               <span>{status === 'sending' ? 'Sending message' : 'Send message'}</span>
               <ArrowRight size={17} className="cta-arrow-icon" aria-hidden />
             </button>

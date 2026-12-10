@@ -200,7 +200,7 @@ export default async function AnalyticsPage({
           value={totalConversions}
           hint={`${newsletterSignups} newsletter, ${contactSubmits} contact`}
           icon={<Sparkles aria-hidden size={18} />}
-          tone="magenta"
+          tone="pink"
         />
       </div>
 
@@ -287,8 +287,8 @@ export default async function AnalyticsPage({
                             {count} views / {visitors} visitors
                           </span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-bg-alt">
-                          <div className="h-full rounded-full bg-lime" style={{ width }} />
+                        <div className="h-1.5 w-full overflow-hidden bg-bg-alt">
+                          <div className="h-full bg-lime" style={{ width }} />
                         </div>
                       </li>
                     );
@@ -311,8 +311,8 @@ export default async function AnalyticsPage({
                           <span className="truncate text-text-strong">{host}</span>
                           <span className="shrink-0 font-display text-xs text-text-muted tabular-nums">{count}</span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-bg-alt">
-                          <div className="h-full rounded-full bg-blue" style={{ width }} />
+                        <div className="h-1.5 w-full overflow-hidden bg-bg-alt">
+                          <div className="h-full bg-blue" style={{ width }} />
                         </div>
                       </li>
                     );
@@ -354,8 +354,8 @@ export default async function AnalyticsPage({
                             {count} ({share}%)
                           </span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-bg-alt">
-                          <div className="h-full rounded-full bg-blue" style={{ width }} />
+                        <div className="h-1.5 w-full overflow-hidden bg-bg-alt">
+                          <div className="h-full bg-blue" style={{ width }} />
                         </div>
                       </li>
                     );
@@ -378,8 +378,8 @@ export default async function AnalyticsPage({
                           <span className="truncate text-text-strong">{actionLabel}</span>
                           <span className="shrink-0 font-display text-xs text-text-muted tabular-nums">{count}</span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-bg-alt">
-                          <div className="h-full rounded-full bg-purple" style={{ width }} />
+                        <div className="h-1.5 w-full overflow-hidden bg-bg-alt">
+                          <div className="h-full bg-purple" style={{ width }} />
                         </div>
                       </li>
                     );

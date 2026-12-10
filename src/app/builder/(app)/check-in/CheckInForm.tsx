@@ -36,7 +36,7 @@ export function CheckInForm({ sessions, event, code }: { sessions: { slug: strin
           <span>{title}</span>
         </h2>
         {!duplicate && (xp > 0 || credits > 0) && (
-          <div className="mt-4 inline-flex items-center gap-3 rounded-full border border-lime/40 bg-lime/10 px-4 py-1.5 font-display text-sm text-lime">
+          <div className="mt-4 inline-flex items-center gap-3 border border-lime/40 bg-lime/10 px-4 py-1.5 font-display text-sm text-lime">
             <span className="sr-only">+{xp} XP, +{credits} credits</span>
             <span>+<CountUp value={xp} /> XP</span>
             <span aria-hidden>·</span>

@@ -18,7 +18,7 @@ const PILLARS: Pillar[] = [
   },
   {
     num: '02',
-    tone: 'mint',
+    tone: 'green',
     icon: 'ladder',
     title: 'Stand out before you graduate',
     text: 'Prepare for AWS certifications through structured tracks like our Saturday bootcamp with CITSA, and build a portfolio of projects you actually shipped.',
@@ -32,7 +32,7 @@ const PILLARS: Pillar[] = [
   },
   {
     num: '04',
-    tone: 'magenta',
+    tone: 'pink',
     icon: 'teams',
     title: 'Connect campus to global',
     text: 'Build alongside peers at UCC and connect to the wider AWS Builder Center community, with free access to AWS Skill Builder and community events.',

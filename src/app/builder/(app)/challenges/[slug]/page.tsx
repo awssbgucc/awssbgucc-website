@@ -87,7 +87,7 @@ export default async function ChallengePage({ params }: Props) {
         </div>
 
         <div className="flex min-w-0 flex-col gap-6">
-          <Panel tone="mint" title="Your submission" action={submission ? <StatusBadge status={submission.status} /> : undefined}>
+          <Panel tone="green" title="Your submission" action={submission ? <StatusBadge status={submission.status} /> : undefined}>
             {submission?.feedback && (
               <div className="mb-5 rounded-sm border border-border-strong bg-bg p-4">
                 <p className="type-label text-text-muted">Reviewer feedback</p>

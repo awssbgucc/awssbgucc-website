@@ -34,14 +34,14 @@ export default async function ProjectsPage() {
         ) : (
           <div className="projects-empty">
             <div className="projects-empty-copy" data-reveal="rise">
-              <p className="type-label text-magenta">Share your work</p>
+              <p className="type-label text-pink">Share your work</p>
               <h2 className="section-title">Be the first to share a project</h2>
               <p>
                 Built something on AWS at a session or on your own? Submit it through the Builder Portal to feature it here. Group exercises from our
                 sessions, like the week 3 Hostel Finder site, are written up in our recaps.
               </p>
               <div className="flex flex-wrap items-center gap-6">
-                <Cta href="/builder/projects/new" variant="mint">Submit a project</Cta>
+                <Cta href="/builder/projects/new" variant="green">Submit a project</Cta>
                 <Cta href="/events" variant="arrow">Find a build session</Cta>
               </div>
               <p className="type-label mt-8 text-text-muted">What to include</p>

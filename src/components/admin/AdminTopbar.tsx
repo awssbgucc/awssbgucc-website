@@ -69,7 +69,7 @@ export function AdminTopbar({ role }: { role: Role }) {
           <span>View site</span>
         </Link>
         <span
-          className={`ml-1 rounded-full border px-2.5 py-0.5 font-display text-[11px] font-medium uppercase ${
+          className={`ml-1 border px-2.5 py-0.5 font-display text-[11px] font-medium uppercase ${
             role === 'ADMIN' ? 'border-lime/35 bg-lime/10 text-lime' : 'border-blue/35 bg-blue/10 text-blue'
           }`}
         >

@@ -32,7 +32,7 @@ export function CampaignSendPanel({
           </p>
         </div>
         {!resendConfigured && (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-bg-alt px-3 py-1 text-xs font-medium text-text-muted">
+          <span className="inline-flex items-center gap-1.5 border border-border-strong bg-bg-alt px-3 py-1 text-xs font-medium text-text-muted">
             Resend not connected
           </span>
         )}

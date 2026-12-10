@@ -7,7 +7,7 @@ export type ThemePref = (typeof THEME_PREFS)[number];
 export type Theme = 'light' | 'dark';
 
 /** Browser chrome colour per theme: the page background. The layout gives one per prefers-color-scheme. */
-export const THEME_COLOURS: Record<Theme, string> = { dark: '#161d26', light: '#f4f2ed' };
+export const THEME_COLOURS: Record<Theme, string> = { dark: '#000000', light: '#f5f5f5' };
 
 export function parsePref(value: unknown): ThemePref {
   return THEME_PREFS.includes(value as ThemePref) ? (value as ThemePref) : 'system';

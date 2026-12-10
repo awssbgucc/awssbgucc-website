@@ -73,7 +73,7 @@ export default async function BuilderHome() {
   const shareUrl = profile.visibility === 'PUBLIC' ? `${SITE_URL}/builders/${profile.handle}` : `${SITE_URL}/sign-in`;
   let qrDataUrl: string | null = null;
   try {
-    qrDataUrl = await QRCode.toDataURL(shareUrl, { margin: 1, width: 220, color: { dark: '#161d26', light: '#ffffff' } });
+    qrDataUrl = await QRCode.toDataURL(shareUrl, { margin: 1, width: 220, color: { dark: '#000000', light: '#ffffff' } });
   } catch {
     qrDataUrl = null;
   }
@@ -109,12 +109,12 @@ export default async function BuilderHome() {
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="type-label text-text-muted">{formatDate(now)}</p>
                   {titleLabel && (
-                    <span className={`rounded-full border bg-bg/85 px-2.5 py-0.5 font-display text-[11px] font-medium ${accent.border} ${accent.text}`}>
+                    <span className={`border bg-bg/85 px-2.5 py-0.5 font-display text-[11px] font-medium ${accent.border} ${accent.text}`}>
                       {titleLabel}
                     </span>
                   )}
                   {profile.openToCollaborate && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-lime/40 bg-lime/10 px-2.5 py-0.5 text-xs font-medium text-lime">
+                    <span className="inline-flex items-center gap-1 border border-lime/40 bg-lime/10 px-2.5 py-0.5 text-xs font-medium text-lime">
                       <Sparkles size={11} aria-hidden />
                       Study buddy active
                     </span>
@@ -168,7 +168,7 @@ export default async function BuilderHome() {
       {/* Dynamic Getting Started Checklist for newer builders */}
       {checklistDoneCount < checklist.length && (
         <Panel
-          tone="mint"
+          tone="green"
           title="Getting started"
           action={
             <span className="font-display text-xs text-lime">
@@ -300,7 +300,7 @@ export default async function BuilderHome() {
 
           {/* Interest-matched shelf + Active AWS Track */}
           <Panel
-            tone="magenta"
+            tone="pink"
             title={profile.interests.length > 0 ? 'Matched to your interests' : 'Recommended learning picks'}
             action={<TextLink href="/builder/progress#roadmap">Study roadmap</TextLink>}
           >
@@ -355,7 +355,7 @@ export default async function BuilderHome() {
                 {!lastFeedback && (
                   <Link
                     href={`/builder/sessions/${lastCheckIn.event.slug}#feedback`}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-lime/40 bg-lime/10 px-3 text-xs font-medium text-lime hover:bg-lime/15"
+                    className="inline-flex min-h-9 items-center gap-1.5 border border-lime/40 bg-lime/10 px-3 text-xs font-medium text-lime hover:bg-lime/15"
                   >
                     <MessageSquare size={13} aria-hidden />
                     <span>Rate session</span>
