@@ -39,7 +39,7 @@ export const BRAND_TONES = ['orange', 'green', 'blue', 'purple', 'pink'] as cons
 export type BrandTone = (typeof BRAND_TONES)[number];
 
 /** The pixel mark: rows alternate A, B, A, B, A. Each entry names a --color-sbg-* token. */
-export const PIXEL_MARK_ROWS: readonly (readonly string[])[] = [
+export const PIXEL_MARK_ROWS: readonly (readonly (keyof typeof BRAND_HEX)[])[] = [
   ['orange-dark', 'green', 'blue-dark', 'purple', 'pink-dark'],
   ['orange', 'green-dark', 'blue', 'purple-dark', 'pink'],
 ];

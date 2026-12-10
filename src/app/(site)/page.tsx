@@ -160,7 +160,7 @@ export default async function HomePage() {
         <section className={`band ${teamBandAlt ? 'band-alt' : ''}`} aria-labelledby="people-title">
           <Container>
             <SectionHead label="Student-led" title="Who runs the group" id="people-title" action={<Cta href="/team" variant="arrow">Meet the team</Cta>} />
-            <div className="team-grid">{team.slice(0, 4).map((person) => <TeamCard key={person.id} person={person} />)}</div>
+            <div className="team-grid" data-reveal="mask">{team.slice(0, 4).map((person) => <TeamCard key={person.id} person={person} />)}</div>
           </Container>
         </section>
       )}

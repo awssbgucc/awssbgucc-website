@@ -77,7 +77,7 @@ export async function Footer() {
           <Link href="/" className="footer-brand-link" aria-label="AWS Student Builder Group at University of Cape Coast, home">
             <BrandRow />
           </Link>
-          <div className="footer-glyphs" aria-hidden="true">
+          <div className="footer-glyphs" aria-hidden="true" data-reveal="mask">
             {FOOTER_GLYPHS.map((tile, i) => (tile ? <GlyphTile key={i} glyph={tile.glyph} tone={tile.tone} /> : <span key={i} />))}
           </div>
         </div>

@@ -16,7 +16,7 @@ export function TeamCard({ person }: { person: TeamMember }) {
   ];
 
   return (
-    <article className="team-person">
+    <article className={`team-person tone-${tone}`}>
       <div className={`team-portrait ${person.photoUrl ? '' : `block-${tone}`}`}>
         {person.photoUrl ? (
           <Image src={person.photoUrl} alt={`${person.name}, ${person.role}`} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" />

@@ -48,26 +48,28 @@
 @keyframes route-dim { to { opacity: 0.35; } }
 
 /* ---------- First-visit intro (IntroCurtain) ---------- */
-.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; pointer-events: none; }
+/* Hidden unless its animation is running: intro-hold shows it for its run only, with no fill, so a browser that skips,
+   ends or drops the animation leaves it hidden. IntroDismiss removes it after INTRO_MAX_MS as a second lock. */
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; pointer-events: none; visibility: hidden; }
 .intro-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
 .intro-cols > span { background: var(--color-black); border-bottom: 8px solid var(--tone); margin-bottom: -8px; }
 .intro-stage { position: relative; display: grid; justify-items: center; gap: 22px; }
 .intro-label { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; color: var(--color-text-muted); }
 .intro-strip { width: 88px; height: 4px; background: var(--brand-strip); }
-html[data-intro='seen'] .intro { display: none; }
+html[data-intro='seen'] .intro, html[data-intro-done] .intro { display: none; }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .intro { animation: intro-done 1ms linear 1750ms both; }
+  .intro { animation: intro-hold 1750ms step-end; }
   .intro .pixel-mark-build rect { animation-delay: calc(var(--d) * 48ms); }
   .intro-label { animation: intro-type 560ms steps(31, end) 260ms both; }
   .intro-strip { animation: intro-type 500ms steps(5, end) 420ms both; }
   .intro-stage { animation: intro-stage-out 200ms steps(2, end) 980ms both; }
   .intro-cols > span { animation: intro-lift 520ms cubic-bezier(0.7, 0, 0.2, 1) both; animation-delay: calc(1080ms + var(--i) * 60ms); }
 }
-@keyframes intro-type { from { clip-path: inset(0 100% 0 0); } }
+@keyframes intro-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes intro-stage-out { to { opacity: 0; } }
 @keyframes intro-lift { to { transform: translateY(calc(-100% - 8px)); } }
-@keyframes intro-done { to { visibility: hidden; } }
+@keyframes intro-hold { from, to { visibility: visible; } }
 
 /* ---------- Route pending (RouteProgress) ---------- */
 /* While a public route loads, the brand strip fills across the top in five steps, then holds until the page commits. */

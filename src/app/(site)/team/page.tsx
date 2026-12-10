@@ -18,7 +18,7 @@ function Group({ title, people }: { title: string; people: TeamMember[] }) {
   return (
     <div className="mt-14 first:mt-0">
       <h2 className="type-label text-text-muted">{title}</h2>
-      <div className="team-grid mt-6">
+      <div className="team-grid mt-6" data-reveal="mask">
         {people.map((person) => (
           <TeamCard key={person.id} person={person} />
         ))}

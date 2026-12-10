@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { PIXEL_MARK_ROWS } from '@/lib/brand';
+import { BRAND_HEX, PIXEL_MARK_ROWS } from '@/lib/brand';
 
 /**
  * How the mark may move. The squares never change colour or position, they only appear and disappear in place:
@@ -10,8 +10,9 @@ import { PIXEL_MARK_ROWS } from '@/lib/brand';
 export type PixelMarkMotion = 'hover' | 'build' | 'loop';
 
 /**
- * The standalone SBG logo: the 5x5 pixel mark (final, exact). Twenty-five flat squares in the kit's fills, so it is
- * drawn here rather than loaded. Never recoloured, never anything placed inside it.
+ * The standalone SBG logo: the 5x5 pixel mark (final, exact). Twenty-five flat squares with the same hex fills as
+ * brand-kit/logos/sbg-logo-standalone.svg, written as hex rather than CSS variables so nothing can drop or change them.
+ * Never recoloured, never anything placed inside it.
  */
 export function PixelMark({
   size = 48,
@@ -42,7 +43,7 @@ export function PixelMark({
             y={row}
             width="1.02"
             height="1.02"
-            fill={`var(--color-sbg-${fill})`}
+            fill={BRAND_HEX[fill]}
             // The diagonal a square sits on, 0 to 8, staggers every motion corner to corner.
             style={motion ? ({ '--d': row + col } as CSSProperties) : undefined}
           />

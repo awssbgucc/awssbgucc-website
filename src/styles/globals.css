@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 
-@theme {
+/* static: every token is emitted in production, including ones only named in code as var(--color-sbg-${tone}),
+   which Tailwind cannot see and would otherwise drop (the pixel mark's darks turned black on the live site). */
+@theme static {
   /* Clears the default palette, so only the tokens below can be used */
   --color-*: initial;
 

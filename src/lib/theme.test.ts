@@ -19,7 +19,7 @@ function block(selector: string) {
   );
 }
 
-const theme = block('@theme');
+const theme = block('@theme static');
 const light = block(":root[data-theme='light']");
 const lightNoScript = block(':root:not([data-theme])');
 const darkScope = block('.story-caption');

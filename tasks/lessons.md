@@ -99,3 +99,8 @@ Rule: add loading feedback with `<Suspense>` around a slow section or a pending 
 
 What happened: the first pass of the new SBG identity (10 Dec 2026) swapped in the palette, logos, chips and glyph tiles, and stopped there. Joel: no creativity, no animation, nothing memorable; it read as amateur.
 Rule: when a new identity lands, design with it as well as applying it. Plan at least one signature moment per surface (loading, hero, navigation, calls to action), use the identity's own grammar for motion (here: square cells, stepped timing, glyph tiles, the five-colour strip), look at the reference site Joel names, and show it moving before calling it done.
+
+## Check brand changes in a production build
+
+What happened: after the identity push (10 Dec 2026) the live site drew the pixel mark with black squares. Its five dark fills were CSS variables named only in code (`var(--color-sbg-${fill})`); Tailwind v4 drops theme variables it cannot see used, but only in production, so development looked right. The first-visit intro also stayed on a phone screen because its end state depended on the animation finishing.
+Rule: never build a token name from a template string unless the theme is `@theme static`; draw exact brand marks from hex. Give any overlay a resting state of hidden plus a timed removal, never an animation end state alone. Before calling brand or motion work done, look at a production build (`pnpm build` and `pnpm start`) on a phone width.

@@ -453,6 +453,13 @@ Joel asked for the identity to move, with Builder Center (builder.aws.com) as th
 - **Ticker:** a one-cell band under the hero carries the five event types as glyph tiles and mono labels, drifting left, pausing on hover.
 - **Wayfinding rows** (`WayRows`): the closing section lists the ways in as the kit does, with a glyph tile, a large mono label, an arrow and 1px rules. Hover or focus fills the row with its colour in eight steps and turns the text black, so the tile melts into the row.
 - **Buttons:** fills wipe in six steps instead of smoothly.
+- **Section heads (every page):** the label types in, then the title, left to right in steps; the aside rises after.
+- **Page intros (every inner page):** label and title type in on arrival, the green cursor blinks a few times, and the brand strip draws along the rule.
+- **Event rows:** hover or focus fills the row with its event colour in eight steps and turns the text black, the same grammar as the wayfinding rows; the glyph tile turns over.
+- **Team cards:** cards build in one after another; hover builds the role colour along the foot of the portrait. No lift, no glow.
+- **Footer:** the glyph tiles build in cell by cell when the footer comes into view.
+- The pixel mark is drawn with the kit's hex values, never CSS variables, and the theme block is `@theme static` so production keeps every token.
+- The intro is hidden unless its animation is running, and `IntroDismiss` removes it after two seconds whatever the browser does.
 
 ### The UCC crest in the header
 
