@@ -1,21 +1,16 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import { Link } from '@/components/site/motion/TransitionLink';
 import { Container } from '@/components/ui/Container';
 import { Cta } from '@/components/site/Cta';
 import { PageIntro } from '@/components/site/PageIntro';
 import { ProjectBrowser } from '@/components/site/ProjectBrowser';
 import { ProjectSlots } from '@/components/site/ProjectCard';
-import { getPosts, getProjects } from '@/lib/content/queries';
-import { photo } from '@/lib/content/media';
+import { getProjects } from '@/lib/content/queries';
 import { projectCredit } from '@/lib/content/selectors';
 
 export const metadata: Metadata = { title: 'Projects', description: 'Websites, apps and tools built on AWS by members of the AWS Student Builder Group at University of Cape Coast.' };
 
 export default async function ProjectsPage() {
-  const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
-  const weekThree = posts.find((p) => p.slug === 'first-website-on-amazon-s3' && !p.externalUrl);
-  const lab = photo('website-on-screen');
+  const projects = await getProjects();
   return (
     <section className="band band-top">
       <Container>
@@ -37,26 +32,15 @@ export default async function ProjectsPage() {
               <p className="type-label text-pink">Share your work</p>
               <h2 className="section-title">Be the first to share a project</h2>
               <p>
-                Built something on AWS at a session or on your own? Submit it through the Builder Portal to feature it here. Group exercises from our
-                sessions, like the week 3 Hostel Finder site, are written up in our recaps.
+                Submit a project through the Builder Portal to share it here, whether you built it at a campus session or on your own.
               </p>
               <div className="flex flex-wrap items-center gap-6">
                 <Cta href="/builder/projects/new" variant="green">Submit a project</Cta>
                 <Cta href="/events" variant="arrow">Find a build session</Cta>
               </div>
-              <p className="type-label mt-8 text-text-muted">What to include</p>
+              <p className="type-label mt-10 text-text-muted">What to include</p>
               <ProjectSlots />
             </div>
-            {weekThree && (
-              <Link href={`/blog/${weekThree.slug}`} className="projects-empty-story" data-reveal="mask">
-                <Image src={lab.src} alt={lab.alt} fill sizes="(min-width: 1024px) 36vw, 100vw" style={{ objectPosition: '62% 55%' }} />
-                <span className="story-caption">
-                  <span className="type-label">Session exercise</span>
-                  <strong>In week 3 of the bootcamp, every participant deployed a Hostel Finder website on Amazon S3.</strong>
-                  <span>Read the week 3 recap</span>
-                </span>
-              </Link>
-            )}
           </div>
         )}
       </Container>
