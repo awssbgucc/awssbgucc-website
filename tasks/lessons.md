@@ -104,3 +104,8 @@ Rule: when a new identity lands, design with it as well as applying it. Plan at 
 
 What happened: after the identity push (10 Dec 2026) the live site drew the pixel mark with black squares. Its five dark fills were CSS variables named only in code (`var(--color-sbg-${fill})`); Tailwind v4 drops theme variables it cannot see used, but only in production, so development looked right. The first-visit intro also stayed on a phone screen because its end state depended on the animation finishing.
 Rule: never build a token name from a template string unless the theme is `@theme static`; draw exact brand marks from hex. Give any overlay a resting state of hidden plus a timed removal, never an animation end state alone. Before calling brand or motion work done, look at a production build (`pnpm build` and `pnpm start`) on a phone width.
+
+## Follow the named reference, and keep copy that already works
+
+What happened: asked for a mission and a UCC section like Graphic Era's (13 Dec 2026), I replaced the working "What you build here" section with a new who we are block, put the university inside it as a side card about rooms and venues, and swapped the bootcamp flyer for a photo. Joel: poor, the earlier section talked about the group, GEU's section sells the university (rankings, accreditation), and the bootcamp should show its flyer.
+Rule: when Joel names a reference site, copy its structure and intent (GEU: a section of its own for the university, led by its standing; Ilorin: mission, then vision, then how the community works), not a loose reinterpretation. Add new sections beside approved ones instead of rewriting them, and use the published artwork (flyers) where it exists. Facts about the university come from a source, recorded in a code comment.

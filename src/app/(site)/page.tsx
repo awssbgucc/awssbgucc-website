@@ -3,19 +3,24 @@ import { Container } from '@/components/ui/Container';
 import { Cta } from '@/components/site/Cta';
 import { FeatureEvent } from '@/components/site/FeatureEvent';
 import { NewsletterBand } from '@/components/site/NewsletterBand';
-import { BootcampStory } from '@/components/site/home/BootcampStory';
+import { FaqList } from '@/components/site/FaqList';
 import { BuilderPillars } from '@/components/site/home/BuilderPillars';
 import { Closing } from '@/components/site/home/Closing';
 import { GlyphTicker } from '@/components/site/home/GlyphTicker';
 import { HeroMosaic } from '@/components/site/home/HeroMosaic';
-import { PhotoReel } from '@/components/site/home/PhotoReel';
+import { MissionVision } from '@/components/site/home/MissionVision';
+import { OurUniversity } from '@/components/site/home/OurUniversity';
+import { PortalIntro } from '@/components/site/home/PortalIntro';
 import { RecentEvents } from '@/components/site/home/RecentEvents';
+import { WhatWeRun } from '@/components/site/home/WhatWeRun';
 import { PartnerTile } from '@/components/site/PartnerTile';
+import { PostCard } from '@/components/site/PostCard';
 import { ProjectCard } from '@/components/site/ProjectCard';
 import { SectionHead } from '@/components/site/SectionHead';
 import { TeamCard } from '@/components/site/TeamCard';
-import { eventPhoto, type EventPhotoId } from '@/lib/content/media';
+import { PUBLIC_FAQS } from '@/lib/content/faqs';
 import { getEvents, getPartners, getPosts, getProjects, getSiteSettings, getTeam } from '@/lib/content/queries';
+import { estimateReadingTime, postCategory } from '@/lib/content/reading';
 import { pastEvents, projectCredit, upcomingEvents } from '@/lib/content/selectors';
 import { formatDate } from '@/lib/format';
 
@@ -40,21 +45,6 @@ const PARTNER_CALL = [
   },
 ] as const;
 
-// From Code to Cloud in the order it happened, without the hero photo; every photo from the day is on the event page.
-const BUILD_DAY: EventPhotoId[] = [
-  'fcc-opening-slide',
-  'fcc-builder-center-talk',
-  'fcc-builder-center-on-phone',
-  'fcc-console-on-screen',
-  'fcc-starter-portfolio',
-  'fcc-over-the-shoulder',
-  'fcc-code-editor',
-  'fcc-working-together',
-  'fcc-pointing-it-out',
-  'fcc-project-list',
-  'fcc-three-at-screen',
-];
-
 export default async function HomePage() {
   const [s, events, team, projects, posts, partners] = await Promise.all([
     getSiteSettings(),
@@ -67,28 +57,37 @@ export default async function HomePage() {
   const now = new Date();
   const next = upcomingEvents(events, now)[0];
   const past = pastEvents(events, now);
-  const recent = past;
+  const recent = past.slice(0, 3);
   const sitePosts = posts.filter((p) => !p.externalUrl);
   const recaps = Object.fromEntries(sitePosts.map((p) => [p.id, p.slug]));
   const weekThree = sitePosts.find((p) => p.slug === 'first-website-on-amazon-s3');
   const first = [...events].sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime())[0];
-  const buildDay = past.find((e) => e.slug === 'from-code-to-cloud');
-  const buildDayPhotos = BUILD_DAY.map((id) => {
-    const image = eventPhoto(id);
-    return { src: image.src, alt: image.alt, wide: image.width > image.height, date: null };
-  });
+  const eventByRecapId = new Map(events.filter((e) => e.recapPostId).map((e) => [e.recapPostId!, e]));
+  const latestPosts = posts.slice(0, 3);
 
-  // Track alternating band surfaces so adjacent sections always contrast cleanly.
-  const projectsBandAlt = !buildDay;
-  const teamBandAlt = projects.length > 0 ? !projectsBandAlt : !buildDay;
-  const partnersBandAlt = team.length > 0 ? !teamBandAlt : projects.length > 0 ? !projectsBandAlt : !buildDay;
+  // Bands alternate in the order they render, so adjacent sections always contrast, whichever ones are present.
+  const order = [
+    'pillars',
+    'mission',
+    'run',
+    events.length > 0 && 'events',
+    latestPosts.length > 0 && 'blog',
+    'ucc',
+    projects.length > 0 && 'projects',
+    'portal',
+    team.length > 0 && 'team',
+    'partners',
+    'faq',
+  ].filter(Boolean);
+  const band = (key: string) => (order.indexOf(key) % 2 === 1 ? 'band band-alt' : 'band');
+  const faqAlt = order.indexOf('faq') % 2 === 1;
 
   return (
     <>
       <HeroMosaic meetupUrl={s.meetupUrl} whatsappUrl={s.whatsappUrl} next={next} latest={past[0]} now={now} />
       <GlyphTicker />
 
-      <section className="band" aria-labelledby="pillars-title">
+      <section className={band('pillars')} aria-labelledby="pillars-title">
         <Container>
           <SectionHead
             label="AWS Student Builder Group"
@@ -102,8 +101,20 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      <section className={band('mission')} aria-labelledby="mission-title">
+        <Container>
+          <MissionVision titleId="mission-title" />
+        </Container>
+      </section>
+
+      <section className={band('run')} aria-labelledby="run-title">
+        <Container>
+          <WhatWeRun titleId="run-title" recapSlug={weekThree?.slug} scdEnabled={s.scdPageEnabled} />
+        </Container>
+      </section>
+
       {events.length > 0 && (
-        <section className="band band-alt" aria-labelledby="events-title">
+        <section className={band('events')} aria-labelledby="events-title">
           <Container>
             <SectionHead
               label={first ? `Since ${formatDate(first.startsAt)}` : 'Sessions'}
@@ -121,30 +132,39 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="band" aria-label="Inside the bootcamp">
-        <Container>
-          <BootcampStory recapSlug={weekThree?.slug} />
-        </Container>
-      </section>
-
-      {buildDay && (
-        <section className="band band-alt" aria-labelledby="build-day-title">
+      {latestPosts.length > 0 && (
+        <section className={band('blog')} aria-labelledby="blog-title">
           <Container>
-            <SectionHead
-              label={formatDate(buildDay.startsAt)}
-              title={buildDay.title.split(':')[0]}
-              id="build-day-title"
-              action={<Cta href={`/events/${buildDay.slug}`} variant="arrow">See the event</Cta>}
-            >
-              {buildDay.summary}
-            </SectionHead>
+            <SectionHead label="Recaps and notes" title="From the blog" id="blog-title" action={<Cta href="/blog" variant="arrow">All writing</Cta>} />
+            <div className="home-posts">
+              {latestPosts.map((post) => {
+                const linked = eventByRecapId.get(post.id);
+                const category = postCategory(post, !!linked);
+                return (
+                  <PostCard
+                    key={post.id}
+                    post={post}
+                    headingLevel={3}
+                    readingTime={estimateReadingTime(post.body).label}
+                    categoryLabel={category.label}
+                    tone={category.tone}
+                    eventTitle={linked ? linked.title.split(':')[0] : undefined}
+                  />
+                );
+              })}
+            </div>
           </Container>
-          <PhotoReel photos={buildDayPhotos} label={`${buildDay.title.split(':')[0]} photographs`} />
         </section>
       )}
 
+      <section className={band('ucc')} aria-labelledby="ucc-title">
+        <Container>
+          <OurUniversity titleId="ucc-title" crestApproved={s.uccCrestApproved} />
+        </Container>
+      </section>
+
       {projects.length > 0 && (
-        <section className={`band ${projectsBandAlt ? 'band-alt' : ''}`} aria-labelledby="projects-title">
+        <section className={band('projects')} aria-labelledby="projects-title">
           <Container>
             <SectionHead label="Built by members" title="Member projects" id="projects-title" action={<Cta href="/projects" variant="arrow">All projects</Cta>} />
             <div className="home-projects">
@@ -156,8 +176,14 @@ export default async function HomePage() {
         </section>
       )}
 
+      <section className={band('portal')} aria-labelledby="portal-title">
+        <Container>
+          <PortalIntro titleId="portal-title" />
+        </Container>
+      </section>
+
       {team.length > 0 && (
-        <section className={`band ${teamBandAlt ? 'band-alt' : ''}`} aria-labelledby="people-title">
+        <section className={band('team')} aria-labelledby="people-title">
           <Container>
             <SectionHead label="Student-led" title="Who runs the group" id="people-title" action={<Cta href="/team" variant="arrow">Meet the team</Cta>} />
             <div className="team-grid" data-reveal="mask">{team.slice(0, 4).map((person) => <TeamCard key={person.id} person={person} />)}</div>
@@ -165,7 +191,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className={`band ${partnersBandAlt ? 'band-alt' : ''}`} aria-labelledby="partners-call-title">
+      <section className={band('partners')} aria-labelledby="partners-call-title">
         <Container>
           <div className="partner-call">
             <SectionHead
@@ -197,7 +223,14 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <NewsletterBand source="home" surface={partnersBandAlt ? 'grid' : 'alt'} />
+      <section className={band('faq')} aria-labelledby="faq-title">
+        <Container>
+          <SectionHead label="Common questions" title="Frequently asked questions" id="faq-title" action={<Cta href="/about#faq" variant="arrow">All questions</Cta>} />
+          <FaqList items={PUBLIC_FAQS.slice(0, 6)} />
+        </Container>
+      </section>
+
+      <NewsletterBand source="home" surface={faqAlt ? 'grid' : 'alt'} />
 
       <Closing meetupUrl={s.meetupUrl} whatsappUrl={s.whatsappUrl} />
     </>

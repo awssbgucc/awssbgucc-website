@@ -14,6 +14,7 @@ export function PostCard({
   categoryLabel,
   tone,
   eventTitle,
+  headingLevel = 2,
 }: {
   post: Post;
   feature?: boolean;
@@ -21,7 +22,9 @@ export function PostCard({
   categoryLabel?: string;
   tone?: PostCategory['tone'];
   eventTitle?: string;
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 3 ? 'h3' : 'h2';
   const href = post.externalUrl ?? `/blog/${post.slug}`;
   const external = !!post.externalUrl;
   const resolvedCategory = categoryLabel ?? (external ? 'External' : 'Community notes');
@@ -57,7 +60,7 @@ export function PostCard({
           </p>
           {metaRight && <span className="type-label text-text-muted">{metaRight}</span>}
         </div>
-        <h2>
+        <Heading>
           {external ? (
             <a href={href} target="_blank" rel="noopener noreferrer" className="stretched">
               {post.title}
@@ -67,7 +70,7 @@ export function PostCard({
               {post.title}
             </Link>
           )}
-        </h2>
+        </Heading>
         <p className="post-excerpt">{post.excerpt}</p>
         {eventTitle && <p className="post-event-ref">From {eventTitle}</p>}
         <p className="post-by">

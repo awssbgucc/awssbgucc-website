@@ -1008,3 +1008,31 @@ Decision on the UCC logo in place of "Builder Groups": no. The lockup is one pie
 - [x] Wayfinding rows in the closing section: large mono label, arrow, 1px rule; hover fills the row in its colour in pixel steps
 - [x] Buttons: stepped (pixel) fill on hover instead of a smooth wipe
 - [ ] Checks, and the browser at 375 and 1280 in both themes
+
+## Home page restructure, 13 Dec 2026
+
+Joel, 13 Dec 2026: the home page spends too much space on one programme (the CITSA bootcamp story) and one event (the From Code to Cloud photo reel), which belong on their own pages, and it does not say why the group exists. Reviewed against awssbggeu.com and awssbgunilorin.com. Approved: mission, What we run, trimmed events, blog, portal, FAQ, and a host institution block like GEU's. Not now: the numbers strip (no verified numbers yet). Unchanged: team (waits for the dashboard team update), partners (none yet), newsletter and closing.
+
+New order: hero, glyph ticker, who we are, what we run, events, from the blog, member projects, builder portal, team, partners, FAQ, newsletter, closing.
+
+- [x] Who we are: mission statement, the four builder pillars, and a University of Cape Coast block (campus, where we meet from published event venues, run by students). TODO(joel): confirm mission wording, faculty advisor, any UCC facts to add
+- [x] What we run: Zero to Cloud Practitioner as the featured programme (with CITSA, Saturdays 4:30 to 6:00 PM, LT5, 12 weeks, link to /events#bootcamp and the week 3 recap), then online talks, build sessions and Student Community Day (only when the SCD page is on)
+- [x] Remove the bootcamp story and the From Code to Cloud reel from home (both stay on /events and the event page)
+- [x] Events: next event featured, then the three most recent past events, with All events
+- [x] From the blog: the latest three posts
+- [x] Builder portal: what members do there, with Open the Builder Portal
+- [x] FAQ: the first six public questions, linking to the full list on About
+- [x] typecheck, lint, test, check:copy; browser at 375 and 1280 (dev server, local database with the imported community history; light and dark at 1280)
+
+### Rework of the top of the home page, 13 Dec 2026
+
+Joel, 13 Dec 2026: everything from Events down stays. The who we are block was weak: bring back the earlier "What you build here" section (it talked about the group), add a proper mission and vision like awssbgunilorin.com, and give the University of Cape Coast its own section like GEU's host institution block, leading with UCC being the top-ranked university in Ghana. The bootcamp card in What we run shows the published flyer, not a photo. No "where we meet" room list.
+
+New order: hero, glyph ticker, what you build here, mission and vision, what we run, events, from the blog, University of Cape Coast, then member projects onwards as before (Joel moved UCC below the blog).
+
+- [x] Restore "What you build here" (label, title, intro, four pillars) exactly as committed
+- [x] Mission and vision section: mission, vision and three ways we work, in Joel's wording (13 Dec 2026)
+- [x] What we run: bootcamp card shows the Zero to Cloud flyer with the facts under it
+- [x] University of Cape Coast section: first in Ghana in the THE World University Rankings 2027 (THE profile, checked 13 Dec 2026), established 1962, full university since 1971, motto Veritas Nobis Lumen, Cape Coast in the Central Region; source link; crest only when uccCrestApproved
+- [x] Remove WhoWeAre and its CSS
+- [x] typecheck, lint, test, check:copy; browser at 375 and 1280
