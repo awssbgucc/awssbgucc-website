@@ -66,16 +66,16 @@ All 24 carry the photographer credit "shotby e'z" and a "ZERO TO CLOUD PRACTITIO
 
 | Web copy | Source | Used in | Why this photo |
 |---|---|---|---|
-| classroom | 20261031_185639 (the only horizontal frame) | Home hero, main cell | Depth from the back row to the facilitators and screen; shows the room as a whole |
+| classroom | 20261031_185639 (the only horizontal frame) | Home hero, main cell; S3 recap cover (17 Dec 2026, Joel: the cropped portrait read poorly) | Depth from the back row to the facilitators and screen; shows the room as a whole |
 | student-smiling | 20261031_185341 | Home hero, portrait cell | A participant clearly enjoying the work |
 | code-on-screen | 20261031_184530 | Home hero, detail cell | Code on screen, facilitator in the background |
 | facilitators | 20261031_184704 | Bootcamp story beat 1; About lead | Concepts being explained |
-| website-on-screen | 20261031_184512 | Bootcamp story beat 2; projects empty state; S3 recap cover | A website visible on the laptop, matching the lab |
+| website-on-screen | 20261031_184512 | Bootcamp story beat 2; projects empty state | A website visible on the laptop, matching the lab |
 | student-focus | 20261031_185359 | Bootcamp story beat 3 | Concentration, phone and laptop: troubleshooting |
 | kahoot | 20261031_190300 | Bootcamp story beat 4 | The quiz the recap describes |
 | room-working, helping, smile-portrait, prize, front-of-room, concentrating | 31 Oct and 24 Oct | About photo wall only | Participation and the wider room; no repeats of the home set |
 
-Not published: near-duplicates (184732, 185230 against the selected room shots; 190406 and 190424 against the selected prize photo); 184629 and 184649 (portraits with no activity); 184433 (mixed focus); 184819 (1) and 185536 (alternates). Each photo appears in one place, except website-on-screen, which serves as the recap cover too.
+Not published: near-duplicates (184732, 185230 against the selected room shots; 190406 and 190424 against the selected prize photo); 184629 and 184649 (portraits with no activity); 184433 (mixed focus); 184819 (1) and 185536 (alternates). Each photo appears in one place, except classroom, which serves as the S3 recap cover too. The launch and career posts use their event flyers, since both events ran online.
 
 ## 4. Fonts
 

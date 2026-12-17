@@ -195,7 +195,7 @@
       "excerpt": "Week 3 of the Zero to Cloud Practitioner bootcamp took participants from compute and storage concepts to a working Hostel Finder website on Amazon S3, with configuration and bucket policy errors to work through on the way.",
       "author": "AWS Student Builder Group at UCC",
       "publishedAt": null,
-      "coverImage": "/media/community/website-on-screen.webp",
+      "coverImage": "/media/community/classroom.webp",
       "review": {
         "state": "verified",
         "sources": [
@@ -213,7 +213,7 @@
       "excerpt": "Notes from our second event, where Nathaniel Agbenyenu talked through AWS certifications, cloud career paths, and what it takes to build a career beyond passing exams.",
       "author": "AWS Student Builder Group at UCC",
       "publishedAt": null,
-      "coverImage": null,
+      "coverImage": "/media/events/career.webp",
       "review": {
         "state": "verified",
         "sources": [
@@ -230,7 +230,7 @@
       "excerpt": "On 22 August 2026, we launched the group online with an introduction to cloud computing, a talk from guest speaker Isaac Tandoh, and a plan for a community open to students from every department.",
       "author": "AWS Student Builder Group at UCC",
       "publishedAt": null,
-      "coverImage": null,
+      "coverImage": "/media/events/launch.webp",
       "review": {
         "state": "verified",
         "sources": [
