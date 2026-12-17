@@ -9,7 +9,7 @@ export function middleware(request: NextRequest) {
   const policy = contentSecurityPolicy({
     nonce: makeNonce(),
     uploadsOrigin: process.env.CSP_UPLOADS_ORIGIN,
-    themeHash: process.env.CSP_THEME_HASH,
+    scriptHashes: process.env.CSP_SCRIPT_HASHES?.split(' ').filter(Boolean),
     dev: process.env.NODE_ENV === 'development',
   });
   const headers = new Headers(request.headers);

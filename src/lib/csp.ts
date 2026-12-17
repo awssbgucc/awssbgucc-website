@@ -4,7 +4,8 @@
 // a per-request nonce. Scripts there may come from this site only, inline included.
 //
 // The portal, the dashboard and the sign-in pages render on every request. src/middleware.ts gives each response
-// a nonce, and only scripts carrying it (and the scripts they load) may run, plus the theme script by its hash.
+// a nonce, and only scripts carrying it (and the scripts they load) may run, plus the root layout's two inline
+// scripts (theme and intro) by their hashes.
 // An injected <script> on those pages does nothing.
 //
 // Both forms allow images, fonts and requests from this site, and the uploads bucket for images and the
@@ -19,15 +20,15 @@ type Options = {
   uploadsOrigin?: string | null;
   /** Set for per-request pages. Without it, the public form. */
   nonce?: string;
-  /** "sha256-..." of THEME_SCRIPT, allowed beside the nonce. */
-  themeHash?: string;
+  /** "sha256-..." of each inline script in the root layout (THEME_SCRIPT, INTRO_SCRIPT), allowed beside the nonce. */
+  scriptHashes?: string[];
   /** next dev needs eval for fast refresh and a websocket for reloads. */
   dev?: boolean;
 };
 
-export function contentSecurityPolicy({ uploadsOrigin, nonce, themeHash, dev = false }: Options) {
+export function contentSecurityPolicy({ uploadsOrigin, nonce, scriptHashes = [], dev = false }: Options) {
   const uploads = uploadsOrigin ? [uploadsOrigin] : [];
-  const scripts = nonce ? [`'nonce-${nonce}'`, "'strict-dynamic'", ...(themeHash ? [`'${themeHash}'`] : [])] : ["'self'", "'unsafe-inline'"];
+  const scripts = nonce ? [`'nonce-${nonce}'`, "'strict-dynamic'", ...scriptHashes.map((hash) => `'${hash}'`)] : ["'self'", "'unsafe-inline'"];
   const directives: Record<string, string[]> = {
     'default-src': ["'self'"],
     'script-src': dev ? [...scripts, "'unsafe-eval'"] : scripts,

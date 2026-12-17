@@ -1317,3 +1317,10 @@ Joel's fifth round (17 Dec 2026): the new 20-page deck and the volunteer applica
 - [x] Browser test on a local build (375 by 812, 1366 by 625, light and dark): every screen, errors, Back, Edit, reload, submit, the Meetup branches, duplicate email (409), a repeated submit (saved once), the spam traps, then the dashboard list, search, filters, detail, review, CSV export and sign-in checks. Fixed on the way: /scd/volunteers broke when the form was open (a function passed to a client component), dashboard changes left the public /scd pages stale until their cache ran out (revalidatePath needs the route group), ticked answers kept the order they were ticked in, focus on the first wrong answer, spacing under group questions, Yes and No side by side on phones, "Export these 1"
 - Found, not changed: on dashboard and portal pages the CSP blocks the intro script (only the theme script's hash is allowed). Harmless there, as the intro never shows on those pages, but it logs an error on each one
 
+
+Fix CI (17 Dec 2026, Joel): every job on main had failed for weeks.
+
+- [x] Database job: the schema now declares the default the add_volunteer_teams migration gave VolunteerTeam.updatedAt and VolunteerApplication.updatedAt, so the drift check passes with no change to the live database
+- [x] Strict policy (dashboard, portal, sign-in): allows the intro script by its hash beside the theme script's (next.config.ts, src/lib/csp.ts, src/middleware.ts, the unit test and e2e/dev/csp.spec.ts)
+- [x] Zod's eval check: z.config({ jitless: true }) in src/instrumentation-client.ts, so the browser reports no violation on pages that load a form's schema
+- [x] Stale end-to-end tests: the photo viewer counts the /about photos (15, not 6), the homepage test checks the bootcamp's four session steps, and the home photo strip test is gone with the strip (src/components/site/home/PhotoReel.tsx is no longer used anywhere)

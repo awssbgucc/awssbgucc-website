@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { withSentryConfig } from '@sentry/nextjs/config';
 import type { NextConfig } from 'next';
 import { contentSecurityPolicy } from './src/lib/csp';
+import { INTRO_SCRIPT } from './src/lib/intro';
 import { THEME_SCRIPT } from './src/lib/theme';
 
 // Uploaded images are served from the S3 bucket. Read at build time, so the build needs S3_PUBLIC_BASE_URL.
@@ -19,15 +20,16 @@ const SECURITY_HEADERS = [
 ];
 
 // The Content Security Policy (src/lib/csp.ts). Public pages get the fixed form here; the portal, the dashboard
-// and the sign-in pages get a per-request nonce from src/middleware.ts, which reads these two values.
+// and the sign-in pages get a per-request nonce from src/middleware.ts, which reads these two values. The hashes
+// let the root layout's inline theme and intro scripts run there without a nonce, so public pages stay cacheable.
 const dev = process.env.NODE_ENV === 'development';
 const CSP_UPLOADS_ORIGIN = uploads?.origin ?? '';
-const CSP_THEME_HASH = `sha256-${createHash('sha256').update(THEME_SCRIPT).digest('base64')}`;
+const CSP_SCRIPT_HASHES = [THEME_SCRIPT, INTRO_SCRIPT].map((script) => `sha256-${createHash('sha256').update(script).digest('base64')}`).join(' ');
 const PUBLIC_PAGES = '/:path((?!admin(?:/|$)|builder(?:/|$)|sign-in(?:/|$)).*)';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  env: { CSP_UPLOADS_ORIGIN, CSP_THEME_HASH },
+  env: { CSP_UPLOADS_ORIGIN, CSP_SCRIPT_HASHES },
   headers: async () => [
     { source: '/:path*', headers: SECURITY_HEADERS },
     { source: PUBLIC_PAGES, headers: [{ key: 'Content-Security-Policy', value: contentSecurityPolicy({ uploadsOrigin: CSP_UPLOADS_ORIGIN, dev }) }] },

@@ -46,35 +46,20 @@ test('route transitions keep links, history and focus normal', async ({ page }) 
 
 test('the photo viewer opens, steps by keyboard and returns focus', async ({ page }) => {
   await page.goto('/about');
-  const first = page.locator('.photo-wall .wall-photo').first();
+  const photos = page.locator('.photo-wall .wall-photo');
+  const total = await photos.count();
+  expect(total).toBeGreaterThan(1);
+  const first = photos.first();
   await first.scrollIntoViewIfNeeded();
   await first.click();
   const viewer = page.locator('dialog.photo-viewer');
   await expect(viewer).toBeVisible();
-  await expect(viewer).toContainText('1 / 6');
+  await expect(viewer).toContainText(`1 / ${total}`);
   await page.keyboard.press('ArrowRight');
-  await expect(viewer).toContainText('2 / 6');
+  await expect(viewer).toContainText(`2 / ${total}`);
   await page.keyboard.press('Escape');
   await expect(viewer).not.toBeVisible();
   await expect(first).toBeFocused();
-});
-
-test('the photo strip supports button, scroll and keyboard navigation', async ({ page }) => {
-  await page.goto('/');
-  const reels = page.locator('.photo-reel');
-  await expect(reels).toHaveCount(1);
-  const reel = reels.first();
-  const prevBtn = page.getByRole('button', { name: 'Previous photos' });
-  const nextBtn = page.getByRole('button', { name: 'Next photos' });
-  await expect(prevBtn).toBeDisabled();
-  await expect(nextBtn).toBeEnabled();
-  await nextBtn.click();
-  await expect.poll(async () => reel.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
-  await expect(prevBtn).toBeEnabled();
-  const photos = reel.locator('.reel-photo');
-  expect(await photos.count()).toBeGreaterThan(8);
-  await photos.last().focus();
-  await expect(photos.last()).toBeInViewport();
 });
 
 test('the nav marker rests on the current page', async ({ page }, info) => {

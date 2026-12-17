@@ -18,17 +18,19 @@ test('the hero shows a real campus photograph and the next session or bootcamp b
   await expect(page.locator('.hero-session-bar')).toContainText(/Next session|Weekly bootcamp/);
 });
 
-test('the homepage pillars and bootcamp cards render cleanly with readable headings', async ({ page }) => {
+test('the homepage pillars and bootcamp session steps render cleanly with readable headings', async ({ page }) => {
   await page.goto('/');
   const pillars = page.locator('.pillar-card');
   await expect(pillars).toHaveCount(4);
   for (let i = 0; i < 4; i++) {
     await expect(pillars.nth(i).getByRole('heading', { level: 3 })).toBeVisible();
   }
-  const beats = page.locator('.beat');
-  await expect(beats).toHaveCount(4);
+  // The bootcamp's four steps "At every session", in What we run (the photo story they replaced left on 13 Dec 2026).
+  const steps = page.locator('.programme-steps li');
+  await expect(steps).toHaveCount(4);
   for (let i = 0; i < 4; i++) {
-    await expect(beats.nth(i).locator('strong')).toBeVisible();
+    await steps.nth(i).scrollIntoViewIfNeeded();
+    await expect(steps.nth(i).locator('strong')).toBeVisible();
   }
 });
 

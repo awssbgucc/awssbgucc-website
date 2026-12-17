@@ -46,9 +46,12 @@ test('public pages carry the fixed policy, per-request pages a fresh nonce', asy
 test('Next marks every script on a per-request page with the nonce', async ({ page }) => {
   const response = await page.goto('/sign-in');
   const nonce = response!.headers()['content-security-policy'].match(/'nonce-([^']+)'/)![1];
-  const scripts = await page.locator('script').evaluateAll((nodes) => nodes.map((s) => ({ nonce: (s as HTMLScriptElement).nonce, theme: !!s.textContent?.includes('sbg-theme') })));
+  // The root layout's theme and intro scripts run by their hashes instead, so they carry no nonce.
+  const scripts = await page.locator('script').evaluateAll((nodes) =>
+    nodes.map((s) => ({ nonce: (s as HTMLScriptElement).nonce, hashed: /sbg-(theme|intro)/.test(s.textContent ?? '') })),
+  );
   expect(scripts.length).toBeGreaterThan(1);
-  for (const script of scripts.filter((s) => !s.theme)) expect(script.nonce).toBe(nonce);
+  for (const script of scripts.filter((s) => !s.hashed)) expect(script.nonce).toBe(nonce);
 });
 
 test('no page reports a policy violation, signed out, as a member or as an admin', async ({ browser, baseURL }) => {

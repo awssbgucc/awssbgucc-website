@@ -19,9 +19,9 @@ describe('content security policy', () => {
     expect(policy).not.toContain('unsafe-eval');
   });
 
-  it('lets only nonced scripts and the theme script run on per-request pages', () => {
-    const policy = contentSecurityPolicy({ uploadsOrigin: BUCKET, nonce: 'abc', themeHash: 'sha256-xyz' });
-    expect(directive(policy, 'script-src')).toBe("script-src 'nonce-abc' 'strict-dynamic' 'sha256-xyz'");
+  it("lets only nonced scripts and the layout's inline scripts, by hash, run on per-request pages", () => {
+    const policy = contentSecurityPolicy({ uploadsOrigin: BUCKET, nonce: 'abc', scriptHashes: ['sha256-theme', 'sha256-intro'] });
+    expect(directive(policy, 'script-src')).toBe("script-src 'nonce-abc' 'strict-dynamic' 'sha256-theme' 'sha256-intro'");
   });
 
   it('allows eval and the reload socket only in development', () => {
