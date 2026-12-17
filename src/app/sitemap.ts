@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/contact',
     '/privacy',
     '/code-of-conduct',
-    ...(settings.scdPageEnabled ? ['/scd'] : []),
+    ...(settings.scdPageEnabled ? ['/scd', '/scd/speakers', '/scd/volunteers', '/scd/sponsor'] : []),
     ...projects.map((project) => `/projects/${project.slug}`),
     ...profiles.map((profile) => `/builders/${profile.handle}`),
     ...events.map((event) => `/events/${event.slug}`),

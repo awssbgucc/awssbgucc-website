@@ -44,6 +44,12 @@ export const volunteerTeamCreateSchema = z.object({
     .optional()
     .transform((v) => v || null),
   summary: z.string().trim().min(10, 'Write a short summary of what this team helps with.').max(260, 'Keep the summary to 260 characters.'),
+  scope: z.enum(['GROUP', 'SCD']).default('GROUP'),
+  headcount: z
+    .string()
+    .trim()
+    .refine((v) => v === '' || (/^\d+$/.test(v) && Number(v) >= 1 && Number(v) <= 200), 'Use a whole number from 1 to 200.')
+    .transform((v) => (v === '' ? null : Number(v))),
   open: z.boolean().optional().default(true),
 });
 

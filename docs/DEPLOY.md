@@ -54,7 +54,8 @@ Anyone may read files in the five upload folders. Nothing else in the bucket is 
         "arn:aws:s3:::sbg-ucc-uploads/team/*",
         "arn:aws:s3:::sbg-ucc-uploads/partners/*",
         "arn:aws:s3:::sbg-ucc-uploads/posts/*",
-        "arn:aws:s3:::sbg-ucc-uploads/projects/*"
+        "arn:aws:s3:::sbg-ucc-uploads/projects/*",
+        "arn:aws:s3:::sbg-ucc-uploads/speakers/*"
       ]
     }
   ]
@@ -124,7 +125,7 @@ Check the trust policy against the current AWS page before creating the role: ht
 The full rules are in docs/ADMIN.md. In short:
 
 - Photos and covers: JPEG, PNG or WebP. Partner logos: PNG or WebP, with a transparent background. No SVG in v1. 5 MB at most.
-- Keys: `<folder>/<recordId>/<random>.<ext>`, where the folder is `events`, `team`, `partners`, `posts` or `projects`. Members may upload only to `projects/<id>/` for a project they own; everything else needs an admin.
+- Keys: `<folder>/<recordId>/<random>.<ext>`, where the folder is `events`, `team`, `partners`, `posts`, `projects` or `speakers`. Members may upload only to `projects/<id>/` for a project they own; everything else needs an admin.
 - The presigned URL signs the content type and exact size, and lasts 5 minutes. S3 refuses any other file sent to it.
 - When an image is replaced or removed, or its record is deleted, the old file is deleted.
 - A file uploaded and then never saved stays in the bucket. At our size the cost is a fraction of a cent.
@@ -185,3 +186,11 @@ What Joel sets up, once, in the AWS and monitor accounts:
 Why `/api/health` is checked only hourly: each call wakes the Neon database, which then stays up for 5 minutes. Neon's free plan allows 100 compute-unit hours a month; a check every 5 minutes would keep the database awake all month (about 180 at 0.25 CU), and Neon suspends the project when the allowance runs out. Hourly costs about 15. The home page is served from the cache and never touches the database, so it can be checked as often as the monitor allows.
 
 CloudWatch alarms and SNS email stay inside the AWS free tier at this size (ten alarms, a few log megabytes a month).
+
+## Student Community Day site (added 15 Dec 2026)
+
+Needs Joel before the pages go live:
+
+1. **Migration on Neon.** `prisma/migrations/20261215120000_add_scd_site` is additive: two new enums and new nullable or defaulted columns on `SiteSettings`, `ScdSpeaker` and `VolunteerTeam`. Existing volunteer teams become `GROUP` and stay on /team. Run `pnpm db:deploy` against the Neon direct connection.
+2. **Bucket policy.** Add `speakers/*` to the public read policy, as above, or speaker photos will upload but not display.
+3. **The theme.** Leave Site settings, Theme, empty until the unveiling. The theme exists only in the database, never in the repository, so it cannot leak through the public code.

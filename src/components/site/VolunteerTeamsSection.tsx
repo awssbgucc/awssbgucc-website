@@ -10,6 +10,8 @@ export type VolunteerTeamItem = {
   leadRole: string | null;
   summary: string;
   open: boolean;
+  /** How many volunteers the team needs, shown in place of the lead role when set. */
+  headcount?: number | null;
 };
 
 type ApiResponse = {
@@ -21,7 +23,11 @@ type ApiResponse = {
 
 const LEVELS = ['Level 100', 'Level 200', 'Level 300', 'Level 400', 'Postgraduate', 'Other'];
 
-export function VolunteerTeamsSection({ teams }: { teams: VolunteerTeamItem[] }) {
+/**
+ * The volunteer teams, each with its own way to apply, and the form for the team picked. `tones` gives the cards kit
+ * colours in turn on the AWS Student Community Day page (scd.css); the group's team page leaves it out.
+ */
+export function VolunteerTeamsSection({ teams, tones }: { teams: VolunteerTeamItem[]; tones?: readonly string[] }) {
   const openTeams = teams.filter((team) => team.open);
   const [selectedSlug, setSelectedSlug] = useState<string>('');
   const [name, setName] = useState('');
@@ -103,14 +109,19 @@ export function VolunteerTeamsSection({ teams }: { teams: VolunteerTeamItem[] })
   return (
     <div className="volunteer-teams-wrap">
       <div className="volunteer-teams-grid">
-        {teams.map((team) => {
+        {teams.map((team, index) => {
           const isSelected = selectedSlug === team.slug;
+          const tone = tones && tones.length > 0 ? ` tone-${tones[index % tones.length]}` : '';
           return (
-            <article key={team.id} className={`volunteer-team-card ${isSelected ? 'is-selected' : ''}`}>
+            <article key={team.id} className={`volunteer-team-card${tone} ${isSelected ? 'is-selected' : ''}`}>
               <div className="volunteer-team-head">
                 <span className="volunteer-team-lead">
                   <Users size={14} aria-hidden />
-                  {team.leadRole ? `Under ${team.leadRole}` : 'Student volunteer unit'}
+                  {team.headcount ? (
+                    <>
+                      <b className="volunteer-team-count">{team.headcount}</b> {team.headcount === 1 ? 'volunteer' : 'volunteers'}
+                    </>
+                  ) : team.leadRole ? `Under ${team.leadRole}` : 'Student volunteer unit'}
                 </span>
                 <span className={`volunteer-status-pill ${team.open ? 'is-open' : 'is-closed'}`}>
                   {team.open ? 'Open' : 'Closed'}

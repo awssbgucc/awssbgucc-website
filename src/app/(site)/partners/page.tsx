@@ -36,7 +36,7 @@ const WAYS_TO_PARTNER = [
     num: '03',
     tone: 'purple',
     title: 'Sponsors and supporters',
-    text: 'Support a campus build session, study track, swag or Student Community Day.',
+    text: 'Support a campus build session, study track, swag or AWS Student Community Day.',
   },
 ] as const;
 

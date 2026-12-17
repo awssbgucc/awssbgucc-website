@@ -38,7 +38,7 @@ const nextConfig: NextConfig = {
   experimental: { cpus: 1 },
   images: {
     remotePatterns: uploads
-      ? [{ protocol: 'https', hostname: uploads.hostname, pathname: '/{events,team,partners,posts,projects}/**' }]
+      ? [{ protocol: 'https', hostname: uploads.hostname, pathname: '/{events,team,partners,posts,projects,speakers}/**' }]
       : [],
   },
 };

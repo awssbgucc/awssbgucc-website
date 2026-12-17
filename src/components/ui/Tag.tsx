@@ -8,7 +8,7 @@ const TAGS: Record<EventTag, { label: string; classes: string }> = {
   BUILD: { label: 'Build session', classes: 'border-pink/40 bg-pink/8 text-pink' },
   TALK: { label: 'Talk', classes: 'border-blue/40 bg-blue/8 text-blue' },
   NETWORKING: { label: 'Networking', classes: 'border-lime/40 bg-lime/8 text-lime' },
-  COMMUNITY_DAY: { label: 'Community Day', classes: 'border-orange/40 bg-orange/8 text-orange' },
+  COMMUNITY_DAY: { label: 'AWS Student Community Day', classes: 'border-orange/40 bg-orange/8 text-orange' },
 };
 
 export function Tag({ tag, icon }: { tag: EventTag; icon?: ReactNode }) {

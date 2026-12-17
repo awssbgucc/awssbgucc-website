@@ -47,7 +47,7 @@ export async function Footer() {
   const communityLinks = [
     { href: '/about', label: 'About' },
     { href: '/events', label: 'Events' },
-    ...(s.scdPageEnabled ? [{ href: '/scd', label: 'Community Day' }] : []),
+    ...(s.scdPageEnabled ? [{ href: '/scd', label: 'AWS Student Community Day' }] : []),
     { href: '/team', label: 'Team' },
     { href: '/partners', label: 'Partners' },
     { href: '/contact', label: 'Contact' },

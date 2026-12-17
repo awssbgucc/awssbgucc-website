@@ -82,6 +82,7 @@ export default async function AdminTeamPage() {
               <thead>
                 <tr>
                   <th className={TH}>Team</th>
+                  <th className={TH}>Where</th>
                   <th className={TH}>Under lead</th>
                   <th className={TH}>Applicants</th>
                   <th className={TH}>Status</th>
@@ -94,6 +95,10 @@ export default async function AdminTeamPage() {
                     <td className={TD}>
                       <span className="font-medium text-text-strong">{team.name}</span>
                       <span className="mt-0.5 block max-w-[46ch] text-xs text-text-muted">{team.summary}</span>
+                    </td>
+                    <td className={TD}>
+                      {team.scope === 'SCD' ? 'Community Day' : 'All year'}
+                      {team.headcount && <span className="block text-xs text-text-muted">{team.headcount} needed</span>}
                     </td>
                     <td className={TD}>{team.leadRole ?? 'Core team'}</td>
                     <td className={TD}>{team._count.applications}</td>

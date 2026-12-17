@@ -22,8 +22,13 @@ export const getEvent = cache((slug: string) => db.event.findFirst({ where: { sl
 
 export const getTeam = cache(() => db.teamMember.findMany({ where: { active: true }, orderBy: { order: 'asc' } }));
 
+/** Teams that help all year, for /team. Community Day teams are on /scd/volunteers. */
 export const getVolunteerTeams = cache(() =>
-  db.volunteerTeam.findMany({ orderBy: [{ order: 'asc' }, { name: 'asc' }] }),
+  db.volunteerTeam.findMany({ where: { scope: 'GROUP' }, orderBy: [{ order: 'asc' }, { name: 'asc' }] }),
+);
+
+export const getScdVolunteerTeams = cache(() =>
+  db.volunteerTeam.findMany({ where: { scope: 'SCD' }, orderBy: [{ order: 'asc' }, { name: 'asc' }] }),
 );
 
 export const getPartners = cache(() => db.partner.findMany({ where: { status: 'PUBLISHED' }, orderBy: { order: 'asc' } }));

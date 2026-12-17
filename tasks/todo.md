@@ -1036,3 +1036,269 @@ New order: hero, glyph ticker, what you build here, mission and vision, what we 
 - [x] University of Cape Coast section: first in Ghana in the THE World University Rankings 2027 (THE profile, checked 13 Dec 2026), established 1962, full university since 1971, motto Veritas Nobis Lumen, Cape Coast in the Central Region; source link; crest only when uccCrestApproved
 - [x] Remove WhoWeAre and its CSS
 - [x] typecheck, lint, test, check:copy; browser at 375 and 1280
+
+## Student Community Day page, 14 Dec 2026
+
+Joel, 14 Dec 2026: build the Student Community Day page, researched against other flagship community events. Supplied: the SCD Cape Coast 2027 sponsorship deck (18 pages), the SBG designer kit (same identity as 10 Dec, nothing new to apply), the "Anticipate" announcement artwork and ten From Code to Cloud photos (already on the site). Confirmed by Joel: the deck's date, venue and time are final; registration is not open yet (main action is the Meetup group until a register link is set); sponsorship goes on its own page, `/scd/sponsor`.
+
+Research (14 Dec 2026): PyCon Ghana 2026, AWS Community Day CEE 2026, AWS SBG GEU, AWS Builder Center SCD directory, Luma SCD listings, and our GEU audit (docs/REFERENCE_AUDIT_GEU.md 4.8). Shared patterns: a hero with name, date, venue and one action plus a schedule link; a countdown with add to calendar; an event sub-navigation; a numbers row; a schedule preview grouped by track; a speaker grid; tiered sponsors and a separate sponsor page with a prospectus download and contact; a short practical FAQ; a closing pair of actions (attend, sponsor). Avoid: very long pages, "to be announced" dates on past events, countdowns left at zero.
+
+Decisions:
+
+- Deck facts live in `src/lib/content/scd.ts` with a comment naming the deck page; no new tables (data model unchanged). Settings still win where they exist (date, venue, map, register link), so the dashboard can correct them.
+- Sponsors from the dashboard stay a flat row: Partner has no tier field, and adding one is a data model change.
+- Empty dashboard sections (agenda, speakers, sponsors, FAQ) still render nothing. The deck's programme outline shows until timed sessions exist.
+
+### /scd
+
+- [x] Event sub-navigation, sticky under the header: Overview, Programme, Hackathon, Speakers (only with speakers), Venue and FAQ, Sponsor
+- [x] Hero: official artwork, full name, facts (date, time, venue), countdown that hides at the start, add to calendar (Google link and an .ics file), Join us on Meetup plus "Registration opens soon" until scdRegisterUrl is set, Become a sponsor
+- [x] Numbers row from the deck: 300+ students expected, 3 focus sessions, 5 finalist teams, 1 day
+- [x] What a Student Community Day is (deck p2 to p3) and who it is for (deck p7)
+- [x] Programme: deck outline (p10) until timed sessions exist, then the existing agenda
+- [x] Hackathon: online 11 to 24 Jan 2027, five finalist teams present on the day (p10, p15); sign-ups open soon
+- [x] Speakers and sponsors from the dashboard, unchanged; a Become a sponsor band (sponsors stay a flat row: Partner has no tier field)
+- [x] From our events: five From Code to Cloud photos (whole rows at every width) linking to the full set on the recap
+- [x] Venue and FAQ; closing actions
+- [x] Past tense after the day: countdown gone, hero says it took place
+
+### /scd/sponsor
+
+- [x] Gated by the same switch; own hero with the deck download (public/media/scd)
+- [x] Why sponsor (p8), audience (p7), where support goes as a bar list (p11, labelled preliminary), packages with GH₵ prices (p12 to p14), Hackathon Partner (p15), in-kind support (p16), contact (p18), the speaking-slot note
+
+### Checks
+
+- [x] Unit tests for the countdown and calendar helpers
+- [x] typecheck, lint, test, check:copy
+- [x] Both pages at 375 and 1280, dark and light, against a local database with scdPageEnabled on
+- [x] Neon steps for Joel (in the review below)
+
+### Review, 14 Dec 2026
+
+Built: `/scd` rebuilt on the edition skeleton with the official artwork, countdown, add to calendar (Google link and `/scd/calendar.ics`), sticky event menu with the section in view marked, numbers row, about and audience, programme outline (the dashboard agenda replaces it once sessions exist), hackathon, photos, sponsor band, venue and FAQ, closing actions; `/scd/sponsor` mirroring the deck with the PDF download. Facts in `src/lib/content/scd.ts`; date helpers in `src/lib/scd-calendar.ts` with tests. The deck PDF and the artwork are in `public/media/scd/`.
+
+Checked:
+
+- `pnpm typecheck`, `pnpm lint` (0 errors; the 11 warnings were already there), `pnpm test` (372 passed, 5 new) and `pnpm check:copy`
+- Both pages in the browser on a fresh local PGlite database with the switch on: 375 and 1280, light and dark; no horizontal overflow at 375; no console errors; countdown ticks; menu marks the section in view and clears between listed sections; budget bars drawn
+- Production build (`pnpm build` then `pnpm start`) on both pages at 375 in dark: motion settles, block colours correct, no overflow
+- `/scd`, `/scd/sponsor` and `/scd/calendar.ics` answer 404 with the switch off; the .ics file is valid and in UTC; the deck downloads as application/pdf
+
+Fixed during the check: gap grids flashed grey while their cells faded in (now revealed as one piece); the hero buttons sat below the fold on phones (now above the countdown); one photo sat alone on a third row (now five); section heads squeezed in split layouts; the hero facts box flashed grey on load in every edition hero (now rises as one piece, `src/styles/motion.css`).
+
+Left for Joel:
+
+- TODO(joel): cost to attend, food and what to bring, for the FAQ (add them in Admin, Community Day; dashboard questions replace the four built-in ones)
+- Registration link when it opens: Admin, Site settings, Registration link turns the main button into Register
+- Hackathon sign-up link: there is no setting for it (a new field is a data model change), so it goes into `src/lib/content/scd.ts` when Joel sends it
+- Map link for SGS Auditorium (Admin, Site settings, Map link)
+- To go live on Neon: Admin, Site settings, tick the Community Day page switch. Date and venue fall back to the deck, so nothing else is required. This also adds Community Day to the menu, footer, sitemap and the home page card
+
+## Student Community Day redesign, 15 Dec 2026
+
+Joel: the 14 Dec page is lazy. It reads like a template, puts a flyer the team does not like in the hero and copies the deck. Rebuild it as a flagship page with its own identity, writing and structure.
+
+### What the references do
+
+- Tech Wrap Up 2.0: a named theme ("The Next Wave") with an edition marker and hashtag, a big custom wordmark, a ticker strip, the theme split into four verbs, and "why come" in three short reasons. Programme cards lead with the question each session answers. Sponsor slots show "your brand here", and the copy is plain and specific.
+- DevCon26: warm and editorial, with two-beat headlines ("Come for the ideas. Stay for your people."), the audience shown as a big word list, a photo-led story, a schedule with room filters and the ticket drawn as a badge.
+- PyCon Ghana 2026: the identity is local (kente pattern, flag colours, the Independence Arch in the logo, "Akwaaba"), with the ticket drawn as a code card.
+- Hack the North: one metaphor (an illustrated countryside) that the whole page scrolls through.
+- AWS SCD Pune 2026: the whole site is a pixel game world, with pixel clouds, characters and game dialogs.
+- GitHub Universe: a full-bleed wordmark, a visible ruled grid and mono labels.
+- Common to all of them: the event has its own name and look inside the parent brand; the hero carries the name, the theme, the date and venue, one main action and a countdown; reasons to come come before the programme; the sponsor ask is a confident band with tiers; good to know and FAQ sit at the end.
+
+### Direction (concept in tasks/scd-concept/index.html)
+
+- Identity: a pixel coast at dawn, drawn in SBG cells. A banded pixel sun rises over the sea as the day gets closer (its height is the countdown), and painted canoes in the five SBG colours sit on the water. Fante fishing canoes are painted in bright stripes, so the palette has a real local source. We do not use Cape Coast Castle as a motif.
+- Theme: chosen by the team and unveiled later (15 Dec 2026). The repository is public, so the theme's name stays out of code, commits and this file until the unveiling. It fits the dawn scene: the sunrise is the start of the day the theme names.
+- Before the unveiling the hero reads "Cape Coast, 6 Feb 2027." with a theme row of cycling cells marked "Unveiled soon", and the countdown reads "days until the sun is up". On the unveiling the cells settle, the headline types in the theme, and the ticker and countdown label switch to it.
+- The theme comes from the dashboard, so nothing reaches the page early: a `scdTheme` field on SiteSettings, empty until the unveiling (a data model change, needs Joel's yes). Without it the unveiling is a one-line code change and a deploy.
+- Voice: our own words, short and concrete. The deck supplies facts only.
+- No flyer anywhere on the page.
+
+### /scd structure
+
+1. Hero: the full event name as the edition marker (AWS format: AWS Student Builder Groups Student Community Day, then the city), the place and date as a huge mono headline (the theme after the unveiling), the theme row, a lede, the attend and sponsor buttons, a facts box, then the coast scene with the sun countdown
+2. Ticker: date, venue, theme, 300 builders, five finalists, one stage, Oguaa
+3. Why come: three numbered reasons (people doing the work, skills, the final)
+4. The day: running order with coloured cells per block, times added when confirmed
+5. Hackathon: full green band, three stages (build, five finalists, stage)
+6. Speakers: only once confirmed, as big name rows
+7. Who it is for: the audience as a big word list
+8. The group behind it: From Code to Cloud photos and real numbers
+9. Back the builders: tier list with Open slots, then partner logos as they sign
+10. Good to know: venue, map, FAQ, add to calendar, then join the Meetup group
+
+### More references (15 Dec 2026)
+
+- AWS Community Day Accra 2026: a small event site rather than one page, with Agenda, Speakers, Sponsors and Volunteer pages, plus About and FAQ on the home page.
+  - The home page shows a status chip ("Akwaaba, 1st Edition, Registration open"), a countdown with a stats line (12+ sessions, 300 builders, 3 tracks, 1 day), a topic ticker, "How the day is structured" in three numbered blocks, "Worth your Saturday", the run of show, a call for speakers, partners, "Organised by", "Help make it happen", FAQ and a closing call to register.
+  - The agenda page gives each session a time, a title, the speaker and a coloured tag for its type (opening, keynote, sponsor, breakout, panel, networking).
+  - The speakers page puts the keynote first with a large photo and a bio. Each panel follows under its title, with a moderator chip and photo cards for the panellists, then the session speakers.
+  - The volunteer page opens with "~25 volunteers across eight teams". Each team shows its headcount and duties, then come the perks (T-shirt, meals, certificate, priority access), a preview of the application questions in five groups, the dates and the apply button. The footer carries a code of conduct.
+- SCD Sanjivani 2026: a "the people behind it" section (organisers, operations leads, core committee) and an after-event state ("Mission accomplished", a thank-you, a gallery button).
+- SCD Pune 2026: the speakers, badge and sponsor sections all live inside the pixel game world.
+- Recaps: Mega Manila credits its student volunteers by job (registration, photobooth, media, venue, speaker hospitality); Santa Cruz published 24 speakers, 18 organisers and 45 volunteers.
+
+### The event site
+
+/scd becomes a small site with one menu (the sticky event bar): Overview, Programme, Speakers, Hackathon, Volunteer, Sponsor, Good to know. Every page uses the coast identity: a thin pixel horizon band under each page title, cells in the session colours, mono headings.
+
+### /scd/speakers
+
+1. Title band: "Speakers", the count once there are any, and the horizon strip
+2. Keynote first: a large photo in a pixel frame, the name, role, organisation, the talk title and the bio
+3. Focus sessions: a card for each speaker with photo, name, role, the session title and its colour cell
+4. Industry panel: the panel title, a moderator chip, then the panellists
+5. Hackathon judges, then the host for the day
+6. Before anyone is confirmed: the slots render as open frames ("Keynote speaker: announced soon") so the page has its shape from the start
+7. Closing: see the programme, join us on Meetup
+
+Needs: ScdSpeaker gains photoUrl, bio, kind (keynote, session, panellist, moderator, judge, host) and sessionTitle, edited in the dashboard with photo upload through the existing S3 presign. Data model change, needs Joel's yes.
+
+### /scd/volunteers
+
+1. Title band: "Run the day with us" and the size of the crew (the plan says about 30 in eight teams, publish once confirmed)
+2. Teams: one card for each team, with its headcount and what the team does on the day, plus an Apply button
+3. What you get: the perks Joel confirms (the budget has volunteer T-shirts; certificates are digital)
+4. What we ask: a preview of the form fields so people know what to prepare
+5. Key dates: applications open and close, the briefing, the day
+6. The application form: the existing on-site form and /api/volunteer-teams/apply, so applications land in the dashboard's volunteer queue
+7. The people behind it: the core team from the Team table, with their Student Community Day lanes
+8. After the event: a thank-you wall with the crew's names, only for those who consent
+
+Needs: VolunteerTeam gains a scope (GROUP or SCD) so day-of teams stay off /team, and a headcount. Data model change, needs Joel's yes. Content from Joel: the team list and duties, perks, dates.
+
+### Taken from Accra for /scd
+
+- A status chip in the facts: "Registration opens soon", then "Registration open", then "Happening now", then "Thank you" after the day
+- A stats line under the countdown: 300 builders, 3 focus sessions, 5 finalists, 1 day
+- A coloured tag for each session type in the running order, and a full run of show (/scd/agenda) once times are set
+- A "Help run the day" band linking to /scd/volunteers
+- A code of conduct link in Good to know and the event footer
+- An after-event state for every page: a thank-you, photos and the recap
+
+### /scd/sponsor
+
+Same identity. Rewrite every line in our own voice; keep the deck's prices, benefits and budget split as facts.
+
+### Build checklist (after Joel approves)
+
+- [x] Joel approves the `scdTheme` setting (15 Dec 2026: "Yes, build them"). Hashtag still open
+- [x] Plan facts: the 33 line and the hackathon rule are off the page; volunteers get a T-shirt and a certificate (Joel, 15 Dec 2026)
+- [ ] Sponsor prices from the deck (Headline 10,000, Hackathon partner 7,000, Gold 6,000, Silver 3,000, Supporter 1,000); the 24 Nov plan's tier prices were placeholders
+- [x] Coast scene component (canvas, stepped motion, reduced-motion still frame, sun tied to the countdown)
+- [x] Rebuild /scd sections in the order above, light and dark
+- [x] Rewrite /scd/sponsor
+- [x] Build /scd/speakers and its dashboard fields
+- [x] Build /scd/volunteers on the existing application flow
+- [x] Remove the flyer from the page and the OG image
+- [ ] Draw an OG image from the scene
+- [x] Checks: typecheck, lint, test, check:copy; browser at 375 and 1280; production build
+
+### Review, 15 Dec 2026
+
+Built after Joel's yes ("Yes, build them"):
+
+- Data model: `SiteSettings.scdTheme`; `ScdSpeaker` gains kind, session title, bio and photo; `VolunteerTeam` gains scope (GROUP or SCD) and headcount. Migration `20261215120000_add_scd_site`, additive. The old local PGlite folder was damaged ("could not open file base/5/2693"), so the checks ran on a fresh local database with the seed and fixtures.
+- Dashboard: Theme field in Site settings; speakers can be edited after saving, with a photo upload to the new `speakers/` folder; volunteer teams can be marked Community Day with a headcount.
+- Pages: one layout for all four pages with the event menu, the switch and an event footer; /scd rebuilt in the coast identity; /scd/speakers with open frames until speakers are published; /scd/volunteers on the existing application form; /scd/sponsor rewritten. The flyer file and every reference to it are gone. The sitemap lists the new pages.
+- Embargo: the theme exists only in the database. Searched every file git can see: no mention.
+- Checks: typecheck passed; lint 0 errors (11 old warnings); tests 372 of 372 (one upload test failed once and passed on two reruns); browser at 1280 in both themes and at 375 on all four pages with no sideways overflow; filled state checked with test speakers and teams, then removed; a placeholder theme checked the unveiled state, then removed; with the switch off all four pages and the calendar answer 404. Production build passed from a clean `.next` (a build cut off by a timeout left `.next` half written and the next build failed on /_not-found until it was cleared).
+- Not done: the dashboard forms were not opened in a browser (they need a Google sign-in); a session type field for coloured agenda tags (another data model change); volunteer perks, dates and briefing (TODO(joel)); the plan facts above still need Joel's confirmation; an OG image.
+
+### Rework after Joel's review, 15 Dec 2026
+
+Joel: a double nav, labels unreadable on hover, overlapping text, copy written for the wrong people, a childish canoe scene, and a hero that said little. He asked whether I had looked at the site myself. I had only scrolled screenshots.
+
+- Header: one header. On /scd pages the site nav swaps to the event menu (Community Day, Programme, Hackathon, Speakers, Volunteer, Sponsor, FAQ) with one attend button; the phone menu does the same, with a link back to the group site. The separate event bar and event footer are gone.
+- Hover: the button label used to swap colour about 240ms after the fill started, so for a moment it matched the fill. Labels no longer change colour: the green button fills white with a black edge; the solid button fills green on dark and deep green on light, and is black on the green band. The icon inside every button now takes the label colour (it took the page text colour, so in dark mode it disappeared on a white fill). This is site-wide.
+- Overlap: heading line heights raised from about 0.9 to 1.0 or more; the black box behind "One stage." removed; the facts bar keeps the time on one line.
+- Copy: written for the builders, developers and tech enthusiasts of Cape Coast. Department, "worth the trip" and edition lines removed. The hero says what the day is: headline, lede naming the keynote, sessions, panel and hackathon, a photo and number grid, then date, time, venue and countdown. "What it is" uses the AWS definition: planned, sourced and run by the group, three or more topics, the capstone of a leader's time.
+- Removed: the coast scene, the ticker, the edition chip.
+- Checked in the browser as a visitor: every section of /scd at 1280 in dark and light and at 375; every button hovered and captured mid-fill in both themes; the phone menu opened and its links followed (menu closes, section lands under the header); header marks the section in view; the three inner pages at 1280 and 375 with no sideways overflow; the unveiled-theme state with a placeholder, then cleared.
+- Checks: typecheck passed; lint 0 errors (11 old warnings); tests 372 of 372.
+- Follow-up (Joel, 15 Dec 2026): removed "33 of them around the world in 2025" and the hackathon rule; added "Every volunteer gets a T-shirt for the day and a certificate of volunteering." to the volunteers page head, the volunteer band and the FAQ on /scd. Still open: cost, food and what to bring for the FAQ.
+- Volunteer applications close Sat 2 Jan 2027 (Joel, 15 Dec 2026): shown in the volunteers page head, in its dates block and in the FAQ answer, and only until the end of that day. Closing the teams on the dashboard is what stops applications. Briefings go to volunteers directly, so the site lists none.
+
+
+## Student Community Day identity on the site (plan, 15 Dec 2026)
+
+Joel shared the designer's kit for the day (two fonts, the mark in four files, three patterns, nine symbols and an arrow) and two flyers as reference only: the flyers do not go on the page. He wants the pages to match the identity, sleek and not patched together.
+
+Direction: the four /scd pages wear the Community Day identity; the rest of the site stays SBG. A small SBG pixel mark in the header and the SBG footer keep it clear who runs the day. A mockup of the hero, the symbol row, the programme and the volunteer panel was built from the kit's own files and checked at 1280 and 375 in both themes before any code changed.
+
+What the kit gives and how it is used:
+
+- **Mark:** the horizontal logo in the /scd header (white file on dark, black file on light), the stacked logo on the share image. Never recoloured, stretched or cropped. "Logo 1.svg" is a byte-for-byte copy of the black primary, so it is dropped.
+- **Type:** Antonio for display (headlines, big numbers), uppercase and tight; DM Sans for everything else. Both are SIL OFL. Self-hosted and loaded only by the /scd layout, so no other page downloads them. Still two families per surface.
+- **Colour:** orange #ff9900, green #00e582, blue #42b4ff, purple #ad5dfe, pink #ff57e9, ink #161d26, as `--scd-*` tokens scoped to the /scd wrapper. Dark surface #0a0e13, light surface #eef4f9. Blue leads. On light pages the accent text is a deeper blue (#0b6fb8) because the kit's blue is under 3:1 as text there; the fills keep the kit's blue.
+- **Shape:** the petal. Three round corners and one tip, taken from the mark: buttons, panels, the hero tiles and speaker frames. The four hero tiles point their tips at the centre, the way the mark's petals do.
+- **Symbols carry meaning:** keynote sunrise, focus sessions waves, panel butterfly, hackathon flower, networking palm, reused wherever that part of the day appears. The full row of nine sits under the hero, as the flyer sets it. On a colour panel they turn ink, as the kit's white pattern shows.
+- **Arrow:** the kit's arrow replaces the icon in buttons on /scd.
+
+Build steps (after Joel's yes):
+
+- [x] Assets: logos, symbols, arrow and pattern into `public/brand/scd/` with clean names, listed in `src/lib/brand.ts`; check each SVG has no script or outside reference first. Fonts and their OFL files self-hosted.
+- [x] Tokens and the /scd wrapper in `scd.css`, both themes.
+- [x] Header and phone menu on /scd: SBG pixel mark (home), the Community Day mark (/scd), event nav, petal attend button.
+- [x] /scd sections: hero, symbol row, about and audience, programme, hackathon band, speakers, volunteer panel, partners and tiers, FAQ, closing.
+- [x] Inner pages: page head with the Antonio title and the page's symbol; speakers, volunteers and sponsor bodies.
+- [x] Motion, soft rather than stepped: the hero tiles open from the centre in the mark's order, the symbol row appears one by one, programme symbols turn on hover, button arrows nudge. Nothing moves under reduced motion.
+- [ ] Share image for /scd from the stacked mark, the symbol row, date and venue.
+- [x] Docs: a Community Day identity section in `docs/DESIGN.md`; the mark added to the logo rules in `docs/COMPLIANCE.md` (needs Joel's sign-off).
+- [x] Checks: typecheck, lint, test, check:copy; browser at 375 and 1280 in both themes, every hover, the unveiled state with the placeholder, no sideways overflow; the theme in no tracked file.
+
+Flags for Joel:
+
+- The mark reads "AWS Student Community Day Cape Coast 2027". Rule 8 in COMPLIANCE.md asks for "AWS Student Builder Groups Student Community Day Cape Coast" in text; running text keeps the full name.
+- The flyers print www.awssbgucc.com. Rule 14 in COMPLIANCE.md still has the open question about an AWS mark in the domain.
+- The Playbook names Amazon Ember as the primary font. The designer chose Antonio and DM Sans, which are open licensed and safe on the web.
+
+Joel's corrections on the mockup (15 Dec 2026), built in:
+
+- The headline is the event's name in three lines (AWS Student Builder Groups / Student Community Day / Cape Coast), not "The builders of Cape Coast". Under it: Joel's subheadline, the theme state, then date, time and venue, the attend button and the programme link.
+- The countdown is its own band straight after the hero: the date and start time as the heading, the venue, Google Calendar and .ics buttons, and four petal tiles in the mark's order and colours. It reads "Today" during the day and is gone after it.
+- From the other reviewer's notes: "300+ attendees expected", "5 hackathon finalist teams", "Theme announcement coming soon", the three focus sessions named, no Kahoot, "Be part of the team behind the day.", "Every volunteer receives an event T-shirt and a certificate of volunteering.", a clear "Volunteer applications close Sat 2 Jan 2027", and the From Code to Cloud line under the hero photo with the recorded 76 check-ins (not 75+). Its advice to reveal the theme was not taken.
+- "Builders" is out of all event copy, including the sponsor page ("Sponsor the day.", "About 300 students and developers").
+
+Review, 15 Dec 2026:
+
+- Checks: typecheck, lint, 373 unit tests (one new: the intro never plays on /scd), check:copy 0 errors. The theme is in no tracked or untracked file; it was tested with placeholder words in the local database and cleared.
+- Browser, with Playwright at true widths: /scd at 375, 768 and 1280, and the speakers, volunteers and sponsor pages at 375 and 1280, all in dark and light. No sideways overflow, no console errors. Phone menu opened in both themes. The countdown ticks each second and its screen reader line reads "52 days and 22 hours to go."
+- Fixed during the review: the header's reading strip still showed the group's colours (now the event's five); the keynote heading on the speakers page sat on its frame; the phone menu's group link carried button padding and its current-page marker was the group's square; "Builders learning cloud" in the sponsor reasons.
+- Not done: the /scd share image (the site's own share image still serves). Open for Joel: the mark's wording against rule 8, and the www.awssbgucc.com line on the flyers.
+
+Joel's corrections after the identity build (15 Dec 2026), built in:
+
+- Type: Mona Sans in place of Antonio and DM Sans. Headings, session titles and numbers are expanded and heavy, in sentence case; body text is the normal width. Picked from samples of the real headings (Hubot Sans and Funnel Display were the runners-up).
+- Hero centred, "Builder Groups" gone: "AWS Student Community Day" with "Cape Coast" under it. "AWS" stays text, because neither kit has a standalone AWS logo and rule 2 forbids one on its own (flagged in COMPLIANCE.md).
+- "What it is" is Joel's copy word for word, with "the University of Cape Coast" written out.
+- The From Code to Cloud photo and its caption are gone; five photos from past events sit under the hero as petals in the kit's colours.
+- Inner page heads centred with the page's symbol. The speakers page is only "Speakers will be announced soon." until a speaker is published; the overview's speakers section says the same.
+- The name is "AWS Student Community Day (Cape Coast)" everywhere a visitor reads it: titles, nav, footer, event tags and filters, the calendar file. COMPLIANCE.md rule 8 now says so.
+
+Joel's second round on the hero (15 Dec 2026), built in:
+
+- The name is three lines: Joel's AWS logo file, "Student Community Day", "Cape Coast". The heading reads "AWS Student Community Day Cape Coast" to screen readers (the logo's alt is "AWS"). On dark the logo has white lettering, made from his file. COMPLIANCE.md rule 2 records the decision. TODO(joel): confirm with the program team that the logo may appear on the event page, and ask for their official on-dark file.
+- The status chip ("Registration opens soon") above the name is gone.
+- Cape Coast in outline behind the hero (ScdSkyline): the castle, Fort William's lighthouse, palms, birds and the sea, as on the flyers.
+- The gallery's middle stays the group photo; the four side cards rotate through the 22 photos Joel sent (ScdGallery), never one photo on two cards. Ten of them were new and are now in the media manifest (fcc-phones-in-hand, fcc-three-at-the-bench, fcc-reading-from-phone, fcc-two-at-desktops, fcc-striped-polo-smile, fcc-braids-smile, fcc-looking-at-screen, fcc-friends-smiling, fcc-speaker-by-wall, fcc-speaker-gesturing); the other twelve were already published. Two of the attachments were sent twice (the three at the screen, the title slide).
+
+Joel's third round (16 Dec 2026), built in:
+
+- The day moves to Sat 13 Feb 2027, same time and venue (src/lib/content/scd.ts, metadata, tests). TODO(joel): change the Community Day date in the dashboard's Settings on the live site too; it overrides the code.
+- The hero is the first screen on laptops: it fills the window under the header and sizes by the window's height, so name, facts, buttons and skyline all show on a short screen. The skyline gained clouds, more birds and the lighthouse's light.
+- Inner page heads: no trail, the skyline behind, a ruled facts row and the buttons.
+- Speakers: before names are published, the four parts of the day with speakers as cards, "Announced soon".
+- Volunteers: the seven teams from Joel's list (30 people) are seeded (prisma/seed-data.ts, scope Community Day) and shown as kit-coloured cards with the headcount large. TODO(joel): run pnpm db:seed against Neon after deploy, or add the teams on the dashboard's Team page.
+- Sponsor: facts row in the head; the six reasons to partner as numbered cards.
+
+Joel's fourth round (17 Dec 2026), done:
+
+- Live database (Neon): the Community Day date moved from 6 to 13 Feb, the seven teams added, the six core team members switched on. Until this work is deployed, the live /team page (committed code, no scope filter) also lists the seven Community Day teams; applications from there land in the same queue.
+- Hero facts row readable: raised surface, kit-colour strips and labels, larger values.
+- Volunteer head: "Join the crew for 13 Feb.", Joel's intro, the four perks as tiles.
+- Copy from the sponsor and overview reviews: sponsor hero, why-partner intro and cards 02, 04, 06, the packages intro; overview "What it is" (Joel's version), speakers block, volunteer and partner previews.

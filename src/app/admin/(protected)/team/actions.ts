@@ -62,6 +62,8 @@ export async function createVolunteerTeam(_state: FormState, formData: FormData)
     name: String(formData.get('name') ?? ''),
     leadRole: String(formData.get('leadRole') ?? ''),
     summary: String(formData.get('summary') ?? ''),
+    scope: formData.get('scope') === 'SCD' ? 'SCD' : 'GROUP',
+    headcount: String(formData.get('headcount') ?? ''),
     open: formData.get('open') === 'on',
   };
   const parsed = volunteerTeamCreateSchema.safeParse(raw);
@@ -71,7 +73,7 @@ export async function createVolunteerTeam(_state: FormState, formData: FormData)
       const key = String(issue.path[0] ?? 'name');
       if (!errors[key]) errors[key] = issue.message;
     }
-    return { errors, message: 'Check the highlighted fields.', values: { name: raw.name, leadRole: raw.leadRole, summary: raw.summary } };
+    return { errors, message: 'Check the highlighted fields.', values: { name: raw.name, leadRole: raw.leadRole, summary: raw.summary, headcount: raw.headcount } };
   }
 
   const base = volunteerSlugify(parsed.data.name) || 'student-team';
@@ -85,6 +87,8 @@ export async function createVolunteerTeam(_state: FormState, formData: FormData)
       name: parsed.data.name,
       leadRole: parsed.data.leadRole,
       summary: parsed.data.summary,
+      scope: parsed.data.scope,
+      headcount: parsed.data.headcount,
       open: parsed.data.open,
       order: (last._max.order ?? 0) + 1,
       updatedBy: admin.email,
@@ -92,6 +96,7 @@ export async function createVolunteerTeam(_state: FormState, formData: FormData)
   });
 
   revalidatePath('/team');
+  revalidatePath('/scd/volunteers');
   revalidatePath('/admin/team');
   return { saved: true };
 }

@@ -41,7 +41,7 @@ const PARTNER_CALL = [
     num: '03',
     tone: 'purple',
     title: 'Sponsors and supporters',
-    text: 'Support a bootcamp, a campus build session, swag or Student Community Day.',
+    text: 'Support a bootcamp, a campus build session, swag or AWS Student Community Day.',
   },
 ] as const;
 

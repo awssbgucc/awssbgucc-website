@@ -24,6 +24,8 @@ function recordExists(folder: UploadFolder, id: string) {
       return db.post.findUnique(where);
     case 'projects':
       return db.project.findUnique(where);
+    case 'speakers':
+      return db.scdSpeaker.findUnique(where);
   }
 }
 

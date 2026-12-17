@@ -35,6 +35,7 @@ export const settingsSchema = z
     scdVenue: optionalText,
     scdMapUrl: optionalHttpsUrl,
     scdRegisterUrl: optionalHttpsUrl,
+    scdTheme: optionalText,
   })
   .superRefine((settings, ctx) => {
     if (settings.announcementActive && !settings.announcementText) {

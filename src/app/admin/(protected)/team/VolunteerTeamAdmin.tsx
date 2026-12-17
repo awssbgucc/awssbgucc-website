@@ -54,6 +54,24 @@ export function AddVolunteerTeamPanel() {
               <input id="vteam-lead" name="leadRole" placeholder="e.g. Marketing and Communications" className={INPUT} />
             </div>
           </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="vteam-scope" className="mb-1 block text-xs font-medium text-text-strong">
+                Where it shows
+              </label>
+              <select id="vteam-scope" name="scope" defaultValue="GROUP" className={INPUT}>
+                <option value="GROUP">All year, on the Team page</option>
+                <option value="SCD">Community Day, on /scd/volunteers</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="vteam-headcount" className="mb-1 block text-xs font-medium text-text-strong">
+                Volunteers needed (optional)
+              </label>
+              <input id="vteam-headcount" name="headcount" inputMode="numeric" placeholder="e.g. 4" className={INPUT} />
+              {state.errors?.headcount && <p className="mt-1 text-xs text-danger">{state.errors.headcount}</p>}
+            </div>
+          </div>
           <div className="mt-4">
             <label htmlFor="vteam-summary" className="mb-1 block text-xs font-medium text-text-strong">
               Summary
@@ -80,7 +98,7 @@ export function AddVolunteerTeamPanel() {
           )}
           {state.saved && (
             <p role="status" className="mt-3 text-sm font-medium text-lime">
-              Sub-team added and live on the Team page.
+              Sub-team added. It is live on the Team page, or on /scd/volunteers for a Community Day team.
             </p>
           )}
 

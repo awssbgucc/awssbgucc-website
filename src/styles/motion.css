@@ -286,9 +286,8 @@ html[data-vt-phase='new'] [data-vt-dest='art'][data-reveal] > * { clip-path: non
 }
 @media (prefers-reduced-motion: no-preference) {
   .edition-title { animation: rise-in 800ms var(--ease-brand) both; }
-  .edition-facts > div { animation: rise-in 600ms var(--ease-brand) both; }
-  .edition-facts > div:nth-child(2) { animation-delay: 90ms; }
-  .edition-facts > div:nth-child(3) { animation-delay: 180ms; }
+  /* The box rises as one piece: its 1px gaps are its background, which would show grey while separate cells faded in. */
+  .edition-facts { animation: rise-in 600ms var(--ease-brand) both 90ms; }
   .edition-motif span { transform-origin: bottom; animation: cell-build 520ms steps(5, end) both; animation-delay: calc(var(--i) * 110ms + 200ms); }
   .edition-art { animation: cell-build 700ms steps(8, end) both 200ms; }
 }

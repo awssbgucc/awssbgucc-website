@@ -80,6 +80,12 @@ export default async function SettingsPage() {
         <TextField name="scdVenue" label="Venue" defaultValue={s.scdVenue} />
         <TextField name="scdMapUrl" label="Map link" defaultValue={s.scdMapUrl} />
         <TextField name="scdRegisterUrl" label="Registration link" defaultValue={s.scdRegisterUrl} help="The official registration page for the event." />
+        <TextField
+          name="scdTheme"
+          label="Theme"
+          defaultValue={s.scdTheme}
+          help="Leave empty until the unveiling. Until then the page says the theme is coming. Once saved, it replaces the headline within a minute."
+        />
         <CheckboxField
           name="scdPageEnabled"
           label="Show the Community Day page and nav link"

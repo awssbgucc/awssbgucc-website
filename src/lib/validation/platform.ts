@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { OPTIONS } from '@/lib/platform/customise';
-import { checkbox, dateTimeInput, optionalHttpsUrl, optionalText, requiredHttpsUrl, requiredText, resolveSlug, status } from './shared';
+import { checkbox, dateTimeInput, optionalHttpsUrl, optionalImageUrl, optionalText, requiredHttpsUrl, requiredText, resolveSlug, status } from './shared';
 
 const wholeNumber = (label: string, { min = 0, max = 100_000 } = {}) =>
   z
@@ -132,10 +132,16 @@ export const scdSessionSchema = z.object({
   room: optionalText,
 });
 
+export const SCD_SPEAKER_KINDS = ['KEYNOTE', 'SESSION', 'PANELLIST', 'MODERATOR', 'JUDGE', 'HOST'] as const;
+
 export const scdSpeakerSchema = z.object({
+  kind: z.enum(SCD_SPEAKER_KINDS),
   name: requiredText('Name'),
   role: requiredText('Role'),
   org: optionalText,
+  sessionTitle: optionalText,
+  bio: optionalText.refine((value) => !value || value.length <= 700, 'Keep the bio to 700 characters.'),
+  photoUrl: optionalImageUrl,
   linkedin: optionalHttpsUrl,
   status,
 });

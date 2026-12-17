@@ -63,3 +63,40 @@ export const BRAND_HEX = {
 
 /** A hard-stop strip of the five brights, for the top edge of panels and emails. */
 export const BRAND_STRIP_CSS = `linear-gradient(90deg, ${BRAND_TONES.map((tone, i) => `${BRAND_HEX[tone]} ${i * 20}% ${(i + 1) * 20}%`).join(', ')})`;
+
+/**
+ * Student Community Day Cape Coast 2027: the event's own mark, from the designer's kit (Dec 2026, Logo/SVG). Used only
+ * on the Community Day pages and their share image, never recoloured, stretched or cropped. The horizontal mark has a
+ * file for each background; the stacked mark exists only with white lettering, so it sits on dark surfaces only.
+ * Its symbols and arrow are in src/lib/scd-symbols.ts, its typeface (Mona Sans) in public/fonts/scd.
+ */
+export const SCD_BRAND = {
+  alt: 'AWS Student Community Day Cape Coast 2027',
+  horizontal: {
+    onDark: { src: '/brand/scd/scd-logo-on-dark.svg', width: 197.83, height: 51.43 },
+    onLight: { src: '/brand/scd/scd-logo-on-light.svg', width: 197.83, height: 51.43 },
+  },
+  stacked: { onDark: { src: '/brand/scd/scd-logo-stacked-on-dark.svg', width: 130.99, height: 122.56 } },
+} as const;
+
+/**
+ * The AWS logo, only as the first line of the event's name in the AWS Student Community Day hero (Joel, 15 Dec 2026,
+ * COMPLIANCE.md rule 2). The on-light file is the one Joel supplied, unchanged; the on-dark file is the same logo with
+ * white lettering and the orange smile, the reverse version AWS uses on dark backgrounds. CSS shows one.
+ */
+export const AWS_LOGO = {
+  alt: 'AWS',
+  onLight: { src: '/brand/aws/aws-logo-on-light.webp', width: 1280, height: 767 },
+  onDark: { src: '/brand/aws/aws-logo-on-dark.webp', width: 1280, height: 767 },
+} as const;
+
+/** The kit's colours, for places CSS variables cannot reach (the share image). Same values as scd.css. */
+export const SCD_HEX = {
+  orange: '#ff9900',
+  green: '#00e582',
+  blue: '#42b4ff',
+  purple: '#ad5dfe',
+  pink: '#ff57e9',
+  ink: '#161d26',
+  night: '#0a0e13',
+} as const;

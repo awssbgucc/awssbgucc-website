@@ -78,29 +78,29 @@ model AdminUser {
 }
 
 model Event {
-  id          String      @id @default(cuid())
-  slug        String      @unique
-  title       String
-  tag         EventTag
-  format      EventFormat
-  startsAt    DateTime
-  endsAt      DateTime
-  venue       String? // required when format is IN_PERSON
-  summary     String // max 200 chars, shown on cards
-  body        String // Markdown
-  meetupUrl   String? // required before status can be PUBLISHED
-  coverImage  String?
-  photos      String[] // gallery, added after the event
-  attendance  Int? // entered after the event, from the attendance sheet
-  recapPostId String?
-  status      Status      @default(DRAFT)
+  id              String      @id @default(cuid())
+  slug            String      @unique
+  title           String
+  tag             EventTag
+  format          EventFormat
+  startsAt        DateTime
+  endsAt          DateTime
+  venue           String? // required when format is IN_PERSON
+  summary         String // max 200 chars, shown on cards
+  body            String // Markdown
+  meetupUrl       String? // required before status can be PUBLISHED
+  coverImage      String?
+  photos          String[] // gallery, added after the event
+  attendance      Int? // entered after the event, from the attendance sheet
+  recapPostId     String?
+  status          Status      @default(DRAFT)
   // Check-in, opened by an editor at the venue. The code is short-lived, so it is stored as shown.
   checkInCode     String?
   checkInOpensAt  DateTime?
   checkInClosesAt DateTime?
-  updatedBy   String?
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  updatedBy       String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
 
   checkIns   CheckIn[]
   resources  EventResource[]
@@ -203,7 +203,7 @@ model Post {
 }
 
 model SiteSettings {
-  id                 Int      @id @default(1) // single row
+  id                 Int       @id @default(1) // single row
   email              String
   meetupUrl          String
   whatsappUrl        String?
@@ -215,17 +215,19 @@ model SiteSettings {
   departmentsCount   Int?
   announcementText   String?
   announcementUrl    String?
-  announcementActive Boolean  @default(false)
-  scdPageEnabled     Boolean  @default(false)
-  uccCrestApproved   Boolean  @default(false) // switch on only after UCC gives written approval
+  announcementActive Boolean   @default(false)
+  scdPageEnabled     Boolean   @default(false)
+  uccCrestApproved   Boolean   @default(false) // switch on only after UCC gives written approval
   // Comma-separated email domains allowed to create a member account. Empty means any verified Google account.
   memberEmailDomains String?
   scdDate            DateTime?
   scdVenue           String?
   scdMapUrl          String?
   scdRegisterUrl     String?
+  // The Community Day theme. Empty until the team unveils it: the repository is public, so the theme lives only here.
+  scdTheme           String?
   updatedBy          String?
-  updatedAt          DateTime @updatedAt
+  updatedAt          DateTime  @updatedAt
 }
 
 // Better Auth tables. Who may sign in is decided by AdminUser, in src/lib/auth.ts.
@@ -522,8 +524,8 @@ model SubmissionEvent {
 }
 
 model Project {
-  id         String        @id @default(cuid())
-  slug       String        @unique
+  id         String            @id @default(cuid())
+  slug       String            @unique
   title      String
   summary    String
   body       String? // Markdown
@@ -533,10 +535,10 @@ model Project {
   stack      String[]
   // Shown as "Built by". On a curated project, the editor confirms the people named agreed to it.
   credits    String?
-  status     ProjectStatus @default(DRAFT)
-  featured   Boolean       @default(false)
+  status     ProjectStatus     @default(DRAFT)
+  featured   Boolean           @default(false)
   ownerId    String?
-  owner      User?         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  owner      User?             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   reviewNote String?
   reviewedBy String?
   reviewedAt DateTime?
@@ -712,14 +714,28 @@ model ScdSession {
   order    Int       @default(0)
 }
 
+enum ScdSpeakerKind {
+  KEYNOTE
+  SESSION
+  PANELLIST
+  MODERATOR
+  JUDGE
+  HOST
+}
+
 model ScdSpeaker {
-  id       String  @id @default(cuid())
-  name     String
-  role     String
-  org      String?
-  linkedin String?
-  order    Int     @default(0)
-  status   Status  @default(DRAFT)
+  id           String         @id @default(cuid())
+  kind         ScdSpeakerKind @default(SESSION)
+  name         String
+  role         String
+  org          String?
+  // The talk or session they lead, shown with their name.
+  sessionTitle String?
+  bio          String?
+  photoUrl     String?
+  linkedin     String?
+  order        Int            @default(0)
+  status       Status         @default(DRAFT)
 }
 
 model ScdFaq {
@@ -844,6 +860,12 @@ model SessionFeedback {
   @@index([userId])
 }
 
+// GROUP teams help all year and show on /team. SCD teams run the Community Day and show on /scd/volunteers.
+enum VolunteerScope {
+  GROUP
+  SCD
+}
+
 enum VolunteerStatus {
   NEW
   REVIEWED
@@ -857,6 +879,9 @@ model VolunteerTeam {
   name         String
   leadRole     String?
   summary      String
+  scope        VolunteerScope         @default(GROUP)
+  // How many volunteers the team needs, when known.
+  headcount    Int?
   open         Boolean                @default(true)
   order        Int                    @default(0)
   updatedBy    String?

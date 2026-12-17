@@ -17,7 +17,7 @@ export const CONTACT_TOPICS = [
     value: 'sponsorship',
     label: 'Sponsorship',
     tone: 'blue',
-    note: 'Supporting build sessions, bootcamps, swag or Community Day',
+    note: 'Supporting build sessions, bootcamps, swag or AWS Student Community Day',
   },
   {
     value: 'general',

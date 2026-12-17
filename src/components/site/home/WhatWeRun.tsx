@@ -32,7 +32,7 @@ export function WhatWeRun({ titleId, recapSlug, scdEnabled }: { titleId: string;
     ...(scdEnabled
       ? [
           {
-            title: 'Student Community Day',
+            title: 'AWS Student Community Day',
             text: 'Our biggest day of the year: talks, workshops and the wider Ghana cloud community in one room.',
             href: '/scd',
             tone: 'pink',

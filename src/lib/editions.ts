@@ -24,8 +24,8 @@ export type Edition = { id: string; name: string; label: string; theme: EditionT
 export const EDITIONS = {
   scd: {
     id: 'scd',
-    name: 'AWS Student Builder Groups Student Community Day Cape Coast',
-    label: 'Student Community Day',
+    name: 'AWS Student Community Day Cape Coast',
+    label: 'AWS Student Community Day',
     theme: { accent: 'purple', second: 'green', motif: 'stairs', artwork: null },
     // TODO(joel): add past Community Days here once one has happened, with a link to its record.
     past: [],

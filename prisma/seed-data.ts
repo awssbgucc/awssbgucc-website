@@ -136,7 +136,20 @@ export const volunteerTeams = [
     open: false,
     order: 4,
   },
+  // The AWS Student Community Day teams, shown on /scd/volunteers: Joel's list of 16 Dec 2026, word for word, with the
+  // number of people each team needs (30 in all).
+  scdTeam(1, 'media', 'Media', 6, 'The campaign from now until the day, then live coverage. Posters, flyers, short videos, class and hostel outreach, registration push.'),
+  scdTeam(2, 'registration', 'Registration', 5, 'Check-in at the door, lanyards and name cards, walk-ins, checking outside guests against the list.'),
+  scdTeam(3, 'ushering', 'Ushering', 4, 'Seating, doors and arrival flow, signage, reserved rows for speakers and sponsors, tidy hall, clean-up with the cleaners.'),
+  scdTeam(4, 'hospitality', 'Hospitality', 4, 'Meal boxes, water, speaker and VIP refreshments, queue control at the closing meal.'),
+  scdTeam(5, 'protocol', 'Protocol', 4, 'Receiving speakers, panellists, guests and sponsors, gate clearances, green room, transport and accommodation, sponsor tables.'),
+  scdTeam(6, 'event-management', 'Event Management', 4, 'Running order, timekeeping, MC cues, panel set-up, Kahoot rounds, hackathon finals backstage, trophies and certificates.'),
+  scdTeam(7, 'technical', 'Technical', 3, 'Microphones, clickers, sound and screen checks, Wi-Fi, support for the QR check-in tools.'),
 ];
+
+function scdTeam(order: number, key: string, name: string, headcount: number, summary: string) {
+  return { id: `seed-scd-team-${key}`, slug: `scd-${key}`, name, leadRole: null, summary, scope: 'SCD' as const, headcount, open: true, order };
+}
 
 export const swagItems = [
   swag('cotton-twill-cap-black', 'Cotton Twill Cap - Black', 'Apparel', 'pcs', 13, 3, 'AWS swag orders: 5 + 4 + 4 (20 pts each)'),

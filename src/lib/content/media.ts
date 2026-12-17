@@ -51,6 +51,12 @@ const FOCUS: Record<string, string> = {
   '/media/community/website-on-screen.webp': '62% 55%',
   '/media/community/classroom.webp': '55% 40%',
   '/media/events/from-code-to-cloud/fcc-everyone.webp': '50% 64%',
+  // Wide photos in the AWS Student Community Day gallery's upright frames: keep the people in view.
+  '/media/events/from-code-to-cloud/fcc-at-the-title-slide.webp': '40% 50%',
+  '/media/events/from-code-to-cloud/fcc-starter-portfolio.webp': '46% 50%',
+  '/media/events/from-code-to-cloud/fcc-team-four-banner.webp': '50% 50%',
+  '/media/events/from-code-to-cloud/fcc-three-at-the-bench.webp': '64% 50%',
+  '/media/events/from-code-to-cloud/fcc-two-at-desktops.webp': '24% 50%',
 };
 
 export function focusFor(src: string | null | undefined) {

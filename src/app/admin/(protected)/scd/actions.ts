@@ -1,13 +1,19 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { parseForm, type FormState } from '@/lib/admin/forms';
+import { formValues, parseForm, type FormState } from '@/lib/admin/forms';
 import { requireRole } from '@/lib/auth';
 import { db } from '@/lib/db';
+import { deleteUnused, imageError } from '@/lib/uploads/s3';
 import { scdFaqSchema, scdSessionSchema, scdSpeakerSchema } from '@/lib/validation/platform';
 
-const done = () => {
+const refresh = () => {
   revalidatePath('/admin/scd');
+  revalidatePath('/scd', 'layout');
+};
+
+const done = () => {
+  refresh();
   return { saved: true };
 };
 
@@ -23,11 +29,20 @@ export async function addScdSession(_state: FormState, formData: FormData): Prom
   return done();
 }
 
-export async function addScdSpeaker(_state: FormState, formData: FormData): Promise<FormState> {
+/** Adds a speaker (id null) or saves one. A photo can be added once the speaker exists, as uploads need the record id. */
+export async function saveScdSpeaker(id: string | null, _state: FormState, formData: FormData): Promise<FormState> {
   await requireRole();
   const parsed = parseForm(scdSpeakerSchema, formData);
   if (!parsed.ok) return parsed.state;
-  await db.scdSpeaker.create({ data: { ...parsed.data, order: await nextOrder(db.scdSpeaker) } });
+  const existing = id ? await db.scdSpeaker.findUnique({ where: { id }, select: { photoUrl: true } }) : null;
+  const photoError = imageError(parsed.data.photoUrl, existing?.photoUrl ?? null, 'speakers', id);
+  if (photoError) return { errors: { photoUrl: photoError }, values: formValues(formData) };
+  if (id) {
+    await db.scdSpeaker.update({ where: { id }, data: parsed.data });
+  } else {
+    await db.scdSpeaker.create({ data: { ...parsed.data, photoUrl: null, order: await nextOrder(db.scdSpeaker) } });
+  }
+  await deleteUnused([existing?.photoUrl], [parsed.data.photoUrl]);
   return done();
 }
 
@@ -42,13 +57,13 @@ export async function addScdFaq(_state: FormState, formData: FormData): Promise<
 export async function toggleSpeaker(id: string, status: 'DRAFT' | 'PUBLISHED') {
   await requireRole();
   await db.scdSpeaker.update({ where: { id }, data: { status } });
-  revalidatePath('/admin/scd');
+  refresh();
 }
 
 export async function deleteScdItem(kind: 'session' | 'speaker' | 'faq', id: string) {
   await requireRole();
   if (kind === 'session') await db.scdSession.delete({ where: { id } });
-  if (kind === 'speaker') await db.scdSpeaker.delete({ where: { id } });
+  if (kind === 'speaker') await deleteUnused([(await db.scdSpeaker.delete({ where: { id } })).photoUrl]);
   if (kind === 'faq') await db.scdFaq.delete({ where: { id } });
-  revalidatePath('/admin/scd');
+  refresh();
 }

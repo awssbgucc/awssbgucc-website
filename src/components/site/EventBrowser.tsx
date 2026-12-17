@@ -12,7 +12,7 @@ const TAGS: { value: Event['tag'] | 'ALL'; label: string }[] = [
   { value: 'BUILD', label: 'Build session' },
   { value: 'TALK', label: 'Talk' },
   { value: 'NETWORKING', label: 'Networking' },
-  { value: 'COMMUNITY_DAY', label: 'Community Day' },
+  { value: 'COMMUNITY_DAY', label: 'AWS Student Community Day' },
 ];
 
 /** Filters run in the browser, so the page itself stays static. Every event is in the HTML for search engines. */

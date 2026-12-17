@@ -152,9 +152,29 @@ TODO(joel): confirm every benefit against the current program terms before launc
 
 Behind the `scdPageEnabled` setting, off by default. Do not switch it on until the event is confirmed.
 
-- Title: `AWS Student Builder Groups Student Community Day Cape Coast`
-- Blocks in order: When / Where / Who row, agenda, speakers, sponsors, venue with a map link, FAQ.
-- All content comes from the admin dashboard. Nothing in this page is hard-coded.
+- Title: `AWS Student Community Day Cape Coast` (COMPLIANCE.md rule 8)
+- The day: Sat 13 Feb 2027, 10:00 AM to 4:00 PM, SGS Auditorium, University of Cape Coast (Joel, 16 Dec 2026; the deck's 6 February is superseded). The dashboard's Settings date wins over the code, so it must say the same.
+- Facts the dashboard does not hold (the programme, packages, budget) live in `src/lib/content/scd.ts`, each with its source.
+
+### Volunteer page head (Joel, 17 Dec 2026)
+
+- Title: `Join the crew for 13 Feb.` (day and month from the event date, British order)
+- Intro: `AWS Student Community Day Cape Coast is built by students, for students. Step up to help run the day on Sat 13 Feb 2027.`
+- What you get, as tiles: `Behind-the-scenes experience`, `Official volunteer T-shirt`, `All meals on the day`, `Certificate of volunteering`. One line elsewhere: `Every volunteer gets behind-the-scenes experience, an official volunteer T-shirt, all meals on the day and a certificate.`
+
+### Volunteer teams (`/scd/volunteers`, seeded)
+
+Joel, 16 Dec 2026, word for word. Seeded by `prisma/seed-data.ts` with scope Community Day; edit them on the dashboard's Team page.
+
+| Team | What it covers | People |
+|---|---|---|
+| Media | The campaign from now until the day, then live coverage. Posters, flyers, short videos, class and hostel outreach, registration push | 6 |
+| Registration | Check-in at the door, lanyards and name cards, walk-ins, checking outside guests against the list | 5 |
+| Ushering | Seating, doors and arrival flow, signage, reserved rows for speakers and sponsors, tidy hall, clean-up with the cleaners | 4 |
+| Hospitality | Meal boxes, water, speaker and VIP refreshments, queue control at the closing meal | 4 |
+| Protocol | Receiving speakers, panellists, guests and sponsors, gate clearances, green room, transport and accommodation, sponsor tables | 4 |
+| Event Management | Running order, timekeeping, MC cues, panel set-up, Kahoot rounds, hackathon finals backstage, trophies and certificates | 4 |
+| Technical | Microphones, clickers, sound and screen checks, Wi-Fi, support for the QR check-in tools | 3 |
 
 ## 404 page
 

@@ -1,6 +1,6 @@
 {
   "reviewedAsOf": "2026-11-16",
-  "notes": "Source files stay untouched in IMG/ and Event-banners/. scripts/prepare-media.py writes the web copies listed here, without metadata. consent: approved means Joel confirmed publication in chat (photos 10 Nov 2026, flyers and brand kit 11 Nov 2026, every flyer published 11 Nov 2026). Anything withheld has its reason. From Code to Cloud photographs: Joel approved every photo in IMG/aws_FCC-5.zip for publication on 16 Nov 2026; 21 of the 75 unique photos are published, chosen for sharpness and variety. They are written to public/media/events/<event>/ and listed on the event in content/community-history.json.",
+  "notes": "Source files stay untouched in IMG/ and Event-banners/. scripts/prepare-media.py writes the web copies listed here, without metadata. consent: approved means Joel confirmed publication in chat (photos 10 Nov 2026, flyers and brand kit 11 Nov 2026, every flyer published 11 Nov 2026). Anything withheld has its reason. From Code to Cloud photographs: Joel approved every photo in IMG/aws_FCC-5.zip for publication on 16 Nov 2026; 21 of the 75 unique photos are published, chosen for sharpness and variety. They are written to public/media/events/<event>/ and listed on the event in content/community-history.json. Joel sent ten more From Code to Cloud photos in chat (two on 14 Dec 2026, eight on 15 Dec 2026) for the AWS Student Community Day gallery; they are the badged exports, kept as IMG/fcc-originals/chat-*.jpg.",
   "photos": [
     {
       "id": "classroom",
@@ -903,6 +903,106 @@
       "consent": "approved",
       "provenance": "From Code to Cloud photo ZIP (aws_FCC-5.zip), Canon EOS 6D, all dated 14 Nov 2026. The camera clock was not on GMT, so times are not used",
       "alt": "Three members of the organising team smiling behind the Student Builder Group banner by the windows"
+    },
+    {
+      "id": "fcc-phones-in-hand",
+      "event": "from-code-to-cloud",
+      "source": "IMG/fcc-originals/chat-20261214-1.jpg",
+      "width": 1286,
+      "height": 1800,
+      "consent": "approved",
+      "provenance": "Sent by Joel in chat on 14 Dec 2026: From Code to Cloud photo exports with the event badge, for the site",
+      "alt": "Two students side by side in the lab, each looking at a phone"
+    },
+    {
+      "id": "fcc-three-at-the-bench",
+      "event": "from-code-to-cloud",
+      "source": "IMG/fcc-originals/chat-20261214-8.jpg",
+      "width": 2000,
+      "height": 1600,
+      "consent": "approved",
+      "provenance": "Sent by Joel in chat on 14 Dec 2026: From Code to Cloud photo exports with the event badge, for the site",
+      "alt": "Three students at laptops along a bench in the lab, one typing and two checking their phones"
+    },
+    {
+      "id": "fcc-reading-from-phone",
+      "event": "from-code-to-cloud",
+      "source": "IMG/fcc-originals/chat-20261215-18.jpg",
+      "width": 1286,
+      "height": 1800,
+      "consent": "approved",
+      "provenance": "Sent by Joel in chat on 15 Dec 2026: From Code to Cloud photo exports with the event badge, for the AWS Student Community Day gallery",
+      "alt": "A facilitator in a navy polo shirt reading from a phone into a microphone"
+    },
+    {
+      "id": "fcc-two-at-desktops",
+      "event": "from-code-to-cloud",
+      "source": "IMG/fcc-originals/chat-20261215-21.jpg",
+      "width": 2000,
+      "height": 1296,
+      "consent": "approved",
+      "provenance": "Sent by Joel in chat on 15 Dec 2026: From Code to Cloud photo exports with the event badge, for the AWS Student Community Day gallery",
+      "alt": "Two students at desktop computers in the lab, one with earphones in and one looking at a phone"
+    },
+    {
+      "id": "fcc-striped-polo-smile",
+      "event": "from-code-to-cloud",
+      "source": "IMG/fcc-originals/chat-20261215-23.jpg",
+      "width": 1286,
+      "height": 1800,
+      "consent": "approved",
+      "provenance": "Sent by Joel in chat on 15 Dec 2026: From Code to Cloud photo exports with the event badge, for the AWS Student Community Day gallery",
+      "alt": "A student in a striped polo shirt smiling at a phone beside a laptop"
+    },
+    {
+      "id": "fcc-braids-smile",
+      "event": "from-code-to-cloud",
+      "source": "IMG/fcc-originals/chat-20261215-25.jpg",
+      "width": 1286,
+      "height": 1800,
+      "consent": "approved",
+      "provenance": "Sent by Joel in chat on 15 Dec 2026: From Code to Cloud photo exports with the event badge, for the AWS Student Community Day gallery",
+      "alt": "A student with long braids smiling at the camera from a seat in the lab"
+    },
+    {
+      "id": "fcc-looking-at-screen",
+      "event": "from-code-to-cloud",
+      "source": "IMG/fcc-originals/chat-20261215-26.jpg",
+      "width": 1286,
+      "height": 1800,
+      "consent": "approved",
+      "provenance": "Sent by Joel in chat on 15 Dec 2026: From Code to Cloud photo exports with the event badge, for the AWS Student Community Day gallery",
+      "alt": "A facilitator in a purple AWS T-shirt leaning in to look at a student's screen"
+    },
+    {
+      "id": "fcc-friends-smiling",
+      "event": "from-code-to-cloud",
+      "source": "IMG/fcc-originals/chat-20261215-27.jpg",
+      "width": 1286,
+      "height": 1800,
+      "consent": "approved",
+      "provenance": "Sent by Joel in chat on 15 Dec 2026: From Code to Cloud photo exports with the event badge, for the AWS Student Community Day gallery",
+      "alt": "A facilitator in a purple T-shirt and a participant smiling together for the camera"
+    },
+    {
+      "id": "fcc-speaker-by-wall",
+      "event": "from-code-to-cloud",
+      "source": "IMG/fcc-originals/chat-20261215-28.jpg",
+      "width": 1286,
+      "height": 1800,
+      "consent": "approved",
+      "provenance": "Sent by Joel in chat on 15 Dec 2026: From Code to Cloud photo exports with the event badge, for the AWS Student Community Day gallery",
+      "alt": "A facilitator in a purple T-shirt speaking into a microphone"
+    },
+    {
+      "id": "fcc-speaker-gesturing",
+      "event": "from-code-to-cloud",
+      "source": "IMG/fcc-originals/chat-20261215-29.jpg",
+      "width": 1286,
+      "height": 1800,
+      "consent": "approved",
+      "provenance": "Sent by Joel in chat on 15 Dec 2026: From Code to Cloud photo exports with the event badge, for the AWS Student Community Day gallery",
+      "alt": "A facilitator in a purple T-shirt gesturing while speaking beside the projected screen"
     }
   ]
 }

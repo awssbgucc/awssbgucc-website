@@ -25,5 +25,5 @@ export const TAG_LABEL: Record<EventTag, string> = {
   BUILD: 'Build session',
   TALK: 'Talk',
   NETWORKING: 'Networking',
-  COMMUNITY_DAY: 'Community Day',
+  COMMUNITY_DAY: 'AWS Student Community Day',
 };

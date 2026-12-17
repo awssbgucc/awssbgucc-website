@@ -5,14 +5,23 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GlyphTile } from '@/components/ui/brand/GlyphTile';
 import { ThemeSelector } from '@/components/ui/ThemeSelector';
+import { SCD_SYMBOL_ROW } from '@/lib/scd-symbols';
 import { Cta } from './Cta';
+import { ScdButton } from './scd/ScdButton';
+import { ScdSymbol } from './scd/ScdSymbol';
 
-type Props = { meetupUrl: string; whatsappUrl: string | null; links: { href: string; label: string }[] };
+type MenuLink = { href: string; label: string };
+/**
+ * On Community Day pages the sheet lists the event's own menu, leads with its call to action in the event's button,
+ * links back to the group and closes on the kit's symbol row.
+ */
+type EventMenu = { title: string; action: MenuLink };
+type Props = { meetupUrl: string; whatsappUrl: string | null; links: MenuLink[]; event?: EventMenu };
 
 // The sheet closes with a short animation, so closing waits for it unless motion is reduced.
 const CLOSE_MS = 220;
 
-export function MobileMenu({ meetupUrl, whatsappUrl, links }: Props) {
+export function MobileMenu({ meetupUrl, whatsappUrl, links, event }: Props) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -40,7 +49,7 @@ export function MobileMenu({ meetupUrl, whatsappUrl, links }: Props) {
     return () => { document.body.style.overflow = previous; };
   }, [open]);
 
-  const items = [...links, { href: '/certifications', label: 'Certifications' }, { href: '/partners', label: 'Partners' }];
+  const items = event ? links : [...links, { href: '/certifications', label: 'Certifications' }, { href: '/partners', label: 'Partners' }];
   return (
     <div className="xl:hidden">
       <button ref={trigger} type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label="Open menu" className="menu-button" onClick={() => { dialog.current?.showModal(); setOpen(true); }}>
@@ -63,7 +72,7 @@ export function MobileMenu({ meetupUrl, whatsappUrl, links }: Props) {
         }}
       >
         <div className="mobile-sheet-top">
-          <span className="type-label text-text-muted">AWS SBG UCC</span>
+          <span className="type-label text-text-muted">{event ? event.title : 'AWS SBG UCC'}</span>
           <button type="button" aria-label="Close menu" className="menu-button" onClick={() => close()}>
             <X size={22} aria-hidden />
           </button>
@@ -81,21 +90,36 @@ export function MobileMenu({ meetupUrl, whatsappUrl, links }: Props) {
           </ul>
         </nav>
         <div className="mobile-sheet-actions">
-          <Cta href={meetupUrl} variant="green">Join on Meetup</Cta>
-          <Cta href="/builder" variant="line">Builder Portal</Cta>
-          {whatsappUrl && <Cta href={whatsappUrl} variant="arrow">WhatsApp community</Cta>}
+          {event ? (
+            <>
+              <ScdButton href={event.action.href}>{event.action.label}</ScdButton>
+              <ScdButton href="/" variant="text">AWS Student Builder Group at UCC</ScdButton>
+            </>
+          ) : (
+            <>
+              <Cta href={meetupUrl} variant="green">Join on Meetup</Cta>
+              <Cta href="/builder" variant="line">Builder Portal</Cta>
+              {whatsappUrl && <Cta href={whatsappUrl} variant="arrow">WhatsApp community</Cta>}
+            </>
+          )}
         </div>
         <div className="mobile-sheet-theme">
           <p className="type-label text-text-muted" aria-hidden>Appearance</p>
           <ThemeSelector labelled />
         </div>
-        <div className="mobile-sheet-glyphs" aria-hidden="true">
-          <GlyphTile glyph="split-d" tone="orange" />
-          <span />
-          <GlyphTile glyph="link" tone="blue" />
-          <span />
-          <GlyphTile glyph="arc" tone="pink" />
-        </div>
+        {event ? (
+          <div className="scd-sheet-row" aria-hidden="true">
+            {SCD_SYMBOL_ROW.map((name) => <ScdSymbol key={name} name={name} />)}
+          </div>
+        ) : (
+          <div className="mobile-sheet-glyphs" aria-hidden="true">
+            <GlyphTile glyph="split-d" tone="orange" />
+            <span />
+            <GlyphTile glyph="link" tone="blue" />
+            <span />
+            <GlyphTile glyph="arc" tone="pink" />
+          </div>
+        )}
       </dialog>
     </div>
   );

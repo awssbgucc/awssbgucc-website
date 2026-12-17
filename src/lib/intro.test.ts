@@ -30,6 +30,15 @@ describe('first-visit intro', () => {
     expect(run('/builders/someone').intro).toBeUndefined();
   });
 
+  it('never plays on the Community Day pages, and leaves the session free to play it later', () => {
+    for (const path of ['/scd', '/scd/speakers', '/scd/volunteers', '/scd/sponsor']) {
+      const visit = run(path);
+      expect(visit.intro, path).toBe('seen');
+      expect(visit.store[INTRO_KEY], path).toBeUndefined();
+    }
+    expect(run('/scdx').intro).toBeUndefined();
+  });
+
   it('counts blocked storage as seen', () => {
     expect(run('/', {}, true).intro).toBe('seen');
   });

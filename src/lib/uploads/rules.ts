@@ -1,7 +1,8 @@
 // Pure upload rules, shared by the image field, the presign route and the save actions.
 
 // projects/ needs the bucket's public read policy extended to that prefix. See docs/DEPLOY.md.
-export const UPLOAD_FOLDERS = ['events', 'team', 'partners', 'posts', 'projects'] as const;
+// speakers/ (Community Day speaker photos) needs the same policy line. See docs/DEPLOY.md.
+export const UPLOAD_FOLDERS = ['events', 'team', 'partners', 'posts', 'projects', 'speakers'] as const;
 export type UploadFolder = (typeof UPLOAD_FOLDERS)[number];
 
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
@@ -20,6 +21,7 @@ export const ACCEPTED_TYPES: Record<UploadFolder, ImageType[]> = {
   team: PHOTO_TYPES,
   posts: PHOTO_TYPES,
   projects: PHOTO_TYPES,
+  speakers: PHOTO_TYPES,
   partners: LOGO_TYPES,
 };
 

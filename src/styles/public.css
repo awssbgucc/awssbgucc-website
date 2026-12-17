@@ -57,19 +57,24 @@
 }
 
 /* Calls to action: a fill rises through the button, like a cell being built */
-.cta { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-size: 15px; font-weight: 550; white-space: nowrap; transition: background-size 300ms steps(6, end), color 120ms steps(1, end) 120ms, border-color 200ms; background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 0%; }
+.cta { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-size: 15px; font-weight: 550; white-space: nowrap; transition: background-size 300ms steps(6, end), border-color 200ms, box-shadow 200ms; background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 0%; }
 .cta-arrow-icon, .cta .cta-arrow { transition: transform 220ms var(--ease-brand); }
 .cta:hover .cta-arrow { transform: translateX(4px); }
-.cta-solid { padding-inline: 22px; background-color: var(--color-primary); color: var(--color-on-primary); background-image: linear-gradient(var(--color-sbg-green), var(--color-sbg-green)); }
-.cta-green { padding-inline: 22px; background-color: var(--color-sbg-green); color: var(--ink); background-image: linear-gradient(var(--color-primary), var(--color-primary)); }
+.cta-solid { --cta-fill: var(--color-sbg-green); padding-inline: 22px; background-color: var(--color-primary); color: var(--color-on-primary); background-image: linear-gradient(var(--cta-fill), var(--cta-fill)); }
+.cta-green { padding-inline: 22px; background-color: var(--color-sbg-green); color: var(--ink); background-image: linear-gradient(var(--color-white), var(--color-white)); }
 .cta-line { padding-inline: 22px; border: 1px solid var(--color-border-strong); color: var(--color-text-strong); background-image: linear-gradient(var(--color-press-tint), var(--color-press-tint)); }
 .cta-solid:hover, .cta-green:hover, .cta-line:hover { background-size: 100% 100%; }
 .cta-line:hover { border-color: var(--color-text-muted); }
-/* The hover fill is green under the primary button and primary under the green one; the text keeps its contrast. */
-.cta-solid:hover { color: var(--color-black); }
-.cta-green:hover { color: var(--color-on-primary); }
+/* The label never changes colour on hover: the fill is chosen to suit it, so the text reads at every step of the rise.
+   (A colour swap timed against the fill left the label the same colour as the fill for a moment.) The green button
+   fills white with a black edge; the primary button fills green on dark and deep green on light. */
+.cta-green:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+:root[data-theme='light'] .cta-solid { --cta-fill: var(--color-sbg-green-dark); }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .cta-solid { --cta-fill: var(--color-sbg-green-dark); } }
 .cta-arrow { min-height: 44px; color: var(--color-text-strong); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: text-decoration-color 200ms; }
 .cta-arrow:hover { text-decoration-color: currentColor; }
+/* The icon inside a button takes the button's label colour, so it reads on the base and on the hover fill. */
+.cta > .cta-arrow { min-height: 0; color: inherit; }
 
 /* Stretched links make a whole card clickable; other links inside sit above it */
 .stretched::after { content: ''; position: absolute; inset: 0; z-index: 1; }
@@ -107,8 +112,8 @@
 .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--ease-brand); }
 .nav-link:hover { color: var(--color-text-strong); }
 .nav-link:hover::after { transform: scaleX(1); }
-.nav-link[aria-current='page'] { color: var(--color-text-strong); }
-.nav-link[aria-current='page']::before { content: ''; position: absolute; left: -12px; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: var(--color-lime); }
+.nav-link:is([aria-current='page'], [aria-current='location']) { color: var(--color-text-strong); }
+.nav-link:is([aria-current='page'], [aria-current='location'])::before { content: ''; position: absolute; left: -12px; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: var(--color-lime); }
 .menu-button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--color-text-strong); }
 
 /* Mobile menu: a full sheet that builds down from the top in steps */

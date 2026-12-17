@@ -10,5 +10,5 @@ export const NAV_LINKS = [
 
 /** The Community Day link appears only while its page is switched on. */
 export function navLinks(scdPageEnabled: boolean) {
-  return scdPageEnabled ? [...NAV_LINKS, { href: '/scd', label: 'Community Day' }] : NAV_LINKS;
+  return scdPageEnabled ? [...NAV_LINKS, { href: '/scd', label: 'AWS Student Community Day' }] : NAV_LINKS;
 }

@@ -109,3 +109,44 @@ Rule: never build a token name from a template string unless the theme is `@them
 
 What happened: asked for a mission and a UCC section like Graphic Era's (13 Dec 2026), I replaced the working "What you build here" section with a new who we are block, put the university inside it as a side card about rooms and venues, and swapped the bootcamp flyer for a photo. Joel: poor, the earlier section talked about the group, GEU's section sells the university (rankings, accreditation), and the bootcamp should show its flyer.
 Rule: when Joel names a reference site, copy its structure and intent (GEU: a section of its own for the university, led by its standing; Ilorin: mission, then vision, then how the community works), not a loose reinterpretation. Add new sections beside approved ones instead of rewriting them, and use the published artwork (flyers) where it exists. Facts about the university come from a source, recorded in a code comment.
+
+## A flagship event page built as a template fill
+
+What happened: the Student Community Day page (14 Dec 2026) reused the edition skeleton, put the stopgap "Anticipate" flyer in the hero and copied the sponsorship deck almost line for line. Joel: lazy and poorly designed; the team does not like that flyer, and flagship pages (TTWU, DevCon26, PyCon Ghana 2026) have their own identity, clean structure and writing that makes people stay (15 Dec 2026).
+Rule: a flagship event gets its own identity inside the brand, designed from a study of the references Joel names (look at them, do not only read them). Ask whether a supplied flyer or deck is liked before building around it; a deck is a source of facts, never of copy. Show the direction before building, then build to that standard.
+
+## Screenshots are not a review
+
+What happened: the rebuilt Community Day pages (15 Dec 2026) were called checked after a scroll through screenshots. Joel found a double navigation bar (site header plus the event menu, two Meetup buttons), button text unreadable mid-hover, the "One stage." highlight covering the line above it on phones, copy aimed at the wrong people ("Worth the trip to Oguaa" when the builders already live here, "Made for every department"), a childish canoe scene and a hero that said only a place and a year.
+Rule: review a page the way a visitor uses it. Look at the whole header stack against the rest of the site; hover every control and watch the whole transition, in both themes; check every heading at 375 for lines that touch; read each heading aloud and ask who it is for. The Student Community Day is for our community: students, developers and tech enthusiasts in Cape Coast. Departments are not a selling point. Script checks (contrast, overflow) are a floor, not the review.
+
+## A true fact is not a reason to print it
+
+What happened: the Community Day "What it is" block carried "Student Builder Groups ran 33 of them around the world in 2025" from the deck, and the page stated the draft hackathon rule (AI-built projects welcome, the idea counts most). Joel (15 Dec 2026): no need for the 33, no need to talk about the hackathon rule now.
+Rule: put a fact on the page only when the visitor needs it to decide or act. Programme statistics and draft rules stay in the plan until Joel asks for them. When asked for something ordinary (volunteer perks), write it plainly, the way other groups do: "a T-shirt for the day and a certificate of volunteering".
+
+
+## Name the event, and give the countdown its own place
+
+What happened: the event-identity build (15 Dec 2026) opened the Community Day hero with "The builders of Cape Coast" and tucked the countdown into the hero as small text. Joel: the line sounds lame, and the countdown should be designed properly, after the hero. A review he ran with another AI agreed: "builders" reads as construction to anyone outside the group, and the headline should simply be the event's name.
+Rule: a flagship event's headline is its name, with what it is, when, where and how to get in right under it. Group words such as "builders" stay out of public copy; say students, developers or tech enthusiasts. A countdown is a section of its own, designed in the event's identity, placed straight after the hero. When Joel shares another reviewer's notes, take the facts and plain-language fixes, and leave anything that breaks a standing rule (the theme embargo).
+
+## Pick type from samples, centre what is meant to be centred, and say the whole name
+
+What happened: Joel (15 Dec 2026) found the event pages' type very poor, worst on headings and session titles (Antonio, condensed and uppercase, with DM Sans). The hero and inner page heads were left-aligned with the right side empty, the speakers page showed rows of placeholder slots before anyone was confirmed, and the copy said "Student Community Day" without "AWS".
+Rule: choose a display face by rendering the real headings in three or more candidates side by side, and avoid condensed all-caps faces and the defaults every template uses (Inter, Poppins, Montserrat, DM Sans, Space Grotesk). A hero or page head that stands alone is centred and balanced; a half-empty row is a layout bug. A page with nothing to show yet says so in one line ("Speakers will be announced soon.") and stops. The event is always "AWS Student Community Day", with "Cape Coast" when the place is meant, in copy, labels, metadata and tags.
+
+## A hero is not finished when its text is
+
+What happened: after the type and centring fixes (15 Dec 2026), Joel found the Community Day hero background "so empty", wanted the status chip ("Registration opens soon") gone from above the name, wanted his own AWS logo file as the first line of the name, and wanted the four side photos to rotate through every photo he had sent, with no photo on two cards at once.
+Rule: a centred hero needs something of the place behind it, drawn in the event's own style (the flyers' outline Cape Coast), kept faint and filled with the page colour so it never runs through text. Do not stack a chip above an event's name; the facts row already says when and whether to register. When Joel supplies a logo and asks for it, record his decision and the trademark caution in COMPLIANCE.md instead of refusing; make any on-dark version from his file and say so. A rotating gallery keeps a queue of the photos not on a card, swaps only after the new photo has loaded, skips a photo that is slow, holds still on hover, off screen and under reduced motion, and has a pause button. Check rotation by sampling the cards over a full cycle, and wait for hydration before scrolling in a test.
+
+## Check the first screen at the size the user has
+
+What happened: Joel opened the Community Day page on his laptop (16 Dec 2026) and the first screen held only the logo, the name and the intro: the skyline, facts and buttons were all below it, so the background still looked empty. My checks had used 1280 by 900, taller than his window. He also found the inner page heads bare, with a trail ("AWS Student Community Day / Speakers") he did not want.
+Rule: review heroes at a short laptop window too (about 1150 by 530 under the browser's bars), not only 1280 by 900. A hero meant as the first screen sizes its type and spacing by the window's height as well as its width, and anchors its backdrop to the bottom of that screen. Inner pages carry the same backdrop and a ruled facts row, so no page head is a lone title on an empty band; the header's menu already says where you are, so no trail. Facts the dashboard also stores (the date) must change in both places.
+
+## Do the follow-up yourself when Joel says to
+
+What happened: after the third round on the Community Day pages (17 Dec 2026) I ended with steps for Joel to do himself (change the date on the dashboard, seed the teams, add the core team) and repeated an old compliance note. Joel: stop talking about the compliance doc and do the work. The live database was reachable from this machine all along.
+Rule: when a change needs data in the database and Joel has asked for the result, make the change yourself in one transaction, scoped to exactly the rows needed (not a full re-seed, which would bring back anything he deleted), stamped with who made it, then confirm it on his dev server. Report what changed, not what he should do. Do not repeat a standing caveat he has already seen.
