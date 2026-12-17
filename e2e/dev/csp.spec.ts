@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Request } from '@playwright/test';
 import { cleanUp, isLocalDatabase, makeAdmin, signIn, sql } from './helpers';
 
 // The Content Security Policy must not break any page. Each page records every policy violation the browser
@@ -22,9 +22,22 @@ async function watch(page: Page) {
 }
 
 async function expectClean(page: Page, path: string) {
+  const open = new Set<string>();
+  const started = (request: Request) => open.add(request.url());
+  const ended = (request: Request) => open.delete(request.url());
+  page.on('request', started);
+  page.on('requestfinished', ended);
+  page.on('requestfailed', ended);
   const response = await page.goto(path);
   expect(response?.status(), path).toBeLessThan(400);
-  await page.waitForLoadState('networkidle');
+  // Let the page's scripts run and report. A page still loading after 10 seconds is checked anyway, and the requests
+  // it is waiting on are printed, so a slow run says which ones instead of using up the test's time.
+  await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {
+    console.log(`${path} still loading after 10 seconds: ${[...open].join(', ') || 'no open requests'}`);
+  });
+  page.off('request', started);
+  page.off('requestfinished', ended);
+  page.off('requestfailed', ended);
   // The theme script ran: under the strict policy it is allowed only by its hash.
   await expect(page.locator('html')).toHaveAttribute('data-theme', /^(light|dark)$/);
   expect(await page.evaluate(() => (window as unknown as { cspViolations: string[] }).cspViolations), path).toEqual([]);
@@ -43,18 +56,19 @@ test('public pages carry the fixed policy, per-request pages a fresh nonce', asy
   for (const policy of [home, first]) expect(policy).toContain("frame-ancestors 'none'");
 });
 
-test('Next marks every script on a per-request page with the nonce', async ({ page }) => {
-  const response = await page.goto('/sign-in');
-  const nonce = response!.headers()['content-security-policy'].match(/'nonce-([^']+)'/)![1];
-  // The root layout's theme and intro scripts run by their hashes instead, so they carry no nonce.
-  const scripts = await page.locator('script').evaluateAll((nodes) =>
-    nodes.map((s) => ({ nonce: (s as HTMLScriptElement).nonce, hashed: /sbg-(theme|intro)/.test(s.textContent ?? '') })),
-  );
+test('Next marks every script on a per-request page with the nonce', async ({ request }) => {
+  const response = await request.get('/sign-in');
+  const nonce = response.headers()['content-security-policy'].match(/'nonce-([^']+)'/)![1];
+  // Every script in the HTML the server sends. Chunks Next adds later in the browser carry no nonce: 'strict-dynamic'
+  // trusts them because a nonced script loaded them. The root layout's theme and intro scripts run by their hashes.
+  const scripts = [...(await response.text()).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].map(([, attributes, body]) => ({ attributes, body }));
   expect(scripts.length).toBeGreaterThan(1);
-  for (const script of scripts.filter((s) => !s.hashed)) expect(script.nonce).toBe(nonce);
+  for (const script of scripts.filter((s) => !/sbg-(theme|intro)/.test(s.body))) expect(script.attributes).toContain(`nonce="${nonce}"`);
 });
 
 test('no page reports a policy violation, signed out, as a member or as an admin', async ({ browser, baseURL }) => {
+  // 24 full page loads and a sign-in: more than the default two minutes on a CI runner with a cold image cache.
+  test.setTimeout(300_000);
   const visitor = await browser.newPage();
   await watch(visitor);
   for (const path of ['/', '/events', '/projects', '/team', '/about', '/privacy', '/sign-in', '/admin/sign-in']) await expectClean(visitor, path);
