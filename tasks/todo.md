@@ -1302,3 +1302,18 @@ Joel's fourth round (17 Dec 2026), done:
 - Hero facts row readable: raised surface, kit-colour strips and labels, larger values.
 - Volunteer head: "Join the crew for 13 Feb.", Joel's intro, the four perks as tiles.
 - Copy from the sponsor and overview reviews: sponsor hero, why-partner intro and cards 02, 04, 06, the packages intro; overview "What it is" (Joel's version), speakers block, volunteer and partner previews.
+
+Joel's fifth round (17 Dec 2026): the new 20-page deck and the volunteer application form.
+
+- Deck: the site keeps Sat 13 Feb 2027 (Joel); the new deck still says 6 Feb and is on the sponsor page as is (5.7 MB, 20 pages). Packages follow it: Platinum Partner replaces Headline, each card has the deck's one-line description, its places (2, 4, 5, Open) and how the partner is credited ("Co-presented by", "Sponsored by", "Supported by", "Special thanks"), with the deck's benefits. Hackathon Partner is 1 place with the deck's benefits. Why-partner card 01 follows the deck's wording. The site keeps the hackathon's online dates (11 to 24 Jan 2027), which the new deck leaves out.
+- [x] Volunteer application at /scd/volunteers/apply, screen by screen: introduction, six sections, review, confirmation (docs/CONTENT.md has the content, docs/DESIGN.md the look)
+- [x] Same rules in the browser and on the server (src/lib/validation/scd-volunteer.ts, with tests): Ghana WhatsApp numbers saved as +233, LinkedIn links cleaned to www.linkedin.com/in/, None of these yet stands alone, conditional questions required only when shown
+- [x] New table ScdVolunteerApplication (one per email; the browser's key stops double submissions) and two Site settings: the form switch (off by default) and an optional deadline that replaces 3 Jan 2027
+- [x] Dashboard: /admin/scd/volunteers (search, filters, team counts, CSV export) and one page per application (review, placed team, Meetup verification, private notes, delete for admins); changes, exports and deletions are in the audit log
+- [x] Teams described as in the form; names are Joel's list (Media, Registration, Ushering, Hospitality, Protocol, Event Management, Technical), so the form's Programme & Activities stays Event Management
+- [x] Privacy notice: phone numbers are now collected for volunteer applications, and a section says what the application stores and who sees it
+- [x] Live (17 Dec 2026, Joel): migration applied to Neon, the seven team descriptions updated there, the form switched on (deadline left at the default, end of Sun 3 Jan 2027)
+- TODO(joel): there is no separate volunteer code of conduct, so the form links the group's code.
+- [x] Browser test on a local build (375 by 812, 1366 by 625, light and dark): every screen, errors, Back, Edit, reload, submit, the Meetup branches, duplicate email (409), a repeated submit (saved once), the spam traps, then the dashboard list, search, filters, detail, review, CSV export and sign-in checks. Fixed on the way: /scd/volunteers broke when the form was open (a function passed to a client component), dashboard changes left the public /scd pages stale until their cache ran out (revalidatePath needs the route group), ticked answers kept the order they were ticked in, focus on the first wrong answer, spacing under group questions, Yes and No side by side on phones, "Export these 1"
+- Found, not changed: on dashboard and portal pages the CSP blocks the intro script (only the theme script's hash is allowed). Harmless there, as the intro never shows on those pages, but it logs an error on each one
+

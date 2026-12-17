@@ -150,3 +150,14 @@ Rule: review heroes at a short laptop window too (about 1150 by 530 under the br
 
 What happened: after the third round on the Community Day pages (17 Dec 2026) I ended with steps for Joel to do himself (change the date on the dashboard, seed the teams, add the core team) and repeated an old compliance note. Joel: stop talking about the compliance doc and do the work. The live database was reachable from this machine all along.
 Rule: when a change needs data in the database and Joel has asked for the result, make the change yourself in one transaction, scoped to exactly the rows needed (not a full re-seed, which would bring back anything he deleted), stamped with who made it, then confirm it on his dev server. Report what changed, not what he should do. Do not repeat a standing caveat he has already seen.
+
+## Refresh public pages by their file path, route group included
+
+What happened: the volunteer form's switch and every Community Day edit in the dashboard called revalidatePath('/scd', 'layout'). Found in the browser test of the volunteer form (17 Dec 2026): the public /scd pages kept their old copy until the 30-second cache ran out. Next tags a cached page by its file path, so pages under src/app/(site)/scd carry "/(site)/scd/layout", which "/scd/layout" never matches.
+Rule: with type 'layout', pass the path as the files are laid out, route group included: revalidatePath('/(site)/scd', 'layout'). A bare URL with no type (revalidatePath('/team')) refreshes only that one page. After adding a refresh, check it: change the setting, then fetch the public page and look for the change at once, not a minute later.
+
+## A server page cannot hand a client component a function
+
+What happened: /scd/volunteers passed apply={{ href: (slug) => ... }} to VolunteerTeamsSection, a client component. Type checks, lint and the build all passed, because the page only took that branch with the form open. In the browser test the page failed to render and the cache went on serving the old copy, which hid it; after a fresh deploy it would have been an error page.
+Rule: props from a server component into a 'use client' component are plain data (strings, numbers, arrays, objects) or server actions. Pass the base link and build the rest inside the component. Test every branch a switch can turn on, and read the server log after, not only the screen.
+

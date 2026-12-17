@@ -1,6 +1,7 @@
 /**
  * Student Community Day Cape Coast 2027. Facts come from the partnership and sponsorship deck Joel supplied on
- * 14 Dec 2026 ("SCD Cape Coast 2027 Sponsorship Deck", 18 pages) and the team's plan draft of 24 Nov 2026; each block
+ * 14 Dec 2026 ("SCD Cape Coast 2027 Sponsorship Deck", 18 pages; replaced on 17 Dec 2026 by a 20-page version with
+ * Platinum in place of Headline, places per package and new benefits) and the team's plan draft of 24 Nov 2026; each block
  * names its source. The deck is a source of facts, never of copy: the words here are our own. Joel confirmed the date,
  * venue and time as final on 14 Dec 2026, then moved the day a week later on 16 Dec 2026, same time and venue. Site settings win where they exist (date, venue, map, register link, theme),
  * so the dashboard can correct the day without a code change.
@@ -28,7 +29,7 @@ export const SCD_CONTACT = {
   socials: '@awssbgucc on LinkedIn, X and Instagram',
 };
 
-export const SCD_DECK = { href: '/media/scd/scd-cape-coast-2027-sponsorship-deck.pdf', size: '7.8 MB', pages: 18 };
+export const SCD_DECK = { href: '/media/scd/scd-cape-coast-2027-sponsorship-deck.pdf', size: '5.7 MB', pages: 20 };
 
 /**
  * The event's name, as the event's mark reads and as Joel set it (15 Dec 2026): always with AWS in front, never
@@ -68,11 +69,26 @@ export const SCD_VOLUNTEER_PERKS_LINE =
   'Every volunteer gets behind-the-scenes experience, an official volunteer T-shirt, all meals on the day and a certificate.';
 
 /**
- * Volunteer applications close at the end of Sat 2 Jan 2027, Accra time (Joel, 15 Dec 2026). Pages show the date only
- * until then; closing a team on the dashboard is what stops its applications. Briefings are sent to volunteers
- * directly, so the site does not list them.
+ * Volunteer applications close at the end of Sun 3 Jan 2027, Accra time, and selected volunteers hear by Sun 10 Jan 2027
+ * (Joel's application form, 17 Dec 2026). The dashboard's deadline, when set, replaces the first date: see
+ * scdVolunteerWindow(). Briefings are sent to volunteers directly, so the site does not list them.
  */
-export const SCD_VOLUNTEER_CLOSES = new Date(Date.UTC(2027, 0, 2, 23, 59, 59));
+export const SCD_VOLUNTEER_CLOSES = new Date(Date.UTC(2027, 0, 3, 23, 59, 59));
+export const SCD_VOLUNTEER_SELECTION = new Date(Date.UTC(2027, 0, 10, 12, 0, 0));
+
+/** The form's own numbers (Joel, 17 Dec 2026). */
+export const SCD_VOLUNTEER_TARGET = 30;
+export const SCD_VOLUNTEER_FORM_MINUTES = '5 to 7 minutes';
+
+/**
+ * Whether the volunteer application form takes answers. It needs the dashboard switch on and the deadline not passed.
+ * Organisers can still open and test it while it is off.
+ */
+export function scdVolunteerWindow(settings: { scdVolunteerFormOpen: boolean; scdVolunteerClosesAt: Date | null }, now = new Date()) {
+  const closesAt = settings.scdVolunteerClosesAt ?? SCD_VOLUNTEER_CLOSES;
+  const pastDeadline = now.getTime() > closesAt.getTime();
+  return { closesAt, switchedOn: settings.scdVolunteerFormOpen, pastDeadline, accepting: settings.scdVolunteerFormOpen && !pastDeadline };
+}
 
 /** Deck p3, p7, p10 and p15. Only counts the deck states; 300 is the target the deck plans for. */
 export const SCD_NUMBERS: { value: string; label: string; tone: BrandTone; symbol: ScdSymbolName }[] = [
@@ -127,7 +143,7 @@ export const SCD_HACKATHON = {
 
 /** Deck p8, in our words. */
 export const SCD_WHY_SPONSOR: { title: string; text: string; tone: BrandTone }[] = [
-  { title: 'Be seen all day', text: 'Your name on the stage backdrop, banners, screens and flyers, and across our channels before and after the day.', tone: 'orange' },
+  { title: 'Be seen all day', text: 'Your brand on banners, screens, flyers and our online channels. Platinum and Gold partners also appear on the main stage backdrop.', tone: 'orange' },
   { title: 'Meet talent early', text: 'Reach students building skills in cloud, AI and software right before they enter the job market. Put your internships and graduate roles directly in front of them.', tone: 'green' },
   { title: 'Take the stage', text: 'Speak on the main stage, sit on the industry panel or run a short spotlight, depending on your package.', tone: 'blue' },
   { title: 'Keep learning free', text: 'Your sponsorship keeps the event completely free for every student attending.', tone: 'purple' },
@@ -146,85 +162,110 @@ export const SCD_BUDGET: { label: string; detail: string; share: number; tone: B
   { label: 'General logistics', detail: 'Transport, cleaning and security', share: 2, tone: 'purple' },
 ];
 
-export type ScdPackage = { name: string; price: number; summary: string; includes: string | null; benefits: string[]; tone: BrandTone };
+export type ScdPackage = {
+  name: string;
+  price: number;
+  /** How many partners the package takes, from the deck. */
+  places: string;
+  summary: string;
+  includes: string | null;
+  /** How the partner is credited on the day. */
+  credit: string;
+  benefits: string[];
+  tone: BrandTone;
+};
 
-/** Deck p12 to p14, highest first. Prices in Ghana cedis. */
+/** Deck (17 Dec 2026) p12 to p16, highest first. Prices in Ghana cedis. */
 export const SCD_PACKAGES: ScdPackage[] = [
   {
-    name: 'Headline Partner',
+    name: 'Platinum Partner',
     price: 10000,
-    summary: 'Top billing across the whole day, on stage and on the panel.',
+    places: '2 places',
+    summary: 'Our top-tier partners, leading visibility and engagement across the whole event.',
     includes: 'Gold',
+    credit: 'Co-presented by',
     benefits: [
-      'Headline position on all event assets',
-      '5-minute address on the main stage',
-      'A seat on the industry panel',
-      'Logo on lanyards and certificates',
-      'Premium exhibition space',
-      'Industry category exclusivity, by agreement',
+      'Largest logo on the backdrop, banners, lanyards and certificates',
+      'A 10-minute address on the main stage on careers and open roles',
+      'A seat on the industry panel, or a talk by a senior engineer, by agreement',
+      'Premium exhibition space at the entrance of the hall',
+      'A 60-second highlight clip of your stage slot',
+      'A careers or internship link shown on screen during your slot',
+      'No two Platinum partners from the same industry',
     ],
     tone: 'orange',
   },
   {
     name: 'Gold',
     price: 6000,
-    summary: 'Stage time, a table in the hall and a quiz round in your name.',
+    places: '4 places',
+    summary: 'High-visibility partners with stage time and a presence in the hall.',
     includes: 'Silver',
+    credit: 'Sponsored by',
     benefits: [
       'Logo on the main stage backdrop',
-      '2-minute spotlight on the main stage',
+      'A 5-minute spotlight on the main stage',
       'Exhibition table at the venue',
       'A Kahoot quiz round in your name',
-      'Dedicated post on our LinkedIn, Instagram and X',
+      'Flyers or stickers handed out at registration, supplied by you',
+      'Dedicated post on LinkedIn, Instagram and X',
     ],
     tone: 'purple',
   },
   {
     name: 'Silver',
     price: 3000,
-    summary: 'Your logo in the room and your openings in students\u2019 hands.',
+    places: '5 places',
+    summary: 'Partners supporting student learning and access to opportunity.',
     includes: 'Supporter',
+    credit: 'Supported by',
     benefits: [
       'Logo on roll-up banners at the venue',
       'Recognition at the opening session',
+      'A 60-second video played during a break, or a 2-minute MC mention',
       'Share internship, graduate trainee and job openings with attendees',
-      'Recognition post on our LinkedIn, Instagram and X, shared with other Silver partners',
+      'A student offer or voucher shared with attendees',
+      'Recognition post on LinkedIn, Instagram and X, shared with other Silver partners',
     ],
     tone: 'blue',
   },
   {
     name: 'Supporter',
     price: 1000,
-    summary: 'A way in for small businesses and local organisations.',
+    places: 'Open',
+    summary: 'Ideal for small businesses and organisations giving back to students.',
     includes: null,
+    credit: 'Special thanks',
     benefits: [
-      'Logo on the event page and sponsor wall',
+      'Logo on the event page, the sponsor wall and pre-event digital flyers',
       'Thank-you from the host at closing',
-      'Logo on pre-event digital flyers',
+      'Your link in the post-event email to all attendees',
       'Post-event report with photos',
     ],
     tone: 'pink',
   },
 ];
 
-/** Deck p15. Offered on its own or on top of a main package. */
+/** Deck p17. Offered on its own or on top of a main package. */
 export const SCD_HACKATHON_PARTNER = {
   name: 'Hackathon Partner',
   price: 7000,
+  places: '1 place',
   summary:
-    'Your support pays for the prizes, the trophies and the quiz prizes. Teams build online from 11 to 24 January 2027, and the five finalists present on the day, with you on the judging panel.',
+    'Covers prizes for the top three teams, trophies and quiz prizes. Teams build online from 11 to 24 January 2027, and the five finalist teams present on the day.',
   benefits: [
     'Your name on all hackathon materials',
     'Input into the hackathon challenge theme',
     'A seat on the judging panel',
     'Present the prizes to the winners on stage',
-    'Introduction to the five finalist teams, with the option to mentor them',
+    'Meet the five finalist teams, with the option to mentor them',
+    'Access to opt-in finalist profiles for hiring',
     'Recognition in the hackathon recap',
     'Exhibition table and a dedicated social media post',
   ],
 };
 
-/** Deck p16. Recognised at the package level that matches its value. */
+/** Deck p18. Recognised at the package level that matches its value. */
 export const SCD_IN_KIND = [
   'Internet connectivity for the venue',
   'Refreshments, drinks and bottled water',

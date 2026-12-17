@@ -7,13 +7,14 @@ import { SidebarNav, type NavGroup } from './SidebarNav';
 import { SignOutButton } from './SignOutButton';
 
 export async function Sidebar({ role, email }: { role: Role; email: string }) {
-  const [pendingSubmissions, pendingProjects, draftCerts, pendingRedemptions, openPrivacy, activeSubscribers] = await Promise.all([
+  const [pendingSubmissions, pendingProjects, draftCerts, pendingRedemptions, openPrivacy, activeSubscribers, newVolunteers] = await Promise.all([
     db.submission.count({ where: { status: 'PENDING' } }),
     db.project.count({ where: { status: 'PENDING' } }),
     db.memberCertification.count({ where: { status: 'DRAFT' } }),
     role === 'ADMIN' ? db.redemption.count({ where: { status: 'PENDING' } }) : Promise.resolve(0),
     role === 'ADMIN' ? db.privacyRequest.count({ where: { status: 'OPEN' } }) : Promise.resolve(0),
     db.newsletterSubscriber.count({ where: { status: 'SUBSCRIBED' } }),
+    db.scdVolunteerApplication.count({ where: { status: 'NEW' } }),
   ]);
 
   // Links are hidden by role for tidiness only. Every page and action checks the role again on the server.
@@ -31,6 +32,7 @@ export async function Sidebar({ role, email }: { role: Role; email: string }) {
         { href: '/admin/partners', label: 'Partners', icon: 'handshake' },
         { href: '/admin/certifications', label: 'Certifications', icon: 'award', badge: draftCerts, badgeTone: 'purple' },
         { href: '/admin/scd', label: 'Community Day', icon: 'sparkles' },
+        { href: '/admin/scd/volunteers', label: 'Day volunteers', icon: 'submissions', badge: newVolunteers, badgeTone: 'purple' },
       ],
     },
     {

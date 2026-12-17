@@ -57,7 +57,11 @@ export default async function ScdAdminPage() {
         ) : (
           'Site settings (admins only)'
         )}
-        . Sponsors are partners of type Sponsor. Day-of volunteer teams are on the Team page, with scope Community Day. Keep it off until the event is confirmed.
+        . Sponsors are partners of type Sponsor. Day-of volunteer teams are on the Team page, with scope Community Day, and their applications are under{' '}
+        <Link href="/admin/scd/volunteers" className={LINK}>
+          Day volunteers
+        </Link>
+        . Keep it off until the event is confirmed.
       </p>
 
       <div className="grid gap-12 xl:grid-cols-3">

@@ -109,6 +109,11 @@ export function SidebarNav({ groups, footer }: { groups: NavGroup[]; footer: Rea
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
+  // The longest link that matches wins, so a page under /admin/scd/volunteers lights that link, not /admin/scd too.
+  const current = groups
+    .flatMap((group) => group.links.map((link) => link.href))
+    .filter((href) => isActive(pathname, href))
+    .sort((a, b) => b.length - a.length)[0];
 
   return (
     <>
@@ -132,7 +137,7 @@ export function SidebarNav({ groups, footer }: { groups: NavGroup[]; footer: Rea
               <p className="mb-1.5 px-2.5 text-[11px] font-semibold tracking-wider uppercase text-text-faint">{group.title}</p>
               <ul className="space-y-0.5">
                 {group.links.map(({ href, label, icon, badge, badgeTone = 'neutral' }) => {
-                  const active = isActive(pathname, href);
+                  const active = href === current;
                   const Icon = ICONS[icon];
                   return (
                     <li key={href}>

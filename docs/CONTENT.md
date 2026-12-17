@@ -164,17 +164,29 @@ Behind the `scdPageEnabled` setting, off by default. Do not switch it on until t
 
 ### Volunteer teams (`/scd/volunteers`, seeded)
 
-Joel, 16 Dec 2026, word for word. Seeded by `prisma/seed-data.ts` with scope Community Day; edit them on the dashboard's Team page.
+Names from Joel's list of 17 Dec 2026, descriptions from his volunteer application form of the same day, word for word; the number each team needs is his list of 16 Dec 2026. Seeded by `prisma/seed-data.ts` with scope Community Day; edit them on the dashboard's Team page. The form calls the sixth team Programme & Activities; Joel kept the name Event Management.
 
 | Team | What it covers | People |
 |---|---|---|
-| Media | The campaign from now until the day, then live coverage. Posters, flyers, short videos, class and hostel outreach, registration push | 6 |
-| Registration | Check-in at the door, lanyards and name cards, walk-ins, checking outside guests against the list | 5 |
-| Ushering | Seating, doors and arrival flow, signage, reserved rows for speakers and sponsors, tidy hall, clean-up with the cleaners | 4 |
-| Hospitality | Meal boxes, water, speaker and VIP refreshments, queue control at the closing meal | 4 |
-| Protocol | Receiving speakers, panellists, guests and sponsors, gate clearances, green room, transport and accommodation, sponsor tables | 4 |
-| Event Management | Running order, timekeeping, MC cues, panel set-up, Kahoot rounds, hackathon finals backstage, trophies and certificates | 4 |
-| Technical | Microphones, clickers, sound and screen checks, Wi-Fi, support for the QR check-in tools | 3 |
+| Media | Handles graphic design, photography, video recording, video editing, social media coverage and event content. | 6 |
+| Registration | Welcomes attendees, checks registrations, manages attendance and assists with attendee enquiries. | 5 |
+| Ushering | Guides attendees, assists with seating and helps people find their way around the venue. | 4 |
+| Hospitality | Helps coordinate refreshments and attends to the needs of speakers, guests and volunteers. | 4 |
+| Protocol | Receives and assists speakers, invited guests, university representatives and other special guests. | 4 |
+| Event Management | Supports the event schedule, stage activities, speaker coordination, audience engagement and timekeeping. | 4 |
+| Technical | Supports sound systems, projectors, presentations, internet connectivity and other technical requirements. | 3 |
+
+### Volunteer application (`/scd/volunteers/apply`)
+
+Joel's form of 17 Dec 2026, built screen by screen: an introduction, six sections (About you; Meetup membership; Experience and skills; Join our community; Team preference; Consent and final details), a review screen, then the confirmation. Questions, options and confirmation text are his, with three house changes: "AWS Student Community Day" in full, dates written `Sun 3 Jan 2027`, and "please do so so we can" tightened to "Join it now so we can".
+
+- Recruiting: 30 UCC students, across the seven teams, before and during the event. The date is subject to venue confirmation.
+- Deadline: end of Sun 3 Jan 2027, Ghana time. Selection announced by Sun 10 Jan 2027, by WhatsApp. Time needed: about 5 to 7 minutes.
+- Required unless the form calls it optional. Optional: where you stay, other social profiles, the volunteering details, the club name, community channels, the Media portfolio, the Technical areas, photo consent, how you heard.
+- Programme list: UCC's own undergraduate list at admissions.ucc.edu.gh (167 entries after dropping exchange entries and a duplicate), in `src/lib/content/ucc-programmes.ts`, plus Other.
+- Code of conduct link: the group's `/code-of-conduct`. There is no separate volunteer code; the checkbox keeps Joel's wording. TODO(joel): link a volunteer code if the team writes one.
+- Community links: the WhatsApp Community, Meetup, LinkedIn and Instagram links from Site settings. A missing link shows "Link coming soon" and its checkbox is left out.
+- Questions: `awssbgucc@gmail.com` (the site's contact email from Site settings).
 
 ## 404 page
 

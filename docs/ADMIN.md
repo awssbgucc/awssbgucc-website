@@ -172,7 +172,11 @@ Shared zod schemas in `src/lib/validation/`. On top of the field rules:
 | `/admin/posts` | Table plus editor |
 | `/admin/settings` | Admins only |
 | `/admin/users` | Admins only |
+| `/admin/scd/volunteers` | AWS Student Community Day volunteer applications (17 Dec 2026). Search by name or email; filter by first and second choice, team lead interest, Meetup membership, Meetup verification and decision; counts per team against its headcount; CSV export of what the filters show. Admins also open and close the public form and move its deadline. |
+| `/admin/scd/volunteers/[id]` | Every answer, links to message the applicant on WhatsApp or by email, and the review: decision (new, selected, waitlisted, unsuccessful), placed team, Meetup verification (pending, verified, not verified; never set from the applicant's own answer) and internal notes the applicant never sees. Admins can delete an application. |
 
 ## Audit
 
 Every write sets `updatedBy` to the signed-in email. Since member data arrived (5 Nov 2026), sensitive actions also write an `AuditLog` row, readable at `/admin/audit` by admins.
+
+Volunteer applications (`ScdVolunteerApplication`) log review changes (decision, team, Meetup verification), deletions, exports and the form switch and deadline, as `scd_volunteer.*` actions. Notes are not copied into the log.

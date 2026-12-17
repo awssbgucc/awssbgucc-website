@@ -8,7 +8,7 @@ import { TeamCard } from '@/components/site/TeamCard';
 import { VolunteerTeamsSection } from '@/components/site/VolunteerTeamsSection';
 import { Container } from '@/components/ui/Container';
 import { getScdVolunteerTeams, getSiteSettings, getTeam } from '@/lib/content/queries';
-import { SCD_VOLUNTEER_CLOSES, scdEvent } from '@/lib/content/scd';
+import { SCD_VOLUNTEER_FORM_MINUTES, scdEvent, scdVolunteerWindow } from '@/lib/content/scd';
 import { dateParts, formatDate } from '@/lib/format';
 import { eventPhase } from '@/lib/scd-calendar';
 
@@ -17,15 +17,16 @@ export const metadata: Metadata = {
   description: 'Help run AWS Student Community Day Cape Coast on Sat 13 Feb 2027. Pick a day-of team and apply.',
 };
 
-/** What the application form asks, so people know what to have ready. It matches the form below field for field. */
+/** What the application asks, section by section, so people know what to have ready (/scd/volunteers/apply). */
 const ASKED = [
-  { title: 'Who you are', text: 'Your full name and email address.' },
-  { title: 'Where you study', text: 'Your programme and level, if you are a student.' },
-  { title: 'How to reach you', text: 'A phone number, if you are happy for the team to message you on WhatsApp.' },
-  { title: 'Why you', text: 'A short note on why you want to help and what you are good at. Tools you use and anything you have run before both count.' },
+  { title: 'About you', text: 'Your name, email, WhatsApp number, programme, level and LinkedIn profile link.' },
+  { title: 'Meetup membership', text: 'Whether you are in our Meetup group. We check every membership on Meetup, so join first if you can.' },
+  { title: 'Experience and skills', text: 'Anything you have volunteered at before and what you are comfortable doing. No experience is needed.' },
+  { title: 'Team choice', text: 'Your first and second choice of team, a few sentences on why, and whether you would like to lead.' },
 ];
 
 const TONES = ['orange', 'blue', 'purple', 'pink'] as const;
+const APPLY = '/scd/volunteers/apply';
 
 /** The team cards take the kit's colours in turn. */
 const TEAM_TONES = ['orange', 'blue', 'purple', 'pink', 'green'] as const;
@@ -40,15 +41,17 @@ export default async function ScdVolunteersPage() {
   const day = scdEvent(s);
   const now = new Date();
   const phase = eventPhase(day.startsAt, day.endsAt, now);
-  const closes = now <= SCD_VOLUNTEER_CLOSES ? formatDate(SCD_VOLUNTEER_CLOSES) : null;
+  const window = scdVolunteerWindow(s, now);
   const open = teams.filter((team) => team.open);
+  // The form takes answers once the dashboard switch is on, until the deadline. The date shows until then.
+  const accepting = window.accepting && phase !== 'after' && open.length >= 2;
+  const closes = !window.pastDeadline ? formatDate(window.closesAt) : null;
   const counted = teams.length > 0 && teams.every((team) => team.headcount) ? teams.reduce((sum, team) => sum + (team.headcount ?? 0), 0) : null;
   const facts: ScdFact[] = [
     ...(counted ? [{ label: 'Volunteers', value: String(counted) }] : []),
     ...(teams.length > 0 ? [{ label: 'Teams', value: String(teams.length) }] : []),
     closes ? { label: 'Apply by', value: closes } : { label: 'The day', value: formatDate(day.startsAt) },
   ];
-  const applying = phase !== 'after' && open.length > 0;
   const { day: dayOfMonth, month } = dateParts(day.startsAt);
 
   return (
@@ -58,7 +61,18 @@ export default async function ScdVolunteersPage() {
         title={<>Join the crew <em>for {dayOfMonth} {month}.</em></>}
         feature={phase === 'after' ? null : <ScdPerks />}
         facts={facts}
-        actions={phase === 'after' ? null : applying ? <ScdButton href="#teams">Choose a team</ScdButton> : <ScdButton href={s.meetupUrl}>Join us on Meetup</ScdButton>}
+        actions={
+          phase === 'after' ? null : accepting ? (
+            <>
+              <ScdButton href={APPLY}>Apply to volunteer</ScdButton>
+              <ScdButton href="#teams" variant="line">
+                See the teams
+              </ScdButton>
+            </>
+          ) : (
+            <ScdButton href={s.meetupUrl}>Join us on Meetup</ScdButton>
+          )
+        }
       >
         {/* Joel's words (17 Dec 2026); the perks he listed are the tiles below. */}
         <p>
@@ -76,13 +90,16 @@ export default async function ScdVolunteersPage() {
             <p>
               {phase === 'after'
                 ? 'The day is done. Thank you to everyone who ran it.'
-                : 'Pick the work that suits you. If you are not sure, apply to the closest team and tell us what you are good at in your note.'}
+                : accepting
+                  ? 'Pick the work that suits you. The application asks for a first and a second choice, so you can name two.'
+                  : 'Pick the work that suits you. Applications open on this page: join the Meetup group to hear when.'}
             </p>
           </div>
           {phase === 'after' ? null : open.length > 0 ? (
             <div className="scd-teams">
               <VolunteerTeamsSection
                 tones={TEAM_TONES}
+                apply={accepting ? { href: APPLY } : false}
                 teams={teams.map((team) => ({
                   id: team.id,
                   slug: team.slug,
@@ -112,7 +129,7 @@ export default async function ScdVolunteersPage() {
                 <p className="type-label">Before you apply</p>
                 <h2 id="asked-title" className="scd-h2">What we <em>will ask.</em></h2>
               </div>
-              <p>Everything the form asks, so you can have it ready before you start.</p>
+              <p>The application takes about {SCD_VOLUNTEER_FORM_MINUTES}, one section at a time, and you check your answers before you send them.</p>
             </div>
             <ol className="scd-asked" data-reveal="steps">
               {ASKED.map((item, index) => (
@@ -139,6 +156,11 @@ export default async function ScdVolunteersPage() {
                 </div>
               )}
             </dl>
+            {accepting && (
+              <div className="scd-actions">
+                <ScdButton href={APPLY}>Start your application</ScdButton>
+              </div>
+            )}
           </Container>
         </section>
       )}

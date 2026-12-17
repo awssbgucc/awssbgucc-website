@@ -27,11 +27,11 @@ import {
   SCD_PACKAGES,
   SCD_PROGRAMME,
   SCD_SUBHEAD,
-  SCD_VOLUNTEER_CLOSES,
   SCD_VOLUNTEER_PERKS_LINE,
   formatCedis,
   scdAttend,
   scdEvent,
+  scdVolunteerWindow,
 } from '@/lib/content/scd';
 import { dateParts, formatDate, formatTime } from '@/lib/format';
 import { eventPhase, googleCalendarUrl } from '@/lib/scd-calendar';
@@ -102,7 +102,8 @@ export default async function ScdPage() {
   const attend = scdAttend(s);
   const hackathonOpen = now >= SCD_HACKATHON.opensAt && now <= SCD_HACKATHON.closesAt;
   const hackathonDone = now > SCD_HACKATHON.closesAt;
-  const volunteersOpen = now <= SCD_VOLUNTEER_CLOSES;
+  const volunteerWindow = scdVolunteerWindow(s, now);
+  const volunteersOpen = !volunteerWindow.pastDeadline;
   const date = formatDate(day.startsAt);
   const hours = `${formatTime(day.startsAt)} to ${formatTime(day.endsAt)}`;
   const calendar = googleCalendarUrl({
@@ -142,7 +143,7 @@ export default async function ScdPage() {
     {
       id: 'help',
       question: 'Can I help run the day?',
-      answer: `Yes. The volunteer page lists the teams and what each one does. Apply there${volunteersOpen ? ` by ${formatDate(SCD_VOLUNTEER_CLOSES)}` : ''}. ${SCD_VOLUNTEER_PERKS_LINE}`,
+      answer: `Yes. The volunteer page lists the teams and what each one does. Apply there${volunteersOpen ? ` by ${formatDate(volunteerWindow.closesAt)}` : ''}. ${SCD_VOLUNTEER_PERKS_LINE}`,
     },
     {
       id: 'sponsor',
@@ -395,11 +396,14 @@ export default async function ScdPage() {
                 {volunteersOpen && (
                   <p className="scd-deadline">
                     <span>Volunteer applications close</span>
-                    <b>{formatDate(SCD_VOLUNTEER_CLOSES)}</b>
+                    <b>{formatDate(volunteerWindow.closesAt)}</b>
                   </p>
                 )}
                 <div className="scd-actions">
-                  <ScdButton href="/scd/volunteers" variant="ink">See the volunteer teams</ScdButton>
+                  {volunteerWindow.accepting ? (
+                    <ScdButton href="/scd/volunteers/apply" variant="ink">Apply to volunteer</ScdButton>
+                  ) : null}
+                  <ScdButton href="/scd/volunteers" variant={volunteerWindow.accepting ? 'line' : 'ink'}>See the volunteer teams</ScdButton>
                 </div>
               </div>
               <div className="scd-panel-symbols" aria-hidden="true">

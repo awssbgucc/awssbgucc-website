@@ -147,7 +147,7 @@ export default async function ScdSponsorPage() {
                   <p className="type-label">Packages</p>
                   <h2 id="packages-title" className="scd-h2">Pick your <em>level.</em></h2>
                 </div>
-                <p>Each tier includes everything below it. Prices are in Ghana cedis (GH₵). Need a custom package? Reach out and we’ll work something out.</p>
+                <p>Each tier includes everything below it. Prices are in Ghana cedis (GH₵), and places are limited. Speaking slots share expertise, not product promotion. Need a custom package? Reach out and we’ll work something out.</p>
               </div>
               <ol className="scd-packages" data-reveal="steps">
                 {SCD_PACKAGES.map((pack, index) => (
@@ -155,8 +155,10 @@ export default async function ScdSponsorPage() {
                     <div className="scd-package-head">
                       <h3>{pack.name}</h3>
                       <p className="scd-package-price">{formatCedis(pack.price)}</p>
+                      <p className="scd-package-places">{pack.places}</p>
                     </div>
                     <p className="scd-package-summary">{pack.summary}</p>
+                    <p className="scd-package-credit">Credited as <b>“{pack.credit}”</b></p>
                     {pack.includes && <p className="type-label scd-package-includes">Everything in {pack.includes}, plus</p>}
                     <ul>
                       {pack.benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}
@@ -171,7 +173,7 @@ export default async function ScdSponsorPage() {
             <Container>
               <div className="scd-panel scd-panel-pink scd-split">
                 <div>
-                  <p className="type-label">On its own or on top of a package</p>
+                  <p className="type-label">On its own or on top of a package, {SCD_HACKATHON_PARTNER.places}</p>
                   <h2 id="hack-partner-title" className="scd-h2">{SCD_HACKATHON_PARTNER.name}, <em>{formatCedis(SCD_HACKATHON_PARTNER.price)}.</em></h2>
                   <p className="scd-copy">{SCD_HACKATHON_PARTNER.summary}</p>
                 </div>

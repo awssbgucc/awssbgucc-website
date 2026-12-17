@@ -25,9 +25,19 @@ const LEVELS = ['Level 100', 'Level 200', 'Level 300', 'Level 400', 'Postgraduat
 
 /**
  * The volunteer teams, each with its own way to apply, and the form for the team picked. `tones` gives the cards kit
- * colours in turn on the AWS Student Community Day page (scd.css); the group's team page leaves it out.
+ * colours in turn on the AWS Student Community Day page (scd.css); the group's team page leaves it out. `apply` sends
+ * people to a separate application instead of the form here (a link per team, with ?team=slug), or, when false,
+ * hides applying. It is plain data, as this is a client component and a server page cannot hand it a function.
  */
-export function VolunteerTeamsSection({ teams, tones }: { teams: VolunteerTeamItem[]; tones?: readonly string[] }) {
+export function VolunteerTeamsSection({
+  teams,
+  tones,
+  apply,
+}: {
+  teams: VolunteerTeamItem[];
+  tones?: readonly string[];
+  apply?: { href: string } | false;
+}) {
   const openTeams = teams.filter((team) => team.open);
   const [selectedSlug, setSelectedSlug] = useState<string>('');
   const [name, setName] = useState('');
@@ -123,14 +133,22 @@ export function VolunteerTeamsSection({ teams, tones }: { teams: VolunteerTeamIt
                     </>
                   ) : team.leadRole ? `Under ${team.leadRole}` : 'Student volunteer unit'}
                 </span>
-                <span className={`volunteer-status-pill ${team.open ? 'is-open' : 'is-closed'}`}>
-                  {team.open ? 'Open' : 'Closed'}
-                </span>
+                {apply !== false && (
+                  <span className={`volunteer-status-pill ${team.open ? 'is-open' : 'is-closed'}`}>
+                    {team.open ? 'Open' : 'Closed'}
+                  </span>
+                )}
               </div>
               <h3>{team.name}</h3>
               <p className="volunteer-team-summary">{team.summary}</p>
+              {apply === false ? null : (
               <div className="volunteer-team-foot">
-                {team.open ? (
+                {team.open && apply ? (
+                  <a href={`${apply.href}?team=${encodeURIComponent(team.slug)}`} className="cta cta-green">
+                    <span>Apply to join</span>
+                    <ArrowRight size={16} aria-hidden />
+                  </a>
+                ) : team.open ? (
                   <button
                     type="button"
                     onClick={() => openFormFor(team.slug)}
@@ -143,6 +161,7 @@ export function VolunteerTeamsSection({ teams, tones }: { teams: VolunteerTeamIt
                   <p className="text-xs font-display text-text-muted">Not accepting applications right now</p>
                 )}
               </div>
+              )}
             </article>
           );
         })}

@@ -7,9 +7,10 @@ import { db } from '@/lib/db';
 import { deleteUnused, imageError } from '@/lib/uploads/s3';
 import { scdFaqSchema, scdSessionSchema, scdSpeakerSchema } from '@/lib/validation/platform';
 
+// Cached pages are tagged by their file path, route group included, so '/scd' alone would miss them.
 const refresh = () => {
   revalidatePath('/admin/scd');
-  revalidatePath('/scd', 'layout');
+  revalidatePath('/(site)/scd', 'layout');
 };
 
 const done = () => {

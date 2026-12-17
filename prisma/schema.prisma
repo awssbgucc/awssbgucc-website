@@ -203,31 +203,36 @@ model Post {
 }
 
 model SiteSettings {
-  id                 Int       @id @default(1) // single row
-  email              String
-  meetupUrl          String
-  whatsappUrl        String?
-  builderCenterUrl   String
-  linkedinUrl        String?
-  instagramUrl       String?
-  xUrl               String?
-  membersCount       Int?
-  departmentsCount   Int?
-  announcementText   String?
-  announcementUrl    String?
-  announcementActive Boolean   @default(false)
-  scdPageEnabled     Boolean   @default(false)
-  uccCrestApproved   Boolean   @default(false) // switch on only after UCC gives written approval
+  id                   Int       @id @default(1) // single row
+  email                String
+  meetupUrl            String
+  whatsappUrl          String?
+  builderCenterUrl     String
+  linkedinUrl          String?
+  instagramUrl         String?
+  xUrl                 String?
+  membersCount         Int?
+  departmentsCount     Int?
+  announcementText     String?
+  announcementUrl      String?
+  announcementActive   Boolean   @default(false)
+  scdPageEnabled       Boolean   @default(false)
+  uccCrestApproved     Boolean   @default(false) // switch on only after UCC gives written approval
   // Comma-separated email domains allowed to create a member account. Empty means any verified Google account.
-  memberEmailDomains String?
-  scdDate            DateTime?
-  scdVenue           String?
-  scdMapUrl          String?
-  scdRegisterUrl     String?
+  memberEmailDomains   String?
+  scdDate              DateTime?
+  scdVenue             String?
+  scdMapUrl            String?
+  scdRegisterUrl       String?
   // The Community Day theme. Empty until the team unveils it: the repository is public, so the theme lives only here.
-  scdTheme           String?
-  updatedBy          String?
-  updatedAt          DateTime  @updatedAt
+  scdTheme             String?
+  // The Community Day volunteer application form (/scd/volunteers/apply) takes answers only while this is on and
+  // the deadline has not passed. Organisers can test it while it is off.
+  scdVolunteerFormOpen Boolean   @default(false)
+  // When the form stops taking answers, in UTC. Empty means the date in src/lib/content/scd.ts.
+  scdVolunteerClosesAt DateTime?
+  updatedBy            String?
+  updatedAt            DateTime  @updatedAt
 }
 
 // Better Auth tables. Who may sign in is decided by AdminUser, in src/lib/auth.ts.
@@ -874,19 +879,22 @@ enum VolunteerStatus {
 }
 
 model VolunteerTeam {
-  id           String                 @id @default(cuid())
-  slug         String                 @unique
-  name         String
-  leadRole     String?
-  summary      String
-  scope        VolunteerScope         @default(GROUP)
+  id               String                    @id @default(cuid())
+  slug             String                    @unique
+  name             String
+  leadRole         String?
+  summary          String
+  scope            VolunteerScope            @default(GROUP)
   // How many volunteers the team needs, when known.
-  headcount    Int?
-  open         Boolean                @default(true)
-  order        Int                    @default(0)
-  updatedBy    String?
-  updatedAt    DateTime               @updatedAt
-  applications VolunteerApplication[]
+  headcount        Int?
+  open             Boolean                   @default(true)
+  order            Int                       @default(0)
+  updatedBy        String?
+  updatedAt        DateTime                  @updatedAt
+  applications     VolunteerApplication[]
+  scdFirstChoices  ScdVolunteerApplication[] @relation("ScdFirstChoice")
+  scdSecondChoices ScdVolunteerApplication[] @relation("ScdSecondChoice")
+  scdAssigned      ScdVolunteerApplication[] @relation("ScdAssignedTeam")
 }
 
 model VolunteerApplication {
@@ -905,4 +913,78 @@ model VolunteerApplication {
 
   @@index([teamId, createdAt])
   @@index([status])
+}
+
+enum ScdApplicationStatus {
+  NEW
+  SELECTED
+  WAITLISTED
+  UNSUCCESSFUL
+}
+
+// What the applicant said about the group's Meetup: already a member, joined while applying, or not yet.
+enum MeetupMembership {
+  MEMBER
+  JOINED
+  NOT_YET
+}
+
+// Set by organisers after checking Meetup. Never set from the applicant's own answer.
+enum MeetupVerification {
+  PENDING
+  VERIFIED
+  NOT_VERIFIED
+}
+
+// One AWS Student Community Day volunteer application from the step-by-step form. One per email address.
+// Applicants never see these rows again; only organisers do, in the dashboard.
+model ScdVolunteerApplication {
+  id                 String               @id @default(cuid())
+  // Made in the browser for each attempt, so a repeated click or a retry after a lost response saves once.
+  submissionKey      String               @unique
+  fullName           String
+  email              String               @unique
+  whatsapp           String
+  programme          String
+  level              String
+  residence          String?
+  linkedinUrl        String
+  otherSocial        String?
+  meetup             MeetupMembership
+  meetupSameName     Boolean?
+  meetupName         String?
+  meetupVerification MeetupVerification   @default(PENDING)
+  volunteeredBefore  Boolean
+  volunteerDetail    String?
+  inClub             Boolean
+  clubName           String?
+  skills             String[]
+  communityJoined    String[]
+  firstChoiceId      String
+  firstChoice        VolunteerTeam        @relation("ScdFirstChoice", fields: [firstChoiceId], references: [id], onDelete: Restrict)
+  secondChoiceId     String
+  secondChoice       VolunteerTeam        @relation("ScdSecondChoice", fields: [secondChoiceId], references: [id], onDelete: Restrict)
+  motivation         String
+  wantsLead          Boolean
+  leadExperience     String?
+  portfolio          String[]
+  techAreas          String[]
+  agreedConduct      Boolean
+  agreedPrivacy      Boolean
+  mediaConsent       Boolean
+  heardFrom          String?
+  status             ScdApplicationStatus @default(NEW)
+  assignedTeamId     String?
+  assignedTeam       VolunteerTeam?       @relation("ScdAssignedTeam", fields: [assignedTeamId], references: [id], onDelete: SetNull)
+  // Organisers only. Never shown to the applicant.
+  notes              String?
+  reviewedBy         String?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  @@index([createdAt])
+  @@index([status])
+  @@index([firstChoiceId])
+  @@index([secondChoiceId])
+  @@index([meetup])
 }
