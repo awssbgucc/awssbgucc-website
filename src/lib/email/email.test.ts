@@ -139,6 +139,7 @@ describe('email content', () => {
     expect(html).toContain('href="https://awssbgucc.com"');
     expect(html).not.toContain('javascript:');
     expect(html).not.toContain('<script>');
+    expect(markdownToEmailHtml('`<b>x</b> & y`')).toContain('&lt;b&gt;x&lt;/b&gt; &amp; y');
     const campaign = campaignEmail({ email: 'a@b.co', subscriberName: 'Esi Owusu', subject: 'December', body: 'Hello', unsubscribeUrl: 'https://x/u?t=1' });
     expect(campaign.headers?.['List-Unsubscribe']).toBe('<https://x/u?t=1>');
     expect(campaign.text).toContain('Hi Esi,');

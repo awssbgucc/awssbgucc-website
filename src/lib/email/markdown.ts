@@ -36,7 +36,7 @@ export function markdownToEmailHtml(markdown: string, identity: EmailIdentity = 
         return `<pre style="margin:0 0 16px;padding:14px 16px;background:${look.panel};font-family:${MONO};font-size:13px;line-height:1.55;color:${look.strong};white-space:pre-wrap;">${escapeHtml(code)}</pre>`;
       },
       codespan({ text: code }: Tokens.Codespan) {
-        return `<code style="padding:1px 5px;background:${look.panel};font-family:${MONO};font-size:13px;">${code}</code>`;
+        return `<code style="padding:1px 5px;background:${look.panel};font-family:${MONO};font-size:13px;">${escapeHtml(code)}</code>`;
       },
       hr() {
         return `<hr style="border:0;border-top:1px solid ${look.rule};margin:24px 0;" />`;
