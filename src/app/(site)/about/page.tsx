@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react';
 import { Container } from '@/components/ui/Container';
 import { Cta } from '@/components/site/Cta';
 import { FaqList } from '@/components/site/FaqList';
+import { MissionVision } from '@/components/site/home/MissionVision';
 import { PageIntro } from '@/components/site/PageIntro';
 import { PhotoWall, type WallPhoto } from '@/components/site/PhotoWall';
 import { Link } from '@/components/site/motion/TransitionLink';
@@ -134,7 +135,14 @@ export default async function AboutPage() {
         </Container>
       </section>
 
-      <section className="band band-alt" aria-labelledby="how-title">
+      {/* The full mission and vision; the home page carries one line of it and links here (18 Dec 2026). */}
+      <section className="band band-alt" id="mission" aria-labelledby="mission-title">
+        <Container>
+          <MissionVision titleId="mission-title" />
+        </Container>
+      </section>
+
+      <section className="band" aria-labelledby="how-title">
         <Container>
           <SectionHead label="What we run" title="How we learn and build" id="how-title" action={<Cta href="/events" variant="arrow">All events</Cta>} />
           <ol className="how-steps" data-reveal="steps">

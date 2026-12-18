@@ -10,7 +10,7 @@ import { Cta } from './Cta';
 import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
 import { NavLinks } from './NavLinks';
-import { navLinks } from './nav-links';
+import { navItems, navLinks } from './nav-links';
 
 // One header everywhere. On the Community Day pages (/scd) it carries the event's mark after the group's pixel mark, the
 // event's menu and its one call to action, in the event's identity (scd.css); the pixel mark still leads home.
@@ -30,7 +30,7 @@ export async function Nav() {
         <ByRoute
           prefix="/scd"
           match={event ? <nav aria-label="AWS Student Community Day" className="hidden xl:block"><ScdNavLinks items={SCD_NAV} /></nav> : undefined}
-          other={<nav aria-label="Main" className="hidden xl:block"><NavLinks links={links} /></nav>}
+          other={<nav aria-label="Main" className="hidden xl:block"><NavLinks links={navItems(scdPageEnabled)} /></nav>}
         />
         <div className="header-actions hidden shrink-0 items-center gap-5 xl:flex">
           <ByRoute

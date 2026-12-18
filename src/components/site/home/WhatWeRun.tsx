@@ -12,20 +12,20 @@ const SESSION_STEPS = [
   { step: 'Review quizzes', text: 'A Kahoot quiz on recent topics, with AWS swag for top scorers.' },
 ];
 
-type Format = { title: string; text: string; href: string; tone: 'blue' | 'green' | 'pink' };
+type Format = { title: string; short: string; href: string; tone: 'blue' | 'green' | 'pink' };
 
 /** Programmes, not single events: the bootcamp first, then the other formats, each linking to where it lives. */
 export function WhatWeRun({ titleId, recapSlug, scdEnabled }: { titleId: string; recapSlug?: string; scdEnabled: boolean }) {
   const formats: Format[] = [
     {
       title: 'Online talks',
-      text: 'Evening sessions on Google Meet with engineers and cloud practitioners covering careers, DevOps and real-world systems.',
+      short: 'Evenings on Google Meet with engineers and cloud practitioners.',
       href: '/events',
       tone: 'blue',
     },
     {
       title: 'Hands-on build sessions',
-      text: 'In-person labs on campus where students deploy real projects on AWS and debug issues side by side with facilitators.',
+      short: 'Labs on campus where students deploy real projects on AWS.',
       href: '/events',
       tone: 'green',
     },
@@ -33,7 +33,7 @@ export function WhatWeRun({ titleId, recapSlug, scdEnabled }: { titleId: string;
       ? [
           {
             title: 'AWS Student Community Day',
-            text: 'Our biggest day of the year: talks, workshops and the wider Ghana cloud community in one room.',
+            short: 'Our biggest day of the year, with talks and a hackathon final.',
             href: '/scd',
             tone: 'pink',
           } satisfies Format,
@@ -43,46 +43,35 @@ export function WhatWeRun({ titleId, recapSlug, scdEnabled }: { titleId: string;
 
   return (
     <>
-      <SectionHead label="What we run" title="Programmes and sessions" id={titleId} action={<Cta href="/events" variant="arrow">All events</Cta>}>
-        Training bootcamps, hands-on build sessions on campus and talks with people in the industry. Every session is free.
-      </SectionHead>
+      <SectionHead label="What we run" title="Programmes and sessions" id={titleId} action={<Cta href="/events" variant="arrow">All events</Cta>} />
 
-      <article className="programme-feature" aria-labelledby="bootcamp-home-title">
-        <div className="programme-feature-flyer">
-          <figure className="programme-flyer">
-            <div className="flyer-frame" data-reveal="mask">
-              <Image
-                src="/media/events/zero-to-cloud.webp"
-                alt="Flyer for Zero to Cloud Practitioner, a 12-week bootcamp starting Sat 17 Oct 2026"
-                fill
-                sizes="(min-width: 1024px) 520px, 100vw"
-              />
-            </div>
-            <figcaption>Bootcamp flyer</figcaption>
-          </figure>
-          <dl className="fact-grid fact-grid-tight">
-            <div><dt>When</dt><dd>Saturdays, 4:30 to 6:00 PM</dd></div>
-            <div><dt>Where</dt><dd>LT5, University of Cape Coast</dd></div>
-            <div className="col-span-full"><dt>Length</dt><dd>12 weeks, from Sat 17 Oct 2026</dd></div>
-          </dl>
-        </div>
-        <div className="programme-feature-body" data-reveal="rise">
-          <p className="type-label text-lavender">
+      <article className="programme-hero" aria-labelledby="bootcamp-home-title">
+        <figure className="programme-hero-flyer flyer-frame" data-reveal="mask">
+          <Image
+            src="/media/events/zero-to-cloud.webp"
+            alt="Flyer for Zero to Cloud Practitioner, a 12-week bootcamp starting Sat 17 Oct 2026"
+            fill
+            sizes="(min-width: 1024px) 560px, 100vw"
+          />
+        </figure>
+        <div className="programme-hero-body">
+          <p className="type-label text-lavender flex items-center gap-2">
             <span className="swatch swatch-purple" aria-hidden="true" />
             Bootcamp, with CITSA
           </p>
           <h3 id="bootcamp-home-title">Zero to Cloud Practitioner</h3>
-          <p>
-            A 12-week programme with the Computer Science and Information Technology Student Association (CITSA) that prepares students for the
-            AWS Certified Cloud Practitioner exam (CLF-C02), with practical work on AWS in every session.
-          </p>
-          <p className="type-label text-text-muted programme-steps-label">At every session</p>
-          <ol className="programme-steps">
+          <p className="programme-hero-lede">A 12-week programme for the AWS Certified Cloud Practitioner exam, with practical work on AWS in every session.</p>
+          <dl className="programme-facts">
+            <div className="tone-top-purple"><dt className="sr-only">When</dt><dd><strong>Saturdays</strong><span>4:30 to 6:00 PM</span></dd></div>
+            <div className="tone-top-green"><dt className="sr-only">Where</dt><dd><strong>LT5</strong><span>University of Cape Coast</span></dd></div>
+            <div className="tone-top-blue"><dt className="sr-only">Length</dt><dd><strong>12 weeks</strong><span>from Sat 17 Oct 2026</span></dd></div>
+          </dl>
+          <p className="type-label text-text-muted programme-flow-label">At every session</p>
+          <ol className="programme-flow">
             {SESSION_STEPS.map((s, index) => (
-              <li key={s.step}>
+              <li key={s.step} title={s.text}>
                 <span className="type-label">{String(index + 1).padStart(2, '0')}</span>
                 <strong>{s.step}</strong>
-                <span>{s.text}</span>
               </li>
             ))}
           </ol>
@@ -93,13 +82,13 @@ export function WhatWeRun({ titleId, recapSlug, scdEnabled }: { titleId: string;
         </div>
       </article>
 
-      <ul className="format-grid" data-reveal="steps" style={{ '--cols': formats.length } as CSSProperties}>
+      <ul className="format-row" data-reveal="steps">
         {formats.map((format, index) => (
-          <li key={format.title} className={`format-card pillar-tone-${format.tone}`} style={{ '--i': index } as CSSProperties}>
+          <li key={format.title} className={`format-row-item pillar-tone-${format.tone}`} style={{ '--i': index } as CSSProperties}>
             <h3>
               <Link href={format.href} className="stretched">{format.title}</Link>
             </h3>
-            <p>{format.text}</p>
+            <p>{format.short}</p>
           </li>
         ))}
       </ul>

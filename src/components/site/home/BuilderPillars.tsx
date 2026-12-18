@@ -14,39 +14,40 @@ const PILLARS: Pillar[] = [
     tone: 'purple',
     icon: 'wrench',
     title: 'Build real things',
-    text: 'Work hands-on with AWS cloud, software and AI tools through campus labs, challenges and collaborative projects that go beyond classroom lectures.',
+    text: 'Labs, challenges and projects in cloud, software and AI.',
   },
   {
     num: '02',
     tone: 'green',
     icon: 'ladder',
     title: 'Stand out before you graduate',
-    text: 'Prepare for AWS certifications through structured tracks like our Saturday bootcamp with CITSA, and build a portfolio of projects you actually shipped.',
+    text: 'Certification tracks and a portfolio of projects you shipped.',
   },
   {
     num: '03',
     tone: 'blue',
     icon: 'speaker',
     title: 'Learn from people in the field',
-    text: 'Join online and campus talks with practicing engineers, cloud practitioners and mentors covering real-world architecture and tech careers.',
+    text: 'Talks with engineers and mentors, online and on campus.',
   },
   {
     num: '04',
     tone: 'pink',
     icon: 'teams',
     title: 'Connect campus to global',
-    text: 'Build alongside peers at UCC and connect to the wider AWS Builder Center community, with free access to AWS Skill Builder and community events.',
+    text: 'The AWS Builder Center community and free Skill Builder access.',
   },
 ];
 
+/** Four solid tiles in the kit's colours (18 Dec 2026): number, glyph, a bold title and one line each. */
 export function BuilderPillars() {
   return (
-    <ol className="pillars-grid">
+    <ol className="pillar-tiles">
       {PILLARS.map((pillar) => (
-        <li key={pillar.num} className={`pillar-card pillar-tone-${pillar.tone}`}>
-          <div className="pillar-head">
-            <SbgIcon name={pillar.icon} tone={pillar.tone} size={28} />
-            <span className="type-label text-text-muted">{pillar.num}</span>
+        <li key={pillar.num} className={`pillar-tile block-${pillar.tone}`}>
+          <div className="pillar-tile-head">
+            <span className="pillar-tile-num">{pillar.num}</span>
+            <SbgIcon name={pillar.icon} tone={pillar.tone} size={30} />
           </div>
           <h3>{pillar.title}</h3>
           <p>{pillar.text}</p>

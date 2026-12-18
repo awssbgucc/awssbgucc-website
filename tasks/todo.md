@@ -1325,3 +1325,20 @@ Fix CI (17 Dec 2026, Joel): every job on main had failed for weeks.
 - [x] Zod's eval check: z.config({ jitless: true }) in src/instrumentation-client.ts, so the browser reports no violation on pages that load a form's schema
 - [x] Stale end-to-end tests: the photo viewer counts the /about photos (15, not 6), the homepage test checks the bootcamp's four session steps, and the home photo strip test is gone with the strip (src/components/site/home/PhotoReel.tsx is no longer used anywhere)
 - [x] After the first push the database job passed, race tests included. The policy test then timed out in CI on /about (24 page loads in two minutes; the CI report showed the page, not the request), and its nonce check failed one run in three: it read the live page, where Next adds its error chunk without a nonce, which 'strict-dynamic' allows. Now each page gets 10 seconds to settle and any request still open is printed, the test has five minutes, and the nonce check reads the HTML the server sends. 15 runs in a row pass locally
+
+
+## Home page section variety and Community menu (18 Dec 2026)
+
+Joel approved the direction from the mockup (review/mockups/home-direction.html). Spec: docs/superpowers/specs/2026-12-18-home-section-variety-design.md.
+
+- [x] Nav data: nav-links.ts describes links and the Community group (Projects, Team, Writing, Resources with tone and line); flatNavLinks() keeps the mobile menu's order; unit test for both
+- [x] NavLinks renders the group as a disclosure: click and hover open, Escape, outside click, focus out and route change close; marker on Community when a child page is current
+- [x] Who we are: HomeStatement replaces MissionVision on home; MissionVision moves to /about with id="mission"
+- [x] What you build here: BuilderPillars as four solid colour tiles with stepped hover
+- [x] Photo strip: HomePhotoStrip with twelve From Code to Cloud photos, CSS loop, paused on hover and focus, still under reduced motion
+- [x] Programmes: flyer, name, one sentence, three fact cells, steps as one line, formats as a compact row
+- [x] Events: NextUp block with HomeCountdown (square tiles), for the earlier of the next event and Community Day while its page is on; nextUp() in lib with tests
+- [x] University: facts as solid colour tiles; second paragraph removed
+- [x] Builder Portal: example record with participation grid, XP and achievements; cells light in view, all lit under reduced motion
+- [x] e2e: update home and nav specs; add Community menu and countdown checks
+- [x] Checks: typecheck, lint, unit tests, check:copy; production build at 375, 1280 and 1150 by 530, both themes; read the server log

@@ -1,14 +1,15 @@
 import type { CSSProperties } from 'react';
 import { Container } from '@/components/ui/Container';
 import { Cta } from '@/components/site/Cta';
-import { FeatureEvent } from '@/components/site/FeatureEvent';
 import { NewsletterBand } from '@/components/site/NewsletterBand';
 import { FaqList } from '@/components/site/FaqList';
 import { BuilderPillars } from '@/components/site/home/BuilderPillars';
 import { Closing } from '@/components/site/home/Closing';
 import { GlyphTicker } from '@/components/site/home/GlyphTicker';
 import { HeroMosaic } from '@/components/site/home/HeroMosaic';
-import { MissionVision } from '@/components/site/home/MissionVision';
+import { HomePhotoStrip } from '@/components/site/home/HomePhotoStrip';
+import { HomeStatement } from '@/components/site/home/HomeStatement';
+import { NextUpBlock } from '@/components/site/home/NextUpBlock';
 import { OurUniversity } from '@/components/site/home/OurUniversity';
 import { PortalIntro } from '@/components/site/home/PortalIntro';
 import { RecentEvents } from '@/components/site/home/RecentEvents';
@@ -20,7 +21,9 @@ import { SectionHead } from '@/components/site/SectionHead';
 import { TeamCard } from '@/components/site/TeamCard';
 import { PUBLIC_FAQS } from '@/lib/content/faqs';
 import { getEvents, getPartners, getPosts, getProjects, getSiteSettings, getTeam } from '@/lib/content/queries';
+import { nextUp } from '@/lib/content/next-up';
 import { estimateReadingTime, postCategory } from '@/lib/content/reading';
+import { scdEvent } from '@/lib/content/scd';
 import { pastEvents, projectCredit, upcomingEvents } from '@/lib/content/selectors';
 import { formatDate } from '@/lib/format';
 
@@ -55,7 +58,10 @@ export default async function HomePage() {
     getPartners(),
   ]);
   const now = new Date();
-  const next = upcomingEvents(events, now)[0];
+  const upcoming = upcomingEvents(events, now);
+  const next = upcoming[0];
+  const day = scdEvent(s);
+  const coming = nextUp(upcoming, { enabled: s.scdPageEnabled, startsAt: day.startsAt, endsAt: day.endsAt, venue: day.venue }, now);
   const past = pastEvents(events, now);
   const recent = past.slice(0, 3);
   const sitePosts = posts.filter((p) => !p.externalUrl);
@@ -67,8 +73,8 @@ export default async function HomePage() {
 
   // Bands alternate in the order they render, so adjacent sections always contrast, whichever ones are present.
   const order = [
+    'statement',
     'pillars',
-    'mission',
     'run',
     events.length > 0 && 'events',
     latestPosts.length > 0 && 'blog',
@@ -87,6 +93,12 @@ export default async function HomePage() {
       <HeroMosaic meetupUrl={s.meetupUrl} whatsappUrl={s.whatsappUrl} next={next} latest={past[0]} now={now} />
       <GlyphTicker />
 
+      <section className={band('statement')} aria-labelledby="statement-title">
+        <Container>
+          <HomeStatement titleId="statement-title" />
+        </Container>
+      </section>
+
       <section className={band('pillars')} aria-labelledby="pillars-title">
         <Container>
           <SectionHead
@@ -94,18 +106,12 @@ export default async function HomePage() {
             title="What you build here"
             id="pillars-title"
             action={<Cta href="/about" variant="arrow">About the group</Cta>}
-          >
-            Formerly AWS Cloud Clubs, Student Builder Groups bring students together to learn by building across cloud, software and AI.
-          </SectionHead>
+          />
           <BuilderPillars />
         </Container>
       </section>
 
-      <section className={band('mission')} aria-labelledby="mission-title">
-        <Container>
-          <MissionVision titleId="mission-title" />
-        </Container>
-      </section>
+      <HomePhotoStrip caption="From Code to Cloud, Sat 14 Nov 2026" href="/events/from-code-to-cloud" />
 
       <section className={band('run')} aria-labelledby="run-title">
         <Container>
@@ -122,11 +128,7 @@ export default async function HomePage() {
               id="events-title"
               action={<Cta href="/events" variant="arrow">All events</Cta>}
             />
-            {next && (
-              <div className={recent.length > 0 ? 'mb-8' : undefined}>
-                <FeatureEvent event={next} now={now} headingLevel={3} />
-              </div>
-            )}
+            {coming && <NextUpBlock next={coming} now={now} meetupUrl={s.meetupUrl} />}
             <RecentEvents events={recent} recaps={recaps} />
           </Container>
         </section>
