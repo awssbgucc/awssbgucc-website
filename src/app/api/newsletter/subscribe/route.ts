@@ -1,7 +1,8 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { recordServerAnalyticsEvent } from '@/lib/analytics';
 import { getSiteSettings } from '@/lib/content/queries';
-import { buildWelcomeEmail, isResendConfigured, sendNewsletterEmail } from '@/lib/email/newsletter';
+import { newsletterWelcome } from '@/lib/email/messages';
+import { isEmailConfigured, sendEmail } from '@/lib/email/send';
 import { clientIp, readBodyUpTo } from '@/lib/http';
 import { errorMessage, logError } from '@/lib/log';
 import { db } from '@/lib/db';
@@ -83,22 +84,18 @@ export async function POST(request: Request) {
         data: { email, name, source, status: 'SUBSCRIBED' },
       });
 
-  if (isResendConfigured()) {
-    try {
-      const settings = await getSiteSettings().catch(() => null);
-      const origin = request.headers.get('origin')?.startsWith('http') ? request.headers.get('origin')! : SITE_URL;
-      const unsubscribeUrl = `${origin}/newsletter/unsubscribe?token=${encodeURIComponent(subscriber.unsubscribeToken)}`;
-      const emailPayload = buildWelcomeEmail({
-        email: subscriber.email,
-        name: subscriber.name,
-        unsubscribeUrl,
-        siteUrl: origin,
-        replyTo: settings?.email,
-      });
-      await sendNewsletterEmail(emailPayload);
-    } catch (error) {
-      logError('newsletter_welcome_failed', { message: errorMessage(error) });
-    }
+  if (isEmailConfigured()) {
+    const origin = request.headers.get('origin')?.startsWith('http') ? request.headers.get('origin')! : SITE_URL;
+    const unsubscribeUrl = `${origin}/newsletter/unsubscribe?token=${encodeURIComponent(subscriber.unsubscribeToken)}`;
+    after(async () => {
+      try {
+        const settings = await getSiteSettings().catch(() => null);
+        const result = await sendEmail(newsletterWelcome({ email: subscriber.email, name: subscriber.name, unsubscribeUrl, replyTo: settings?.email }));
+        if (!result.ok) logError('newsletter_welcome_failed', { status: result.status, detail: result.detail });
+      } catch (error) {
+        logError('newsletter_welcome_failed', { message: errorMessage(error) });
+      }
+    });
   }
 
   await recordServerAnalyticsEvent({

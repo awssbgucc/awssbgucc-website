@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { gatePortal } from '@/lib/portal-gate';
 import '@/styles/portal.css';
 
 // Every portal page is personal, so none is indexed or cached.
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 
 export const dynamic = 'force-dynamic';
 
-export default function BuilderRootLayout({ children }: { children: ReactNode }) {
+export default async function BuilderRootLayout({ children }: { children: ReactNode }) {
+  await gatePortal();
   return children;
 }

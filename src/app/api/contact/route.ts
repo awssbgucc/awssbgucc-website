@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import { recordServerAnalyticsEvent } from '@/lib/analytics';
 import { getSiteSettings } from '@/lib/content/queries';
-import { sendContactEmail } from '@/lib/email/resend';
+import { contactNotice, contactReceipt } from '@/lib/email/messages';
+import { sendAfterResponse } from '@/lib/email/deliver';
+import { sendEmail } from '@/lib/email/send';
 import { errorMessage, logError } from '@/lib/log';
 import { withinLimit } from '@/lib/platform/records';
 import { contactSchema } from '@/lib/validation/contact';
@@ -80,8 +82,9 @@ export async function POST(request: Request) {
   const recipient = process.env.CONTACT_TO_EMAIL?.trim() || settings.email;
 
   try {
-    const result = await sendContactEmail(parsed.data, recipient);
+    const result = await sendEmail(contactNotice(parsed.data, recipient));
     if (result.ok) {
+      sendAfterResponse('contact_receipt', contactReceipt(parsed.data, recipient));
       await recordServerAnalyticsEvent({
         eventType: 'contact_submit',
         path: '/contact',

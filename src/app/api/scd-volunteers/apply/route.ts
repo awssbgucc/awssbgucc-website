@@ -3,9 +3,12 @@ import { isUniqueError } from '@/lib/admin/forms';
 import { recordServerAnalyticsEvent } from '@/lib/analytics';
 import { currentAdmin } from '@/lib/auth';
 import { getSiteSettings } from '@/lib/content/queries';
-import { scdVolunteerWindow } from '@/lib/content/scd';
+import { scdEvent, scdVolunteerWindow } from '@/lib/content/scd';
 import { UCC_PROGRAMMES } from '@/lib/content/ucc-programmes';
 import { db } from '@/lib/db';
+import { sendAfterResponse } from '@/lib/email/deliver';
+import { scdVolunteerNotice, scdVolunteerReceipt } from '@/lib/email/messages';
+import { formatDate } from '@/lib/format';
 import { errorMessage, logError } from '@/lib/log';
 import { withinLimit } from '@/lib/platform/records';
 import { SCD_COMMUNITY, scdApplicationRequestSchema, validateApplication, type ScdCommunityChannel } from '@/lib/validation/scd-volunteer';
@@ -105,9 +108,11 @@ export async function POST(request: Request) {
 
   const idOf = (slug: string) => teams.find((t) => t.slug === slug)?.id as string;
   const { firstChoice, secondChoice, ...rest } = data;
+  let created: { id: string };
   try {
-    await db.scdVolunteerApplication.create({
+    created = await db.scdVolunteerApplication.create({
       data: { ...rest, submissionKey, firstChoiceId: idOf(firstChoice), secondChoiceId: idOf(secondChoice) },
+      select: { id: true },
     });
   } catch (error) {
     if (isUniqueError(error)) {
@@ -122,6 +127,26 @@ export async function POST(request: Request) {
     logError('scd_volunteer_apply_error', { message: errorMessage(error) });
     return reply(500, { ok: false, message: 'We could not save your application just now. Your answers are still here: try again in a moment.' });
   }
+
+  const teamName = (slug: string) => teams.find((t) => t.slug === slug)?.name ?? 'Not recorded';
+  const application = {
+    id: created.id,
+    fullName: data.fullName,
+    email: data.email,
+    whatsapp: data.whatsapp,
+    programme: data.programme,
+    level: data.level,
+    firstChoice: teamName(firstChoice),
+    secondChoice: teamName(secondChoice),
+    wantsLead: data.wantsLead,
+    motivation: data.motivation,
+  };
+  const inbox = process.env.CONTACT_TO_EMAIL?.trim() || settings.email;
+  sendAfterResponse(
+    'scd_volunteer',
+    scdVolunteerReceipt(application, { when: formatDate(scdEvent(settings).startsAt) }, inbox),
+    scdVolunteerNotice(application, inbox),
+  );
 
   await recordServerAnalyticsEvent({ eventType: 'volunteer_apply', path: '/scd/volunteers/apply', label: 'scd', request }).catch(() => undefined);
   return reply(201, { ok: true, meetup: data.meetup });

@@ -23,7 +23,7 @@ export function CampaignForm({ campaign }: { campaign?: NewsletterCampaign }) {
         label="Body"
         rows={14}
         defaultValue={campaign?.body}
-        help="Supports Markdown headings (#, ##), lists (- item), bold (**text**) and HTTPS links."
+        help="Format with the toolbar. Send a test to your inbox to see it as subscribers will."
       />
     </AdminForm>
   );

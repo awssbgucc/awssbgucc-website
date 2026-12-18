@@ -1381,3 +1381,13 @@ Joel sent the light version of the deck and asked for the tiers and packages to 
 - [x] Place counts removed: no badge on the package cards, no "1 place" on Hackathon Partner, and the intro no longer says places are limited. The speaking-slots line went too, as the deck dropped it
 - [x] Contact: the deck's second phone number, 059 189 4386, sits beside the first
 - [x] Checks: typecheck, lint, unit tests, check:copy; the sponsor page at 375 and 1280
+
+## Portal on hold, Community Day card, emails and the editor (18 Dec 2026, Joel)
+
+- [x] Commit and push the portal redesign to main (e79a949).
+- [x] Portal closed on the live site: /builder, /sign-in and /r/CODE send everyone but admins to /portal, a coming soon page with the newsletter form. `PORTAL_OPEN=true` opens it (src/lib/portal-gate.ts). Local dev and the production test run keep it open.
+- [x] Community Day card: six seconds after arriving on any public page, a dialog in the event's identity (ink panel, the event's mark and typeface, petal button, the kit's symbols) invites people to /scd. Bottom sheet on phones. "Not now" keeps it away for three days, a visit to the event pages for a month. Only while the event page is on and the day is ahead.
+- [x] Newsletter failure found: no `CONTACT_FROM_EMAIL`, so mail went from onboarding@resend.dev, which Resend only delivers to the account owner. awssbgucc.com is verified, so the sender is now hello@awssbgucc.com. Campaigns go through Resend's batch endpoint (100 per call) instead of five at a time, and the dashboard shows Resend's own reason when it refuses.
+- [x] Receipts and team notices: contact form, volunteer team applications and Community Day volunteer applications each send a receipt to the person and a notice to the team inbox, after the response. Newsletter welcome redesigned. Two email identities: the group's and Community Day's (src/lib/email/layout.ts). Newsletter sign-ups send no team notice; the subscriber list is in the dashboard.
+- [x] Rich text editor (Tiptap) in place of the Markdown box for posts, newsletters, events, challenges and project write-ups. It still saves Markdown, so pages and emails read old and new texts alike. A "Markdown" view shows the source.
+- [ ] Joel: if `CONTACT_FROM_EMAIL` is set in Amplify, change it to an awssbgucc.com address or delete it.

@@ -8,7 +8,7 @@ import { PageHeader, Panel, StatusPill } from '@/components/admin/ui';
 import { Markdown } from '@/components/site/Markdown';
 import { requireRole } from '@/lib/auth';
 import { db } from '@/lib/db';
-import { isResendConfigured } from '@/lib/email/newsletter';
+import { isEmailConfigured as isResendConfigured } from '@/lib/email/send';
 import { formatDate, formatTime } from '@/lib/format';
 import { deleteCampaign } from '../../actions';
 

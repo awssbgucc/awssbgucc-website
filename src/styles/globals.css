@@ -725,3 +725,34 @@ body {
 .projector-view {
   background: var(--projector-bg, transparent);
 }
+
+/* The rich text editor in the dashboard and portal forms (RichTextEditor) */
+.rich-editor-content blockquote {
+  border-left: 3px solid var(--color-border-strong);
+  padding-left: 1em;
+  color: var(--color-text-muted);
+}
+.rich-editor-content hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+.rich-editor-content code {
+  border-radius: var(--radius-sm);
+  background: var(--color-card-raised);
+  padding: 1px 4px;
+}
+.rich-editor-content a {
+  color: var(--color-text-strong);
+  cursor: text;
+}
+.rich-editor-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--color-text-faint);
+  pointer-events: none;
+}
+/* The field's own border shows focus, so the writing area needs no second ring. */
+.rich-editor-content:focus-visible {
+  outline: none;
+}

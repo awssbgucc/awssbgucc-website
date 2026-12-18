@@ -7,6 +7,7 @@ import { StampPass } from '@/components/builder/StampPass';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { ThemeSelector } from '@/components/ui/ThemeSelector';
 import { signInMessage } from '@/lib/auth-rules';
+import { gatePortal } from '@/lib/portal-gate';
 import { sessionUser } from '@/lib/member';
 import { stampSlots } from '@/lib/platform/portal';
 import { normaliseCode } from '@/lib/platform/rules';
@@ -24,6 +25,7 @@ function inviteCode(ref: string | undefined) {
 const EMPTY_SLOTS = stampSlots([], new Set(), new Date(0));
 
 export default async function MemberSignInPage({ searchParams }: Props) {
+  await gatePortal();
   const { error, ref } = await searchParams;
   const code = inviteCode(ref);
   const next = code ? `/builder/welcome?ref=${code}` : '/builder';

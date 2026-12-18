@@ -6,7 +6,8 @@ import { formValues, parseForm, type FormState } from '@/lib/admin/forms';
 import { requireRole } from '@/lib/auth';
 import { getSiteSettings } from '@/lib/content/queries';
 import { db } from '@/lib/db';
-import { buildCampaignEmail, isResendConfigured, sendNewsletterEmail } from '@/lib/email/newsletter';
+import { campaignEmail } from '@/lib/email/messages';
+import { isEmailConfigured, sendEmail, sendEmailBatch } from '@/lib/email/send';
 import { errorMessage, logError } from '@/lib/log';
 import { audit } from '@/lib/platform/records';
 import { SITE_URL } from '@/lib/site';
@@ -94,7 +95,7 @@ export async function deleteCampaign(id: string) {
 
 export async function sendTestCampaign(id: string): Promise<CampaignSendState> {
   const admin = await requireRole();
-  if (!isResendConfigured()) {
+  if (!isEmailConfigured()) {
     return { error: 'Resend is not configured yet. Add RESEND_API_KEY in your environment variables to send email.' };
   }
 
@@ -105,20 +106,20 @@ export async function sendTestCampaign(id: string): Promise<CampaignSendState> {
   if (!campaign) return { error: 'Campaign not found.' };
 
   try {
-    const payload = buildCampaignEmail({
-      email: admin.email,
-      subscriberName: admin.name ?? 'Team',
-      subject: `[Test] ${campaign.subject}`,
-      previewText: campaign.previewText,
-      body: campaign.body,
-      unsubscribeUrl: `${SITE_URL}/newsletter/unsubscribe`,
-      siteUrl: SITE_URL,
-      replyTo: settings?.email,
-    });
-    const result = await sendNewsletterEmail(payload);
+    const result = await sendEmail(
+      campaignEmail({
+        email: admin.email,
+        subscriberName: admin.name ?? null,
+        subject: `[Test] ${campaign.subject}`,
+        previewText: campaign.previewText,
+        body: campaign.body,
+        unsubscribeUrl: `${SITE_URL}/newsletter/unsubscribe`,
+        replyTo: settings?.email,
+      }),
+    );
     if (!result.ok) {
       logError('newsletter_test_send_failed', { status: result.status, detail: result.detail });
-      return { error: 'Resend could not deliver the test email. Check RESEND_API_KEY and CONTACT_FROM_EMAIL.' };
+      return { error: `Resend refused the test email${result.status ? ` (${result.status})` : ''}: ${resendReason(result.detail)}` };
     }
     return { ok: true, message: `Sent a test email to ${admin.email}.` };
   } catch (error) {
@@ -127,9 +128,20 @@ export async function sendTestCampaign(id: string): Promise<CampaignSendState> {
   }
 }
 
+/** Resend answers with JSON like {"message": "..."}; its message says what to fix, so the dashboard shows it. */
+function resendReason(detail?: string) {
+  try {
+    const message = (JSON.parse(detail ?? '') as { message?: string }).message;
+    if (message) return message;
+  } catch {
+    // Not JSON: fall through.
+  }
+  return detail?.trim() || 'no reason given';
+}
+
 export async function sendCampaign(id: string): Promise<CampaignSendState> {
   const admin = await requireRole();
-  if (!isResendConfigured()) {
+  if (!isEmailConfigured()) {
     return { error: 'Resend is not configured yet. Add RESEND_API_KEY in your environment variables before broadcasting.' };
   }
 
@@ -146,41 +158,22 @@ export async function sendCampaign(id: string): Promise<CampaignSendState> {
   if (campaign.status === 'SENT') return { error: 'This campaign has already been sent.' };
   if (subscribers.length === 0) return { error: 'There are no active subscribers yet.' };
 
-  let sent = 0;
-  let failed = 0;
-  const BATCH_SIZE = 5;
-
-  for (let i = 0; i < subscribers.length; i += BATCH_SIZE) {
-    const batch = subscribers.slice(i, i + BATCH_SIZE);
-    const results = await Promise.all(
-      batch.map(async (sub) => {
-        try {
-          const unsubscribeUrl = `${SITE_URL}/newsletter/unsubscribe?token=${encodeURIComponent(sub.unsubscribeToken)}`;
-          const payload = buildCampaignEmail({
-            email: sub.email,
-            subscriberName: sub.name,
-            subject: campaign.subject,
-            previewText: campaign.previewText,
-            body: campaign.body,
-            unsubscribeUrl,
-            siteUrl: SITE_URL,
-            replyTo: settings?.email,
-          });
-          return await sendNewsletterEmail(payload);
-        } catch (error) {
-          logError('newsletter_send_item_error', { message: errorMessage(error) });
-          return { ok: false as const, code: 'DELIVERY_FAILED' as const };
-        }
-      }),
-    );
-    for (const r of results) {
-      if (r.ok) sent += 1;
-      else failed += 1;
-    }
-  }
+  const messages = subscribers.map((sub) =>
+    campaignEmail({
+      email: sub.email,
+      subscriberName: sub.name,
+      subject: campaign.subject,
+      previewText: campaign.previewText,
+      body: campaign.body,
+      unsubscribeUrl: `${SITE_URL}/newsletter/unsubscribe?token=${encodeURIComponent(sub.unsubscribeToken)}`,
+      replyTo: settings?.email,
+    }),
+  );
+  const { sent, failed, errors } = await sendEmailBatch(messages);
+  if (errors.length > 0) logError('newsletter_send_failed', { failed, status: errors[0].status, detail: errors[0].detail });
 
   if (sent === 0) {
-    return { error: 'No emails could be delivered. Check your Resend API key and verified sender domain.' };
+    return { error: `No emails could be delivered. Resend said${errors[0]?.status ? ` (${errors[0].status})` : ''}: ${resendReason(errors[0]?.detail)}` };
   }
 
   await db.newsletterCampaign.update({

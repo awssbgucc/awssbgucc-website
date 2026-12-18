@@ -15,7 +15,7 @@ export default async function NewCampaignPage() {
           Back to campaigns
         </Link>
       </div>
-      <PageHeader title="Compose update" description="Write a Markdown update, test it on your inbox and send to active subscribers." />
+      <PageHeader title="Compose update" description="Write an update, test it on your inbox and send it to active subscribers." />
       <CampaignForm />
     </>
   );

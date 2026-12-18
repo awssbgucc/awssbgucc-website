@@ -20,7 +20,7 @@ import {
 } from '@/components/admin/ui';
 import { requireRole } from '@/lib/auth';
 import { db } from '@/lib/db';
-import { isResendConfigured } from '@/lib/email/newsletter';
+import { isEmailConfigured as isResendConfigured } from '@/lib/email/send';
 import { formatDate } from '@/lib/format';
 import { addSubscriber, deleteSubscriber, toggleSubscriberStatus } from './actions';
 

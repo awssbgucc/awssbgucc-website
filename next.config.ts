@@ -29,7 +29,8 @@ const PUBLIC_PAGES = '/:path((?!admin(?:/|$)|builder(?:/|$)|sign-in(?:/|$)).*)';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  env: { CSP_UPLOADS_ORIGIN, CSP_SCRIPT_HASHES },
+  // PORTAL_OPEN is read at build time too, so the portal gate (src/lib/portal-gate.ts) behaves the same everywhere.
+  env: { CSP_UPLOADS_ORIGIN, CSP_SCRIPT_HASHES, PORTAL_OPEN: process.env.PORTAL_OPEN ?? '' },
   headers: async () => [
     { source: '/:path*', headers: SECURITY_HEADERS },
     { source: PUBLIC_PAGES, headers: [{ key: 'Content-Security-Policy', value: contentSecurityPolicy({ uploadsOrigin: CSP_UPLOADS_ORIGIN, dev }) }] },

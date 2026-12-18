@@ -8,6 +8,7 @@ import { IntroCurtain } from './motion/IntroCurtain';
 import { RouteProgress } from './motion/RouteProgress';
 import { Nav } from './Nav';
 import { RevealObserver } from './RevealObserver';
+import { ScdPromo } from './scd/ScdPromo';
 
 export function SiteChrome({ children }: { children: ReactNode }) {
   return (
@@ -20,6 +21,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       <Footer />
       <RevealObserver />
       <AnalyticsTracker />
+      <ScdPromo />
     </div>
   );
 }

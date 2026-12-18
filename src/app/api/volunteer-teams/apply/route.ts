@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { recordServerAnalyticsEvent } from '@/lib/analytics';
+import { getSiteSettings } from '@/lib/content/queries';
 import { db } from '@/lib/db';
+import { sendAfterResponse } from '@/lib/email/deliver';
+import { volunteerTeamNotice, volunteerTeamReceipt } from '@/lib/email/messages';
 import { errorMessage, logError } from '@/lib/log';
 import { withinLimit } from '@/lib/platform/records';
 import { volunteerApplySchema } from '@/lib/validation/volunteer';
@@ -94,6 +97,12 @@ export async function POST(request: Request) {
         note: parsed.data.note,
       },
     });
+    const settings = await getSiteSettings().catch(() => null);
+    const inbox = process.env.CONTACT_TO_EMAIL?.trim() || settings?.email;
+    if (inbox) {
+      const application = { ...parsed.data, teamName: team.name };
+      sendAfterResponse('volunteer_team', volunteerTeamReceipt(application, inbox), volunteerTeamNotice(application, inbox));
+    }
     await recordServerAnalyticsEvent({
       eventType: 'volunteer_apply',
       path: '/team',

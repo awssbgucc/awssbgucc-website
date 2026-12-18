@@ -19,5 +19,7 @@ export default defineConfig({
     port: 3211,
     reuseExistingServer: false,
     timeout: 600_000,
+    // The live site keeps the portal closed (src/lib/portal-gate.ts); the journeys need it open.
+    env: { PORTAL_OPEN: 'true' },
   },
 });

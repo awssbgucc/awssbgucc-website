@@ -139,6 +139,7 @@ Not done yet, and each needs Joel:
 3. **Never run `pnpm db:fixtures` on Neon.** It refuses any database that is not on localhost.
 4. **Google OAuth.** Members sign in with the same Google client as admins. If the OAuth consent screen is in testing mode, only listed test users can sign in; publish the consent screen before opening the portal to members.
 5. **Data protection.** See the TODO(joel) in `src/app/(site)/privacy/page.tsx` before opening the portal.
+6. **Opening it (18 Dec 2026).** The live site shows a coming soon page at /portal in place of /builder, /sign-in and invite links; admins still get in, so the team can refine it on live data. Set `PORTAL_OPEN=true` in the Amplify environment and redeploy to open it to members (the value is read at build time).
 
 ### Local development database
 
@@ -194,3 +195,11 @@ Needs Joel before the pages go live:
 1. **Migration on Neon.** `prisma/migrations/20261215120000_add_scd_site` is additive: two new enums and new nullable or defaulted columns on `SiteSettings`, `ScdSpeaker` and `VolunteerTeam`. Existing volunteer teams become `GROUP` and stay on /team. Run `pnpm db:deploy` against the Neon direct connection.
 2. **Bucket policy.** Add `speakers/*` to the public read policy, as above, or speaker photos will upload but not display.
 3. **The theme.** Leave Site settings, Theme, empty until the unveiling. The theme exists only in the database, never in the repository, so it cannot leak through the public code.
+
+## Email (added 18 Dec 2026)
+
+Resend sends every email: the contact form, receipts and team notices for both volunteer forms, the newsletter welcome and campaigns. Builders are in `src/lib/email/messages.ts`.
+
+1. **Sender.** Mail comes from `hello@awssbgucc.com`, on the domain verified in Resend. If `CONTACT_FROM_EMAIL` is set in Amplify, it must be an address on awssbgucc.com; Resend's `onboarding@resend.dev` only delivers to the Resend account owner, which is why the first newsletter failed.
+2. **Team inbox.** Notices go to `CONTACT_TO_EMAIL`, or the Site settings email when that is empty. Replies to a notice go to the person who filled in the form.
+3. **Receiving.** Resend only sends. Replies to receipts go to the Site settings email through Reply-To, so `hello@awssbgucc.com` needs no mailbox.
