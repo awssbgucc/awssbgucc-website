@@ -18,7 +18,7 @@ export async function toggleProjectKudo(projectId: string): Promise<{ ok: boolea
     active = true;
   }
   const count = await db.projectKudo.count({ where: { projectId } });
-  revalidatePath('/builder/community');
+  revalidatePath('/builder/build');
   return { ok: true, active, count };
 }
 
@@ -35,6 +35,6 @@ export async function toggleProjectBookmark(projectId: string): Promise<{ ok: bo
     await db.projectBookmark.create({ data: { projectId, userId: user.id } });
     active = true;
   }
-  revalidatePath('/builder/community');
+  revalidatePath('/builder/build');
   return { ok: true, active };
 }

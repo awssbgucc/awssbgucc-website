@@ -68,7 +68,7 @@ function Submit() {
   );
 }
 
-export function WelcomeForm({ name, handle: initialHandle, email }: { name: string; handle: string; email: string }) {
+export function WelcomeForm({ name, handle: initialHandle, email, initialReferral = '' }: { name: string; handle: string; email: string; initialReferral?: string }) {
   const [state, action] = useActionState<FormState, FormData>(completeOnboarding, {});
   const [step, setStep] = useState(0);
   const fieldsets = useRef<(HTMLFieldSetElement | null)[]>([]);
@@ -85,7 +85,7 @@ export function WelcomeForm({ name, handle: initialHandle, email }: { name: stri
   const [pickedInterests, setPickedInterests] = useState<string[]>(() => (state.values?.interests ? state.values.interests.split('|').filter(Boolean) : []));
   const [visibility, setVisibility] = useState(() => state.values?.visibility ?? 'PRIVATE');
   const [showOnLeaderboards, setShowOnLeaderboards] = useState(() => state.values?.showOnLeaderboards === 'on');
-  const [referralCode, setReferralCode] = useState(() => state.values?.referralCode ?? '');
+  const [referralCode, setReferralCode] = useState(() => state.values?.referralCode ?? initialReferral);
 
   const err = (key: string) => state.errors?.[key];
   const describe = (key: string, help = false) => [help && `${key}-help`, err(key) && `${key}-error`].filter(Boolean).join(' ') || undefined;

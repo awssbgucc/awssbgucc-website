@@ -63,7 +63,7 @@ export async function toggleTrackMilestone(trackKey: string, milestoneId: string
     }),
   ]);
 
-  revalidatePath('/builder/progress');
+  revalidatePath('/builder/me');
   revalidatePath('/builder');
   return { ok: true, completedIds: nextIds };
 }
@@ -134,12 +134,12 @@ export async function submitMemberCertification(_state: FormState, formData: For
         userId: user.id,
         title: `Submitted ${certName}`,
         body: 'The core team will verify your Credly link and publish it to the public certifications wall.',
-        href: '/builder/progress#roadmap',
+        href: '/builder/me',
       },
     }),
   ]);
 
-  revalidatePath('/builder/progress');
+  revalidatePath('/builder/me');
   revalidatePath('/admin/certifications');
   revalidatePath('/admin', 'layout');
   return { saved: true };

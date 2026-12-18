@@ -23,7 +23,7 @@ export async function saveCertification(id: string | null, _state: FormState, fo
   revalidatePath('/certifications');
   revalidatePath('/admin/certifications');
   revalidatePath('/admin', 'layout');
-  revalidatePath('/builder/progress');
+  revalidatePath('/builder/me');
   redirect('/admin/certifications');
 }
 
@@ -40,7 +40,7 @@ export async function toggleCertification(id: string, status: 'DRAFT' | 'PUBLISH
   revalidatePath('/admin/certifications');
   revalidatePath('/admin', 'layout');
   revalidatePath('/certifications');
-  revalidatePath('/builder/progress');
+  revalidatePath('/builder/me');
   revalidatePath('/builder', 'layout');
 }
 

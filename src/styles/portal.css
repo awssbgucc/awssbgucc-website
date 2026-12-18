@@ -214,3 +214,159 @@
   background-size: 24px 24px;
   pointer-events: none;
 }
+
+/* ---------- Portal redesign, Dec 2026: patterns and stepped motion ---------- */
+
+/* The five brights as a top rule on the pass. */
+.pt-strip {
+  height: 4px;
+  background: var(--brand-strip);
+}
+
+/* A missed meeting on the pass. */
+.pt-hatch {
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--color-text-strong) 7%, transparent) 6px 7px);
+}
+
+/* A friend who joined but has not counted yet. */
+.pt-half {
+  border-color: var(--color-sbg-green);
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--color-sbg-green) 45%, transparent) 4px 6px);
+}
+
+/* The ticket's tear line. */
+.pt-perf {
+  height: 10px;
+  background-image: repeating-linear-gradient(90deg, var(--pt-perf, var(--color-border-strong)) 0 10px, transparent 10px 20px);
+}
+
+.pt-perf-v {
+  width: 10px;
+  background-image: repeating-linear-gradient(180deg, var(--pt-perf, var(--color-border-strong)) 0 10px, transparent 10px 20px);
+}
+
+.pt-grid-bg {
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* The sign-in row that fills green in eight steps. */
+.pt-go {
+  position: relative;
+  isolation: isolate;
+}
+
+.pt-go::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-sbg-green);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pt-go:hover::before,
+.pt-go:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.pt-go:hover,
+.pt-go:focus-visible {
+  color: var(--color-black);
+}
+
+/* The typed heading: "> Builder Portal" is 16 characters of a monospace face. */
+.pt-type {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  width: 16ch;
+}
+
+.pt-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  background: var(--color-sbg-green);
+}
+
+/* A row that inverts on hover, for materials. */
+.pt-invert:hover,
+.pt-invert:focus-visible {
+  background: var(--color-text-strong);
+  color: var(--color-bg);
+}
+
+.pt-invert:hover *,
+.pt-invert:focus-visible * {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pt-go::before {
+    transition: transform 360ms steps(8, end);
+  }
+  .pt-type {
+    animation: pt-type 1.1s steps(16) 0.3s both;
+  }
+  .pt-cursor {
+    animation: pt-blink 1s steps(1) infinite;
+  }
+  .pt-assemble {
+    animation: pt-assemble 1.1s steps(10) 0.25s both;
+  }
+  .pt-stampin {
+    animation: pt-stampin 0.42s steps(4) both;
+  }
+  .pt-pop {
+    animation: pt-pop 0.3s steps(3) both;
+  }
+}
+
+@keyframes pt-type {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes pt-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pt-assemble {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes pt-stampin {
+  0% {
+    transform: scale(1.7);
+  }
+  60% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pt-pop {
+  0% {
+    transform: scale(1.8);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

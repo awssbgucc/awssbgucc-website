@@ -1342,3 +1342,32 @@ Joel approved the direction from the mockup (review/mockups/home-direction.html)
 - [x] Builder Portal: example record with participation grid, XP and achievements; cells light in view, all lit under reduced motion
 - [x] e2e: update home and nav specs; add Community menu and countdown checks
 - [x] Checks: typecheck, lint, unit tests, check:copy; production build at 375, 1280 and 1150 by 530, both themes; read the server log
+
+## Builder portal redesign (18 Dec 2026)
+
+Joel asked for a calmer, more fun portal with fewer things on it, starting from sign-in. Cuts agreed: Cloud lab, study roadmaps, interest picks on home, the getting-started checklist, announcements and recent activity; the member directory stays; onboarding is left for later. Joel chose quests and a monthly board (B) plus the stamp pass (C), with a desktop sidebar. Meetings are about monthly, so challenges and invites carry XP between them. Mockups: review/mockups/portal/d-mix.html and e-pages.html. Spec: docs/superpowers/specs/2026-12-18-builder-portal-redesign-design.md. Plan: docs/superpowers/plans/2026-12-18-builder-portal-redesign.md.
+
+- [x] Pure rules in lib/platform/portal.ts (month bounds, greeting, quests, board ranking, stamp slots) with unit tests
+- [x] Reads: currentRecord, monthlyBoard, referralSummary, pastMeetings
+- [x] Invites: a friend also counts at their first approved challenge (engine plus a database test); /r/CODE link prefills the code at sign-in and onboarding
+- [x] Shell: sidebar with level block at lg, rail at md, top bar and four-tab bar on phones
+- [x] Sign-in: typed heading, Google row button, the empty pass assembling
+- [x] Home: greeting, quests for this month, monthly board, next meeting ticket with check-in, the stamp pass
+- [x] Sessions: ticket for the next meeting, later meetings, past meetings with stamps, rating and materials; session page with stamp, rating, materials and challenge
+- [x] Build: Challenges, Projects (yours plus members' with kudos and save) and People tabs; challenge page restyled
+- [x] Me: Record (pass, stats, achievements, certifications, history, how XP works), Rewards (balance, invite link and friends, swag goals, pass studio, swag, redemptions), Settings (profile, privacy, appearance, your data)
+- [x] Notifications restyled; engine notification links and revalidation moved to the new addresses
+- [x] Old addresses redirect in next.config.ts: progress, rewards, profile, challenges, projects, community, lab
+- [x] Removed: BuilderPass, XpRing, ActivityCalendar, RoadmapPanel, RewardsStudio, CloudLabClient and three unused reads
+- [x] e2e: journeys, boundaries, csp and theme specs moved to the new addresses; tab bar and redirect checks added
+- [x] Checks: typecheck, lint, unit tests, database tests, check:copy; every page at 375 and 1280, light spot check
+- [x] Phone overflow fix: two-column layouts and form grids get a shrinkable single column below their breakpoint, so a long invite link or name never widens the page (found by the tab bar test with a 16-character code)
+- [x] Playwright on a production build (playwright.prod.config.ts, built into .next-review): 138 passed, 0 failed, 32 skipped by design. Under next dev on this laptop the admin journeys, the desktop policy sweep and one theme test run out of time while pages compile (10 to 80 s a page, and pages are dropped after a minute idle); the same tests pass on the build
+
+Still open:
+
+- [ ] Live data: edit the Brought a friend achievement in /admin so its description says a friend counts at a meeting or an approved challenge (the seed only fills an empty database)
+- [ ] Swag goals: add REFERRALS achievements in /admin for the swag levels the core team picks (for example 3 friends, sticker pack)
+- [ ] Onboarding (/builder/welcome) keeps its old look until Joel wants it redone
+- [ ] /builder/check-in keeps its old look; members now check in from the ticket on Home and Sessions
+- [ ] The Cloud lab code, the study tracks in roadmaps.ts (COLLAB_TOPICS there is still used) and StudyTrackProgress are no longer shown; delete them in a separate change if Joel agrees

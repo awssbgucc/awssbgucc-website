@@ -67,7 +67,7 @@ export async function evaluateAchievements(tx: Tx, userId: string) {
     const { count } = await tx.memberAchievement.createMany({ data: [{ userId, achievementId: achievement.id }], skipDuplicates: true });
     if (count === 0) continue;
     await awardOnce(tx, { userId, reason: 'ACHIEVEMENT', sourceId: achievement.id, xp: achievement.xp, credits: achievement.credits, note: achievement.title });
-    await notify(userId, `Achievement: ${achievement.title}`, { body: achievement.description, href: '/builder/progress' }, tx);
+    await notify(userId, `Achievement: ${achievement.title}`, { body: achievement.description, href: '/builder/me' }, tx);
     given.push(achievement);
   }
   return given;
@@ -87,16 +87,16 @@ async function recordCheckIn(tx: Tx, event: { id: string; title: string }, userI
   await awardOnce(tx, { userId, reason: 'CHECK_IN', sourceId: event.id, xp, credits, note: event.title });
   await notify(userId, `Checked in: ${event.title}`, { body: xp || credits ? `+${xp} XP, +${credits} credits` : undefined, href: '/builder/sessions' }, tx);
 
-  // A referral counts only when the person referred attends their first session.
+  // A referral counts at the friend's first meeting or first approved challenge, whichever comes first.
   const attended = await tx.checkIn.count({ where: { userId } });
   const profile = await tx.memberProfile.findUnique({ where: { userId }, select: { referredById: true, displayName: true } });
-  if (attended === 1 && profile?.referredById) await rewardReferral(tx, profile.referredById, userId, profile.displayName);
+  if (attended === 1 && profile?.referredById) await rewardReferral(tx, profile.referredById, userId, profile.displayName, 'meeting');
 
   await evaluateAchievements(tx, userId);
   return { status: 'recorded', xp, credits, eventTitle: event.title };
 }
 
-async function rewardReferral(tx: Tx, referrerId: string, referredId: string, referredName: string) {
+async function rewardReferral(tx: Tx, referrerId: string, referredId: string, referredName: string, how: 'meeting' | 'challenge') {
   // Two people the same member referred can check in at once; the lock makes the monthly cap count one at a time.
   await lockMember(tx, referrerId);
   const rule = await activeRule(tx, 'REFERRAL');
@@ -106,9 +106,11 @@ async function rewardReferral(tx: Tx, referrerId: string, referredId: string, re
   const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
   const thisMonth = await tx.ledgerEntry.count({ where: { userId: referrerId, reason: 'REFERRAL', createdAt: { gte: monthStart } } });
   if (thisMonth >= REFERRAL_MONTHLY_CAP) return;
-  const created = await awardOnce(tx, { userId: referrerId, reason: 'REFERRAL', sourceId: referredId, xp: rule.xp, credits: rule.credits, note: `${referredName} attended a session` });
+  // The ledger key is the friend's user id, so the second of the two paths never pays again.
+  const note = how === 'meeting' ? `${referredName} came to their first meeting` : `${referredName} got their first challenge approved`;
+  const created = await awardOnce(tx, { userId: referrerId, reason: 'REFERRAL', sourceId: referredId, xp: rule.xp, credits: rule.credits, note });
   if (!created) return;
-  await notify(referrerId, `${referredName} attended their first session`, { body: `Referral: +${rule.xp} XP, +${rule.credits} credits`, href: '/builder/progress' }, tx);
+  await notify(referrerId, note, { body: `Invite counted: +${rule.xp} XP, +${rule.credits} credits`, href: '/builder/me' }, tx);
   await evaluateAchievements(tx, referrerId);
 }
 
@@ -177,6 +179,11 @@ export async function reviewSubmission(submissionId: string, review: Review, edi
       const credits = submission.challenge.credits ?? rule?.credits ?? 0;
       await awardOnce(tx, { userId: submission.userId, reason: 'SUBMISSION_APPROVED', sourceId: submission.id, xp, credits, note: title });
       await notify(submission.userId, `Approved: ${title}`, { body: xp || credits ? `+${xp} XP, +${credits} credits` : undefined, href }, tx);
+      const approved = await tx.submission.count({ where: { userId: submission.userId, status: 'APPROVED' } });
+      if (approved === 1) {
+        const friend = await tx.memberProfile.findUnique({ where: { userId: submission.userId }, select: { referredById: true, displayName: true } });
+        if (friend?.referredById) await rewardReferral(tx, friend.referredById, submission.userId, friend.displayName, 'challenge');
+      }
       await evaluateAchievements(tx, submission.userId);
     } else {
       const verb = review.status === 'CHANGES_REQUESTED' ? 'Changes requested' : 'Not accepted';
@@ -217,7 +224,7 @@ export async function adjustBalance(userId: string, xp: number, credits: number,
     if (!member) throw new RuleError('Member not found.');
     await tx.ledgerEntry.create({ data: { userId, xp, credits, reason: 'ADJUSTMENT', sourceId: randomUUID(), note, createdBy: adminEmail } });
     await audit(adminEmail, 'ledger.adjust', 'MemberProfile', userId, `${xp} XP, ${credits} credits: ${note}`, tx);
-    await notify(userId, 'Your balance was adjusted', { body: note, href: '/builder/progress' }, tx);
+    await notify(userId, 'Your balance was adjusted', { body: note, href: '/builder/me' }, tx);
     await evaluateAchievements(tx, userId);
   });
 }
@@ -244,7 +251,7 @@ export async function redeem(userId: string, rewardId: string) {
       data: { userId, rewardId, cost: reward.cost, status: digital ? 'FULFILLED' : 'PENDING', handledAt: digital ? new Date() : null },
     });
     await tx.ledgerEntry.create({ data: { userId, credits: -reward.cost, reason: 'REDEMPTION', sourceId: redemption.id, note: reward.name } });
-    await notify(userId, `Redeemed: ${reward.name}`, { body: digital ? 'Use it from your profile now.' : 'The team will contact you to hand it over.', href: '/builder/rewards' }, tx);
+    await notify(userId, `Redeemed: ${reward.name}`, { body: digital ? 'Use it on your pass from Me, Rewards.' : 'The team will contact you to hand it over.', href: '/builder/me?tab=rewards' }, tx);
     return redemption;
   });
 }
@@ -268,7 +275,7 @@ export async function cancelRedemption(redemptionId: string, actorEmail: string,
       await tx.memberProfile.updateMany({ where: { userId: redemption.userId, [field]: value }, data: { [field]: DEFAULTS[field] } });
     }
     await audit(actorEmail, 'redemption.cancel', 'Redemption', redemptionId, note ?? undefined, tx);
-    await notify(redemption.userId, `Redemption cancelled: ${redemption.reward.name}`, { body: `${redemption.cost} credits refunded.`, href: '/builder/rewards' }, tx);
+    await notify(redemption.userId, `Redemption cancelled: ${redemption.reward.name}`, { body: `${redemption.cost} credits refunded.`, href: '/builder/me?tab=rewards' }, tx);
   });
 }
 
@@ -278,6 +285,6 @@ export async function fulfilRedemption(redemptionId: string, adminEmail: string)
     if (count === 0) throw new RuleError('Only a pending redemption can be marked as handed over.');
     const redemption = await tx.redemption.findUniqueOrThrow({ where: { id: redemptionId }, include: { reward: true } });
     await audit(adminEmail, 'redemption.fulfil', 'Redemption', redemptionId, undefined, tx);
-    await notify(redemption.userId, `Handed over: ${redemption.reward.name}`, { href: '/builder/rewards' }, tx);
+    await notify(redemption.userId, `Handed over: ${redemption.reward.name}`, { href: '/builder/me?tab=rewards' }, tx);
   });
 }

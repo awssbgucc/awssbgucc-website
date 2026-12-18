@@ -25,7 +25,7 @@ async function openEvent(title: string) {
 
 test.describe('access', () => {
   test('signed out, the portal sends you to sign in', async ({ page }) => {
-    await page.goto('/builder/progress');
+    await page.goto('/builder/me');
     await expect(page).toHaveURL(/\/sign-in$/);
     await expect(page.getByRole('button', { name: 'Continue with Google' })).toBeVisible();
   });
@@ -61,7 +61,8 @@ test('a new member completes onboarding and lands on the dashboard', async ({ pa
   await page.getByText('Signed-in members', { exact: true }).click();
   await page.getByRole('checkbox', { name: /privacy notice/ }).check();
   await page.getByRole('button', { name: 'Finish and open the portal' }).click();
-  await expect(page.getByRole('heading', { name: 'Welcome back, Ama.' })).toBeVisible();
+  await expect(page).toHaveURL(/\/builder$/);
+  await expect(page.getByRole('heading', { level: 1, name: /Good (morning|afternoon|evening), Ama$/ })).toBeVisible();
 });
 
 test('check-in records once and pays once', async ({ page, context, baseURL }, info) => {
@@ -119,7 +120,7 @@ test('a submission is reviewed by an admin and the award reaches the member', as
   await memberPage.goto(`/builder/challenges/${challengeId}`);
   // The latest feedback, above the history list that repeats it.
   await expect(memberPage.getByText('Clear README.').first()).toBeVisible();
-  await memberPage.goto('/builder/progress');
+  await memberPage.goto('/builder/me');
   await expect(memberPage.getByText('E2E challenge').first()).toBeVisible();
   const rows = await sql<{ xp: number }>(`SELECT xp FROM "LedgerEntry" WHERE "userId" = $1 AND reason = 'SUBMISSION_APPROVED'`, [memberId]);
   expect(rows).toEqual([{ xp: 77 }]);
@@ -127,38 +128,42 @@ test('a submission is reviewed by an admin and the award reaches the member', as
   await admin.close();
 });
 
-test('credits buy a reward once, and it can be used on the profile', async ({ page, context, baseURL }, info) => {
+test('credits buy a pass style once, and it can be used on the pass', async ({ page, context, baseURL }, info) => {
   test.skip(info.project.name !== 'desktop', 'One run is enough.');
   const userId = await makeUser('shopper');
   await sql(`INSERT INTO "LedgerEntry" (id, "userId", credits, reason, "sourceId", note, "createdAt") VALUES ($1, $2, 100, 'ADJUSTMENT', $1, 'test', now())`, [randomUUID(), userId]);
+  // Cheaper than the seeded Tide banner, so the studio offers this listing.
   const rewardId = `e2e-reward-${randomUUID().slice(0, 8)}`;
   await sql(
-    `INSERT INTO "Reward" (id, slug, name, description, kind, cost, "perMemberLimit", available, value, "order", "createdAt", "updatedAt") VALUES ($1, $1, 'E2E tide banner', 'Test', 'BANNER', 60, 1, true, 'tide', 99, now(), now())`,
+    `INSERT INTO "Reward" (id, slug, name, description, kind, cost, "perMemberLimit", available, value, "order", "createdAt", "updatedAt") VALUES ($1, $1, 'E2E tide banner', 'Test', 'BANNER', 55, 1, true, 'tide', 99, now(), now())`,
     [rewardId],
   );
   await signIn(context, userId, baseURL!);
-  await page.goto('/builder/rewards');
-  const card = page.getByRole('listitem').filter({ hasText: 'E2E tide banner' });
-  await card.getByRole('button', { name: 'Redeem' }).click();
-  await card.getByRole('button', { name: 'Spend 60 credits' }).click();
-  await expect(card.getByRole('status')).toHaveText('Redeemed');
-  await page.reload();
-  await expect(page.getByText('You own this.').first()).toBeVisible();
+  await page.goto('/builder/me?tab=rewards');
+  const studio = page.locator('#style');
+  await studio.getByRole('button', { name: /^Tide/ }).click();
+  await studio.getByRole('button', { name: 'Get for 55 credits' }).click();
+  await studio.getByRole('button', { name: 'Spend 55 credits' }).click();
+  await expect(studio.getByRole('status')).toHaveText('Redeemed');
   const balance = await sql<{ sum: string }>(`SELECT sum(credits) FROM "LedgerEntry" WHERE "userId" = $1`, [userId]);
-  expect(Number(balance[0].sum)).toBe(40);
+  expect(Number(balance[0].sum)).toBe(45);
+  expect(await sql(`SELECT 1 FROM "Redemption" WHERE "userId" = $1 AND "rewardId" = $2`, [userId, rewardId])).toHaveLength(1);
 
-  await page.goto('/builder/profile');
-  await page.getByRole('button', { name: 'Tide' }).click();
-  await expect(page.getByRole('button', { name: 'Tide' })).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await studio.getByRole('button', { name: /^Tide/ }).click();
+  await studio.getByRole('button', { name: 'Use Tide' }).click();
+  await expect(studio.getByRole('button', { name: /^Tide/ })).toContainText('In use');
+  const [profile] = await sql<{ bannerKey: string }>(`SELECT "bannerKey" FROM "MemberProfile" WHERE "userId" = $1`, [userId]);
+  expect(profile.bannerKey).toBe('tide');
 });
 
 test('a public profile is visible only while it is public', async ({ page, context, baseURL }, info) => {
   test.skip(info.project.name !== 'desktop', 'One run is enough.');
   const userId = await makeUser('visible');
   await signIn(context, userId, baseURL!);
-  await page.goto('/builder/profile');
+  await page.goto('/builder/me?tab=settings');
   await page.getByLabel('Who can see your profile').selectOption('PUBLIC');
-  await page.getByRole('button', { name: 'Save profile' }).click();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText('Saved');
   const anonymous = await (await page.context().browser()!.newContext()).newPage();
   expect((await anonymous.goto(`/builders/${userId}`))?.status()).toBe(200);
@@ -296,19 +301,43 @@ test('an admin adds a team member, who appears publicly, and can edit and hide t
   await waitForPublic(page, '/team', async () => (await card().count()) === 0);
 });
 
-test('the portal bottom bar opens the rest of the pages on a phone', async ({ page, context, baseURL }, info) => {
+test('the portal tab bar reaches every place on a phone', async ({ page, context, baseURL }, info) => {
   test.skip(info.project.name !== 'mobile', 'Phone layout only.');
   await signIn(context, await makeUser('phone'), baseURL!);
   await page.goto('/builder');
+  // next dev draws its indicator over the bottom-left tab; a production build has none.
+  await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' });
   const bar = page.getByRole('navigation', { name: 'Builder portal' });
-  await expect(bar.getByRole('link', { name: 'Check in' })).toBeVisible();
-  await bar.getByRole('button', { name: /More/ }).click();
-  const sheet = page.getByRole('dialog', { name: 'More pages' });
-  await sheet.getByRole('link', { name: 'Rewards' }).click();
-  await expect(page).toHaveURL(/\/builder\/rewards$/);
-  await expect(sheet).toBeHidden();
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
+  for (const [name, url] of [
+    ['Sessions', /\/builder\/sessions$/],
+    ['Build', /\/builder\/build$/],
+    ['Me', /\/builder\/me$/],
+    ['Home', /\/builder$/],
+  ] as const) {
+    await bar.getByRole('link', { name, exact: true }).click();
+    // next dev compiles each page on its first visit.
+    await expect(page).toHaveURL(url, { timeout: 60_000 });
+    await expect(bar.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', 'page');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, name).toBeLessThanOrEqual(0);
+  }
+});
+
+test('old portal addresses lead to their new places', async ({ page, context, baseURL }, info) => {
+  test.skip(info.project.name !== 'desktop', 'One run is enough.');
+  await signIn(context, await makeUser('moved'), baseURL!);
+  for (const [from, to] of [
+    ['/builder/progress', /\/builder\/me$/],
+    ['/builder/rewards', /\/builder\/me\?tab=rewards$/],
+    ['/builder/profile', /\/builder\/me\?tab=settings$/],
+    ['/builder/challenges', /\/builder\/build$/],
+    ['/builder/projects', /\/builder\/build\?tab=projects$/],
+    ['/builder/community', /\/builder\/build\?tab=people$/],
+    ['/builder/lab', /\/builder\/build$/],
+  ] as const) {
+    await page.goto(from);
+    await expect(page, from).toHaveURL(to);
+  }
 });
 
 test('the dashboard menu folds away on a phone and marks the current page', async ({ page, context, baseURL }, info) => {

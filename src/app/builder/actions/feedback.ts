@@ -33,6 +33,6 @@ export async function submitSessionFeedback(eventId: string, _state: FormState, 
   });
 
   revalidatePath(`/builder/sessions/${event.slug}`);
-  revalidatePath('/builder');
+  revalidatePath('/builder/sessions');
   return { saved: true };
 }

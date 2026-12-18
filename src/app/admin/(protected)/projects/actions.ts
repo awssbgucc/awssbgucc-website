@@ -53,9 +53,9 @@ export async function saveAdminProject(id: string | null, _state: FormState, for
   revalidatePath(`/projects/${data.slug}`);
   if (existing.slug !== data.slug) revalidatePath(`/projects/${existing.slug}`);
   revalidatePath('/');
-  revalidatePath('/builder/projects');
+  revalidatePath('/builder/build');
   revalidatePath(`/builder/projects/${existing.id}`);
-  revalidatePath('/builder/community');
+  revalidatePath('/builder/build');
   revalidatePath('/builder', 'layout');
   return { saved: true };
 }
@@ -70,6 +70,6 @@ export async function deleteAdminProject(id: string) {
   revalidatePath('/projects');
   revalidatePath(`/projects/${project.slug}`);
   revalidatePath('/');
-  revalidatePath('/builder/community');
+  revalidatePath('/builder/build');
   redirect('/admin/projects');
 }

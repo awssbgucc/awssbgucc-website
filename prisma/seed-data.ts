@@ -71,7 +71,7 @@ export const achievements = [
   achievement(5, 'first-approved', 'First approved build', 'Had a challenge submission approved.', 'SUBMISSIONS_APPROVED', 1, 25, 5),
   achievement(6, 'five-approved', 'Five approved builds', 'Had five challenge submissions approved.', 'SUBMISSIONS_APPROVED', 5, 100, 20),
   achievement(7, 'shipped', 'Shipped', 'Had a project approved for the showcase.', 'PROJECTS_APPROVED', 1, 50, 10),
-  achievement(8, 'brought-a-friend', 'Brought a friend', 'Someone you referred attended a session.', 'REFERRALS', 1, 10, 0),
+  achievement(8, 'brought-a-friend', 'Brought a friend', 'Someone you invited came to a meeting or got a challenge approved.', 'REFERRALS', 1, 10, 0),
 ];
 
 type DigitalKind = 'BANNER' | 'ACCENT' | 'FRAME' | 'TITLE';

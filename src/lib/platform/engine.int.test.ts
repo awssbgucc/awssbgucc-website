@@ -85,6 +85,21 @@ describe('submission review', () => {
     expect(entries[0]).toMatchObject({ xp: 70, credits: 7 });
   });
 
+  it('counts a referral at a first approved challenge, and only once', async () => {
+    const friend = await makeMember('ref-challenge', ama);
+    const challenge = await db.challenge.create({
+      data: { id: id('challenge-ref'), slug: id('challenge-ref'), title: 'Ref', summary: 's', brief: 'b', requirements: 'r', startsAt: new Date(), endsAt: new Date(Date.now() + HOUR), status: 'PUBLISHED' },
+    });
+    const submission = await db.submission.create({ data: { challengeId: challenge.id, userId: friend, repoUrl: 'https://github.com/example/repo' } });
+    await reviewSubmission(submission.id, { status: 'APPROVED', score: null, feedback: null }, 'editor@example.test');
+    const entries = await db.ledgerEntry.findMany({ where: { userId: ama, reason: 'REFERRAL', sourceId: friend } });
+    expect(entries).toHaveLength(1);
+    expect(entries[0].note).toMatch(/got their first challenge approved$/);
+
+    await checkInWithCode(friend, (await makeEvent('ref-after')).slug, 'ABC234');
+    expect(await db.ledgerEntry.count({ where: { userId: ama, reason: 'REFERRAL', sourceId: friend } })).toBe(1);
+  });
+
   it('refuses a score above the maximum', async () => {
     const challenge = await db.challenge.create({
       data: { id: id('challenge-2'), slug: id('challenge-2'), title: 'C2', summary: 's', brief: 'b', requirements: 'r', startsAt: new Date(), endsAt: new Date(Date.now() + HOUR), status: 'PUBLISHED', maxScore: 10 },

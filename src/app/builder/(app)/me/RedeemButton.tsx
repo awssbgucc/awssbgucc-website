@@ -14,7 +14,7 @@ function Confirm({ cost }: { cost: number }) {
 }
 
 /** A two-step redeem, confirmed in the page. */
-export function RedeemButton({ rewardId, cost, disabledReason }: { rewardId: string; cost: number; disabledReason: string | null }) {
+export function RedeemButton({ rewardId, cost, disabledReason, label = 'Redeem' }: { rewardId: string; cost: number; disabledReason: string | null; label?: string }) {
   const [state, action] = useActionState<RedeemState>(redeemReward.bind(null, rewardId), {});
   const [asking, setAsking] = useState(false);
 
@@ -24,7 +24,7 @@ export function RedeemButton({ rewardId, cost, disabledReason }: { rewardId: str
   if (!asking) {
     return (
       <button type="button" onClick={() => setAsking(true)} className="inline-flex min-h-11 items-center rounded-sm border border-border-strong px-4 text-sm font-medium text-text-strong hover:border-text-muted">
-        Redeem
+        {label}
       </button>
     );
   }

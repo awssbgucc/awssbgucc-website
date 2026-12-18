@@ -5,7 +5,7 @@ export type Criterion = 'SESSIONS_ATTENDED' | 'SESSION_STREAK' | 'SUBMISSIONS_AP
 
 /* Levels */
 
-/** XP needed to reach each level. Level 1 starts at 0. Published on /builder/progress so the rules are visible. */
+/** XP needed to reach each level. Level 1 starts at 0. Published on /builder/me so the rules are visible. */
 export const LEVEL_THRESHOLDS = [0, 100, 250, 500, 850, 1300, 1900, 2600, 3500, 4600] as const;
 
 export function levelFor(xp: number) {
@@ -59,7 +59,7 @@ export const CRITERION_LABELS: Record<Criterion, string> = {
   SESSION_STREAK: 'Sessions in a row',
   SUBMISSIONS_APPROVED: 'Challenge submissions approved',
   PROJECTS_APPROVED: 'Projects approved',
-  REFERRALS: 'Friends who attended a session',
+  REFERRALS: 'Friends who came to a meeting or got a challenge approved',
 };
 
 /* Check-in */

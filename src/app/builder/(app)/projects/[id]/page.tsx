@@ -30,7 +30,7 @@ export default async function EditProjectPage({ params }: Props) {
 
   return (
     <>
-      <Link href="/builder/projects" className="type-label inline-flex min-h-10 items-center text-text-muted hover:text-text-strong">
+      <Link href="/builder/build?tab=projects" className="type-label inline-flex min-h-10 items-center text-text-muted hover:text-text-strong">
         Your projects
       </Link>
       <div className="mt-2 mb-8 flex flex-wrap items-center gap-3 border-b border-border pb-6">

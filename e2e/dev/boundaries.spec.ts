@@ -152,26 +152,29 @@ test('an admin refund returns the credits once and takes the reward off the prof
   await sql(`INSERT INTO "LedgerEntry" (id, "userId", credits, reason, "sourceId", note, "createdAt") VALUES ($1, $2, 100, 'ADJUSTMENT', $1, 'test', now())`, [randomUUID(), memberId]);
   const rewardId = `e2e-reward-${randomUUID().slice(0, 8)}`;
   await sql(
-    `INSERT INTO "Reward" (id, slug, name, description, kind, cost, "perMemberLimit", available, value, "order", "createdAt", "updatedAt") VALUES ($1, $1, 'E2E refund banner', 'Test', 'BANNER', 60, 1, true, 'tide', 99, now(), now())`,
+    `INSERT INTO "Reward" (id, slug, name, description, kind, cost, "perMemberLimit", available, value, "order", "createdAt", "updatedAt") VALUES ($1, $1, 'E2E refund frame', 'Test', 'FRAME', 45, 1, true, 'double', 99, now(), now())`,
     [rewardId],
   );
   const member = await browser.newContext();
   await signIn(member, memberId, baseURL!);
   const memberPage = await member.newPage();
-  await memberPage.goto('/builder/rewards');
-  const card = memberPage.getByRole('listitem').filter({ hasText: 'E2E refund banner' });
-  await card.getByRole('button', { name: 'Redeem' }).click();
-  await card.getByRole('button', { name: 'Spend 60 credits' }).click();
-  await expect(card.getByRole('status')).toHaveText('Redeemed');
-  await memberPage.goto('/builder/profile');
-  await memberPage.getByRole('button', { name: 'Tide' }).click();
-  await expect(memberPage.getByRole('button', { name: 'Tide' })).toHaveAttribute('aria-pressed', 'true');
+  // Cheaper than the seeded Double line frame, so the studio offers this listing.
+  await memberPage.goto('/builder/me?tab=rewards');
+  const studio = memberPage.locator('#style');
+  await studio.getByRole('button', { name: /^Double line/ }).click();
+  await studio.getByRole('button', { name: 'Get for 45 credits' }).click();
+  await studio.getByRole('button', { name: 'Spend 45 credits' }).click();
+  await expect(studio.getByRole('status')).toHaveText('Redeemed');
+  await memberPage.reload();
+  await studio.getByRole('button', { name: /^Double line/ }).click();
+  await studio.getByRole('button', { name: 'Use Double line' }).click();
+  await expect(studio.getByRole('button', { name: /^Double line/ })).toContainText('In use');
 
   const admin = await browser.newContext();
   await signIn(admin, await makeAdmin('refunder'), baseURL!);
   const adminPage = await admin.newPage();
   await adminPage.goto('/admin/rewards');
-  const row = adminPage.getByRole('row').filter({ hasText: 'E2E refund banner' });
+  const row = adminPage.getByRole('row').filter({ hasText: 'E2E refund frame' });
   await row.getByRole('button', { name: 'Cancel and refund' }).click();
   await row.getByRole('button', { name: 'Yes, cancel and refund' }).click();
   await expect(row.getByText('Cancelled')).toBeVisible();
@@ -181,8 +184,8 @@ test('an admin refund returns the credits once and takes the reward off the prof
   expect(Number(balance[0].sum)).toBe(100);
   const refunds = await sql(`SELECT 1 FROM "LedgerEntry" WHERE "userId" = $1 AND reason = 'REFUND'`, [memberId]);
   expect(refunds).toHaveLength(1);
-  const [profile] = await sql<{ bannerKey: string }>(`SELECT "bannerKey" FROM "MemberProfile" WHERE "userId" = $1`, [memberId]);
-  expect(profile.bannerKey).not.toBe('tide');
+  const [profile] = await sql<{ frameKey: string }>(`SELECT "frameKey" FROM "MemberProfile" WHERE "userId" = $1`, [memberId]);
+  expect(profile.frameKey).not.toBe('double');
   const [{ id: redemptionId }] = await sql<{ id: string }>(`SELECT id FROM "Redemption" WHERE "userId" = $1`, [memberId]);
   const audit = await sql(`SELECT 1 FROM "AuditLog" WHERE action = 'redemption.cancel' AND "entityId" = $1`, [redemptionId]);
   expect(audit).toHaveLength(1);
@@ -194,7 +197,7 @@ test('a member downloads their data, then deletes their account', async ({ page,
   const userId = await makeUser('leaving');
   await sql(`INSERT INTO "LedgerEntry" (id, "userId", xp, reason, "sourceId", note, "createdAt") VALUES ($1, $2, 25, 'ADJUSTMENT', $1, 'e2e history', now())`, [randomUUID(), userId]);
   await signIn(context, userId, baseURL!);
-  await page.goto('/builder/profile');
+  await page.goto('/builder/me?tab=settings');
 
   const download = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Download JSON' }).click();

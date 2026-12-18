@@ -34,6 +34,17 @@ const nextConfig: NextConfig = {
     { source: '/:path*', headers: SECURITY_HEADERS },
     { source: PUBLIC_PAGES, headers: [{ key: 'Content-Security-Policy', value: contentSecurityPolicy({ uploadsOrigin: CSP_UPLOADS_ORIGIN, dev }) }] },
   ],
+  // Portal addresses from before the December 2026 redesign. Plain HTTP redirects, so old links and notifications
+  // never render the portal layout on the way.
+  redirects: async () => [
+    { source: '/builder/progress', destination: '/builder/me', permanent: false },
+    { source: '/builder/rewards', destination: '/builder/me?tab=rewards', permanent: false },
+    { source: '/builder/profile', destination: '/builder/me?tab=settings', permanent: false },
+    { source: '/builder/challenges', destination: '/builder/build', permanent: false },
+    { source: '/builder/projects', destination: '/builder/build?tab=projects', permanent: false },
+    { source: '/builder/community', destination: '/builder/build?tab=people', permanent: false },
+    { source: '/builder/lab', destination: '/builder/build', permanent: false },
+  ],
   // A separate output folder lets a local review build run beside next dev, which owns .next.
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
   // Keep production prerendering within this laptop's memory budget.

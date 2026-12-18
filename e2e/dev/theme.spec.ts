@@ -185,10 +185,11 @@ test.describe('across the site', () => {
     await page.goto('/');
     await choose(page, 'Light');
 
-    for (const path of ['/builder', '/builder/progress', '/admin', '/admin/members', '/sign-in', '/admin/sign-in']) {
+    for (const path of ['/builder', '/builder/me?tab=settings', '/admin', '/admin/members', '/sign-in', '/admin/sign-in']) {
       await page.goto(path);
-      // /sign-in sends a signed-in member on to the portal, which has the selector too.
       expect((await theme(page)).theme, path).toBe('light');
+      // The portal keeps the selector in Me, Settings. /sign-in sends a signed-in member on to the portal home.
+      if (path === '/builder' || path === '/sign-in') continue;
       await expect(page.getByRole('radio', { name: 'Light' }).first(), path).toHaveAttribute('aria-checked', 'true');
     }
     // Back on the public site from the dashboard, switched there.

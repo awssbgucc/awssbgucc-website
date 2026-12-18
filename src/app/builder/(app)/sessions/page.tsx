@@ -1,100 +1,98 @@
-import { CalendarPlus } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PageTitle } from '@/components/builder/ui';
-import { Badge } from '@/components/ui/Badge';
-import { EmptyState } from '@/components/ui/EmptyState';
-import { Tag } from '@/components/ui/Tag';
+import { Ticket } from '@/components/builder/Ticket';
+import { PageHead, SectionHead } from '@/components/builder/ui';
+import { TAG_GLYPH, TAG_TONE } from '@/components/site/tone';
+import { GlyphTile } from '@/components/ui/brand/GlyphTile';
 import { db } from '@/lib/db';
-import { formatDate, formatTime } from '@/lib/format';
+import { formatDate } from '@/lib/format';
 import { requireMember } from '@/lib/member';
-import { checkInState } from '@/lib/platform/rules';
+import { currentRecord, pastMeetings } from '@/lib/platform/member-data';
 
 export const metadata: Metadata = { title: 'Sessions' };
+
+const ACTION = 'inline-flex min-h-10 items-center border border-border-strong px-3.5 font-display text-[13px] font-medium text-text-strong hover:border-text-strong';
 
 export default async function SessionsPage() {
   const { user } = await requireMember();
   const now = new Date();
-  const [events, checkIns] = await Promise.all([
-    db.event.findMany({ where: { status: 'PUBLISHED' }, orderBy: { startsAt: 'desc' }, include: { _count: { select: { resources: true } } } }),
-    db.checkIn.findMany({ where: { userId: user.id }, select: { eventId: true } }),
+  const [record, upcoming, past] = await Promise.all([
+    currentRecord(user.id),
+    db.event.findMany({ where: { status: 'PUBLISHED', endsAt: { gt: now } }, orderBy: { startsAt: 'asc' } }),
+    pastMeetings(user.id, now),
   ]);
-  const attended = new Set(checkIns.map((c) => c.eventId));
-  const upcoming = events.filter((e) => e.endsAt > now).reverse();
-  const past = events.filter((e) => e.endsAt <= now);
-
-  const renderCard = (event: (typeof events)[number], isUpcoming: boolean) => {
-    const state = checkInState(event, now);
-    const isAttended = attended.has(event.id);
-    return (
-      <li key={event.id} className="portal-card-interactive flex flex-col justify-between gap-4 rounded-md border border-border-strong bg-card p-5">
-        <div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="type-label text-text-muted">{formatDate(event.startsAt)}</span>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <Tag tag={event.tag} />
-              {isAttended && <Badge tone="lime">Attended</Badge>}
-              {state === 'open' && !isAttended && <Badge tone="cyan">Check-in open</Badge>}
-            </div>
-          </div>
-          <Link href={`/builder/sessions/${event.slug}`} className="mt-3 block text-lg font-semibold text-text-strong underline-offset-4 hover:underline">
-            {event.title}
-          </Link>
-          <p className="mt-1 font-display text-xs text-text-muted">
-            {formatTime(event.startsAt)}, {event.venue ?? 'Online'}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
-          <div className="flex items-center gap-2">
-            {event._count.resources > 0 && <Badge>{event._count.resources} materials</Badge>}
-            <Link href={`/builder/sessions/${event.slug}`} className="text-xs font-medium text-text-muted underline-offset-4 hover:text-text-strong hover:underline">
-              Session details
-            </Link>
-          </div>
-          {isUpcoming && (
-            <a
-              href={`/api/sessions/${event.slug}/ics`}
-              className="inline-flex min-h-8 items-center gap-1.5 rounded-sm border border-border-strong px-2.5 text-xs font-medium text-text-strong hover:border-text-muted"
-            >
-              <CalendarPlus size={13} aria-hidden />
-              <span>.ics</span>
-            </a>
-          )}
-        </div>
-      </li>
-    );
-  };
+  const [next, ...later] = upcoming;
+  const stamped = past.filter((m) => m.ranCheckIn);
+  const recent = stamped.slice(0, 4);
+  const cameRecent = recent.filter((m) => m.attended).length;
 
   return (
     <>
-      <PageTitle
-        label="Sessions"
-        title="Sessions and materials"
-        intro="RSVP on Meetup, download a calendar invite, check in during the session, and return afterwards for slides and lab materials."
-      />
+      <PageHead title="Sessions" sub={recent.length > 0 ? `About one a month. You came to ${cameRecent} of the last ${recent.length}.` : 'About one a month, with a stamp for each one you come to.'} />
 
-      <section aria-labelledby="upcoming">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 id="upcoming" className="type-label text-text-muted">
-            Upcoming ({upcoming.length})
-          </h2>
-        </div>
-        {upcoming.length === 0 ? (
-          <EmptyState label="Nothing scheduled">Upcoming sessions will appear here once published.</EmptyState>
-        ) : (
-          <ul className="grid gap-4 md:grid-cols-2">{upcoming.map((event) => renderCard(event, true))}</ul>
-        )}
-      </section>
+      {next ? (
+        <Ticket event={next} attended={record.attended.has(next.id)} now={now} wide />
+      ) : (
+        <p className="border border-border-strong px-6 py-6 text-text-muted">No meeting is scheduled yet. Meetup has the next date first.</p>
+      )}
 
-      <section aria-labelledby="past" className="mt-12">
-        <h2 id="past" className="type-label mb-4 text-text-muted">
-          Past ({past.length})
-        </h2>
+      {later.length > 0 && (
+        <section aria-labelledby="later-title" className="mt-10">
+          <SectionHead id="later-title" title="Later" />
+          <ul>
+            {later.map((event) => (
+              <li key={event.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border py-4">
+                <GlyphTile glyph={TAG_GLYPH[event.tag]} tone={TAG_TONE[event.tag]} size={32} />
+                <Link href={`/builder/sessions/${event.slug}`} className="font-semibold text-text-strong underline-offset-4 hover:underline">
+                  {event.title}
+                </Link>
+                <span className="font-display text-[13px] text-text-muted">{formatDate(event.startsAt)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section aria-labelledby="past-title" className="mt-12">
+        <SectionHead id="past-title" title="Past meetings" meta={stamped.length > 0 ? `${stamped.filter((m) => m.attended).length} of ${stamped.length} stamped` : undefined} />
         {past.length === 0 ? (
-          <EmptyState label="No past sessions">Past sessions and their materials will be listed here.</EmptyState>
+          <p className="py-5 text-sm text-text-muted">Past meetings show here with your stamp and their materials.</p>
         ) : (
-          <ul className="grid gap-4 md:grid-cols-2">{past.map((event) => renderCard(event, false))}</ul>
+          <ul>
+            {past.map((meeting) => (
+              <li key={meeting.id} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 border-b border-border py-[18px] sm:grid-cols-[auto_minmax(0,1fr)_auto]">
+                {meeting.attended || !meeting.ranCheckIn ? (
+                  <GlyphTile glyph={TAG_GLYPH[meeting.tag]} tone={TAG_TONE[meeting.tag]} className={`size-11 ${meeting.attended ? '' : 'opacity-40'}`} label={meeting.attended ? 'Stamped' : undefined} />
+                ) : (
+                  <span role="img" aria-label="Missed" className="pt-hatch block size-11 border border-border" />
+                )}
+                <div className="min-w-0">
+                  <h3 className="text-lg leading-snug font-semibold text-text-strong">
+                    <Link href={`/builder/sessions/${meeting.slug}`} className="underline-offset-4 hover:underline">
+                      {meeting.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-0.5 font-display text-[13px] text-text-muted">
+                    {formatDate(meeting.startsAt)}
+                    {meeting.venue ? `, ${meeting.venue}` : ''}
+                  </p>
+                </div>
+                <div className="col-start-2 sm:col-start-auto">
+                  {meeting.attended && meeting.rating === null && (
+                    <Link href={`/builder/sessions/${meeting.slug}#rate`} className={ACTION}>
+                      Rate
+                    </Link>
+                  )}
+                  {meeting.attended && meeting.rating !== null && <span className="font-display text-[13px] text-text-muted">Rated {meeting.rating} of 5</span>}
+                  {!meeting.attended && meeting.resources > 0 && (
+                    <Link href={`/builder/sessions/${meeting.slug}#materials`} className={ACTION}>
+                      Materials
+                    </Link>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
     </>

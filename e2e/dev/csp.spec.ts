@@ -87,7 +87,19 @@ test('no page reports a policy violation, signed out, as a member or as an admin
   await signIn(context, adminId, baseURL!);
   const page = await context.newPage();
   await watch(page);
-  const member = ['/builder', '/builder/sessions', `/builder/sessions/${eventId}`, '/builder/check-in', '/builder/profile', '/builder/projects/new', '/builder/progress', '/builder/rewards'];
+  const member = [
+    '/builder',
+    '/builder/sessions',
+    `/builder/sessions/${eventId}`,
+    '/builder/check-in',
+    '/builder/build',
+    '/builder/build?tab=projects',
+    '/builder/build?tab=people',
+    '/builder/projects/new',
+    '/builder/me',
+    '/builder/me?tab=rewards',
+    '/builder/me?tab=settings',
+  ];
   const admin = ['/admin', '/admin/events', `/admin/events/${eventId}`, `/admin/events/${eventId}/attendance`, '/admin/events/new', '/admin/rules', '/admin/users', '/admin/members'];
   for (const path of [...member, ...admin]) await expectClean(page, path);
 
