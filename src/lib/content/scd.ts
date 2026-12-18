@@ -1,7 +1,8 @@
 /**
  * Student Community Day Cape Coast 2027. Facts come from the partnership and sponsorship deck Joel supplied on
  * 14 Dec 2026 ("SCD Cape Coast 2027 Sponsorship Deck", 18 pages; replaced on 17 Dec 2026 by a 20-page version with
- * Platinum in place of Headline, places per package and new benefits) and the team's plan draft of 24 Nov 2026; each block
+ * Platinum in place of Headline and new benefits, and on 18 Dec 2026 by the light version, which has the new date, no
+ * places per package and a second phone number) and the team's plan draft of 24 Nov 2026; each block
  * names its source. The deck is a source of facts, never of copy: the words here are our own. Joel confirmed the date,
  * venue and time as final on 14 Dec 2026, then moved the day a week later on 16 Dec 2026, same time and venue. Site settings win where they exist (date, venue, map, register link, theme),
  * so the dashboard can correct the day without a code change.
@@ -12,8 +13,8 @@ import type { BrandTone } from '@/lib/brand';
 import type { ScdSymbolName } from '@/lib/scd-symbols';
 
 /**
- * Saturday 13 February 2027, 10:00 AM to 4:00 PM Ghana time (GMT, so UTC). The deck (p1 and p9) says 6 February; Joel
- * moved the day to the 13th on 16 Dec 2026, same time, same auditorium.
+ * Saturday 13 February 2027, 10:00 AM to 4:00 PM Ghana time (GMT, so UTC). Joel moved the day from 6 February to the
+ * 13th on 16 Dec 2026, same time, same auditorium; the deck of 18 Dec 2026 (p1 and p9) has the new date.
  */
 export const SCD_STARTS_AT = new Date('2027-02-13T10:00:00Z');
 export const SCD_LENGTH_HOURS = 6;
@@ -21,15 +22,17 @@ export const SCD_LENGTH_HOURS = 6;
 /** Deck p1 and p9. */
 export const SCD_VENUE = 'SGS Auditorium, University of Cape Coast';
 
-/** Deck p18. */
+/** Deck p20. */
 export const SCD_CONTACT = {
   email: 'awssbgucc@gmail.com',
-  phone: '053 067 0895',
-  phoneHref: 'tel:+233530670895',
+  phones: [
+    { text: '053 067 0895', href: 'tel:+233530670895' },
+    { text: '059 189 4386', href: 'tel:+233591894386' },
+  ],
   socials: '@awssbgucc on LinkedIn, X and Instagram',
 };
 
-export const SCD_DECK = { href: '/media/scd/scd-cape-coast-2027-sponsorship-deck.pdf', size: '5.7 MB', pages: 20 };
+export const SCD_DECK = { href: '/media/scd/scd-cape-coast-2027-sponsorship-deck.pdf', size: '6.3 MB', pages: 20 };
 
 /**
  * The event's name, as the event's mark reads and as Joel set it (15 Dec 2026): always with AWS in front, never
@@ -165,8 +168,6 @@ export const SCD_BUDGET: { label: string; detail: string; share: number; tone: B
 export type ScdPackage = {
   name: string;
   price: number;
-  /** How many partners the package takes, from the deck. */
-  places: string;
   summary: string;
   includes: string | null;
   /** How the partner is credited on the day. */
@@ -175,12 +176,11 @@ export type ScdPackage = {
   tone: BrandTone;
 };
 
-/** Deck (17 Dec 2026) p12 to p16, highest first. Prices in Ghana cedis. */
+/** Deck (18 Dec 2026) p12 to p16, highest first. Prices in Ghana cedis. */
 export const SCD_PACKAGES: ScdPackage[] = [
   {
     name: 'Platinum Partner',
     price: 10000,
-    places: '2 places',
     summary: 'Our top-tier partners, leading visibility and engagement across the whole event.',
     includes: 'Gold',
     credit: 'Co-presented by',
@@ -198,7 +198,6 @@ export const SCD_PACKAGES: ScdPackage[] = [
   {
     name: 'Gold',
     price: 6000,
-    places: '4 places',
     summary: 'High-visibility partners with stage time and a presence in the hall.',
     includes: 'Silver',
     credit: 'Sponsored by',
@@ -215,7 +214,6 @@ export const SCD_PACKAGES: ScdPackage[] = [
   {
     name: 'Silver',
     price: 3000,
-    places: '5 places',
     summary: 'Partners supporting student learning and access to opportunity.',
     includes: 'Supporter',
     credit: 'Supported by',
@@ -232,12 +230,12 @@ export const SCD_PACKAGES: ScdPackage[] = [
   {
     name: 'Supporter',
     price: 1000,
-    places: 'Open',
     summary: 'Ideal for small businesses and organisations giving back to students.',
     includes: null,
     credit: 'Special thanks',
     benefits: [
-      'Logo on the event page, the sponsor wall and pre-event digital flyers',
+      'Logo and a link on the event website',
+      'Logo on the sponsor wall and pre-event digital flyers',
       'Thank-you from the host at closing',
       'Your link in the post-event email to all attendees',
       'Post-event report with photos',
@@ -250,7 +248,6 @@ export const SCD_PACKAGES: ScdPackage[] = [
 export const SCD_HACKATHON_PARTNER = {
   name: 'Hackathon Partner',
   price: 7000,
-  places: '1 place',
   summary:
     'Covers prizes for the top three teams, trophies and quiz prizes. Teams build online from 11 to 24 January 2027, and the five finalist teams present on the day.',
   benefits: [

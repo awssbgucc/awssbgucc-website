@@ -153,7 +153,7 @@ TODO(joel): confirm every benefit against the current program terms before launc
 Behind the `scdPageEnabled` setting, off by default. Do not switch it on until the event is confirmed.
 
 - Title: `AWS Student Community Day Cape Coast` (COMPLIANCE.md rule 8)
-- The day: Sat 13 Feb 2027, 10:00 AM to 4:00 PM, SGS Auditorium, University of Cape Coast (Joel, 16 Dec 2026; the deck's 6 February is superseded). The dashboard's Settings date wins over the code, so it must say the same.
+- The day: Sat 13 Feb 2027, 10:00 AM to 4:00 PM, SGS Auditorium, University of Cape Coast (Joel, 16 Dec 2026; the deck of 18 Dec 2026 has it too). The dashboard's Settings date wins over the code, so it must say the same.
 - Facts the dashboard does not hold (the programme, packages, budget) live in `src/lib/content/scd.ts`, each with its source.
 
 ### Volunteer page head (Joel, 17 Dec 2026)

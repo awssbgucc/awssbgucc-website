@@ -484,7 +484,6 @@
 .scd-package h3 { font-size: 20px; font-weight: 700; color: var(--color-text-strong); }
 .scd-package-price { font-size: clamp(26px, 2.6vw, 34px); color: var(--color-text-strong); }
 .scd-package-summary { color: var(--color-text-muted); }
-.scd-package-places { justify-self: start; padding: 3px 10px; border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent); border-radius: 12px 12px 12px var(--tip); background: color-mix(in srgb, var(--tone) 12%, transparent); font-size: 12.5px; font-weight: 700; color: var(--tone-text); }
 .scd-package-credit { font-size: 14.5px; color: var(--color-text-muted); }
 .scd-package-credit b { font-weight: 700; color: var(--color-text-strong); }
 .scd-package-includes { color: var(--color-text-muted); }

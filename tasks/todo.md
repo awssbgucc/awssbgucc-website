@@ -1371,3 +1371,13 @@ Still open:
 - [ ] Onboarding (/builder/welcome) keeps its old look until Joel wants it redone
 - [ ] /builder/check-in keeps its old look; members now check in from the ticket on Home and Sessions
 - [ ] The Cloud lab code, the study tracks in roadmaps.ts (COLLAB_TOPICS there is still used) and StudyTrackProgress are no longer shown; delete them in a separate change if Joel agrees
+
+## Sponsorship deck, light version (18 Dec 2026, Joel)
+
+Joel sent the light version of the deck and asked for the tiers and packages to match it, with no place counts on the pages.
+
+- [x] The sponsor page serves the new PDF (6.3 MB, 20 pages); it carries the new date, and nothing under embargo
+- [x] Tiers, prices, one-line descriptions, credits and benefits checked against p12 to p17: Supporter now lists a logo and link on the event website, and the sponsor wall and flyers, as two lines
+- [x] Place counts removed: no badge on the package cards, no "1 place" on Hackathon Partner, and the intro no longer says places are limited. The speaking-slots line went too, as the deck dropped it
+- [x] Contact: the deck's second phone number, 059 189 4386, sits beside the first
+- [x] Checks: typecheck, lint, unit tests, check:copy; the sponsor page at 375 and 1280
