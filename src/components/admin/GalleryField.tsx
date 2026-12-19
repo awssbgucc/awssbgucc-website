@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import { optimizeImageForUpload } from '@/lib/uploads/optimize';
 import { uploadError } from '@/lib/uploads/rules';
 
 /**
@@ -19,17 +20,20 @@ export function GalleryField({ eventId, initial, max }: { eventId: string; initi
     setBusy(true);
     const added: string[] = [];
     for (const [index, file] of files.entries()) {
-      const error = uploadError('events', file.type, file.size);
-      if (error) {
-        setStatus({ text: `${file.name}: ${error}`, error: true });
+      const typeError = uploadError('events', file.type, file.size > 0 ? 1 : 0);
+      if (typeError) {
+        setStatus({ text: `${file.name}: ${typeError}`, error: true });
         continue;
       }
       setStatus({ text: `Uploading ${index + 1} of ${files.length}`, error: false });
       try {
-        const response = await fetch('/api/uploads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ folder: 'events', recordId: eventId, type: file.type, size: file.size }) });
+        const ready = file.size <= 25 * 1024 * 1024 ? await optimizeImageForUpload(file, 'events') : file;
+        const error = uploadError('events', ready.type, ready.size);
+        if (error) throw new Error(error);
+        const response = await fetch('/api/uploads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ folder: 'events', recordId: eventId, type: ready.type, size: ready.size }) });
         const body = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(body.message ?? 'The upload did not start.');
-        const put = await fetch(body.uploadUrl, { method: 'PUT', body: file, headers: { 'content-type': file.type } });
+        const put = await fetch(body.uploadUrl, { method: 'PUT', body: ready, headers: { 'content-type': ready.type } });
         if (!put.ok) throw new Error('The upload failed.');
         added.push(body.publicUrl);
       } catch (error) {

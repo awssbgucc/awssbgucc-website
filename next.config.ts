@@ -50,7 +50,11 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
   // Keep production prerendering within this laptop's memory budget.
   experimental: { cpus: 1 },
+  // Static photos in public/media/ are pre-encoded to WebP by scripts/prepare-media.py, and admin/builder uploads
+  // are resized and compressed to WebP in the browser before going to S3 (src/lib/uploads/optimize.ts). Serving
+  // images directly keeps Vercel Image Optimization transformations at zero.
   images: {
+    unoptimized: true,
     remotePatterns: uploads
       ? [{ protocol: 'https', hostname: uploads.hostname, pathname: '/{events,team,partners,posts,projects,speakers}/**' }]
       : [],

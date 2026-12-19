@@ -4,6 +4,7 @@ import { Trash2, Upload } from 'lucide-react';
 import Image from 'next/image';
 import { useState, type ReactNode } from 'react';
 import { estimateReadingTime } from '@/lib/content/reading';
+import { optimizeImageForUpload } from '@/lib/uploads/optimize';
 import { ACCEPTED_TYPES, uploadError, type UploadFolder } from '@/lib/uploads/rules';
 import { useFieldId, useFormState } from './AdminForm';
 import { RichTextEditor } from './RichTextEditor';
@@ -145,19 +146,22 @@ export function ImageField({ folder, recordId, ...props }: ImageFieldProps) {
   }
 
   async function upload(file: File) {
-    const error = uploadError(folder, file.type, file.size);
-    if (error) return setStatus({ text: error, error: true });
+    const typeError = uploadError(folder, file.type, file.size > 0 ? 1 : 0);
+    if (typeError) return setStatus({ text: typeError, error: true });
     setBusy(true);
     setStatus({ text: 'Uploading', error: false });
     try {
+      const ready = file.size <= 25 * 1024 * 1024 ? await optimizeImageForUpload(file, folder) : file;
+      const error = uploadError(folder, ready.type, ready.size);
+      if (error) throw new UploadFailure(error);
       const response = await fetch('/api/uploads', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ folder, recordId, type: file.type, size: file.size }),
+        body: JSON.stringify({ folder, recordId, type: ready.type, size: ready.size }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new UploadFailure(body.message ?? 'The upload did not start. Try again.');
-      const put = await fetch(body.uploadUrl, { method: 'PUT', body: file, headers: { 'content-type': file.type } });
+      const put = await fetch(body.uploadUrl, { method: 'PUT', body: ready, headers: { 'content-type': ready.type } });
       if (!put.ok) throw new UploadFailure('The upload failed. Try again.');
       setPicked(body.publicUrl);
       setStatus({ text: 'Uploaded. Save to keep it.', error: false });

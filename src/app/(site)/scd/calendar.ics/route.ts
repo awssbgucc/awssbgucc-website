@@ -5,7 +5,7 @@ import { EDITIONS } from '@/lib/editions';
 import { icsFile } from '@/lib/scd-calendar';
 import { SITE_URL } from '@/lib/site';
 
-export const revalidate = 60;
+export const revalidate = 900;
 
 /** The day as a calendar file, for Apple Calendar, Outlook and anything else that opens .ics. Off with the page. */
 export async function GET() {
