@@ -1,8 +1,10 @@
 'use client';
 
-import { Check, Link2 } from 'lucide-react';
+import { Check, Link2, Share2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { HeadingItem } from '@/lib/content/reading';
+import { shareTargets } from '@/lib/share';
+import { SocialIcon } from './SocialIcons';
 
 /** Fixed 3px scroll progress indicator across the top of the viewport while reading an article. */
 export function ReadingProgress() {
@@ -49,12 +51,17 @@ export function ReadingProgress() {
   );
 }
 
-/** Copies the current article URL to the clipboard with polite status feedback. */
-export function SharePostButton() {
+/**
+ * Share a post: one tap for X, LinkedIn, WhatsApp or email with the text and link filled in, a copy button for anywhere
+ * else, and the device's own share sheet where there is one (phones), which reaches Instagram and TikTok too.
+ */
+export function SharePost({ title, url }: { title: string; url: string }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+  const [canShare, setCanShare] = useState(false);
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    setCanShare(typeof navigator.share === 'function');
     return () => {
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     };
@@ -63,7 +70,7 @@ export function SharePostButton() {
   async function handleCopy() {
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(url);
       setStatus('copied');
     } catch {
       setStatus('error');
@@ -71,16 +78,41 @@ export function SharePostButton() {
     timerRef.current = window.setTimeout(() => setStatus('idle'), 2500);
   }
 
-  const label = status === 'copied' ? 'Link copied' : status === 'error' ? 'Unable to copy link' : 'Copy link';
+  async function handleNativeShare() {
+    try {
+      await navigator.share({ title, text: `${title}, from the AWS Student Builder Group at UCC`, url });
+    } catch {
+      // Closing the share sheet rejects; nothing to report.
+    }
+  }
 
   return (
-    <button type="button" onClick={handleCopy} className="reading-share-btn">
-      {status === 'copied' ? <Check size={15} aria-hidden /> : <Link2 size={15} aria-hidden />}
-      <span>{label}</span>
+    <div className="reading-share" role="group" aria-label="Share this article">
+      <span className="reading-share-label">Share</span>
+      {shareTargets(title, url).map((target) => (
+        <a
+          key={target.kind}
+          href={target.href}
+          {...(target.kind === 'email' ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+          className="reading-share-icon"
+          aria-label={target.label}
+          title={target.label}
+        >
+          <SocialIcon kind={target.kind} size={16} />
+        </a>
+      ))}
+      <button type="button" onClick={handleCopy} className="reading-share-icon" aria-label="Copy link" title="Copy link">
+        {status === 'copied' ? <Check size={16} aria-hidden /> : <Link2 size={16} aria-hidden />}
+      </button>
+      {canShare && (
+        <button type="button" onClick={handleNativeShare} className="reading-share-icon" aria-label="More ways to share" title="More">
+          <Share2 size={16} aria-hidden />
+        </button>
+      )}
       <span className="sr-only" role="status">
         {status === 'copied' ? 'Article link copied to clipboard.' : status === 'error' ? 'Could not copy link.' : ''}
       </span>
-    </button>
+    </div>
   );
 }
 

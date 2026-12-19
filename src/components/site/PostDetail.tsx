@@ -7,7 +7,8 @@ import type { Post } from '@/lib/content/types';
 import { formatDate } from '@/lib/format';
 import { Cta } from './Cta';
 import { Markdown } from './Markdown';
-import { ReadingProgress, ReadingToc, SharePostButton } from './ReadingTools';
+import { SITE_URL } from '@/lib/site';
+import { ReadingProgress, ReadingToc, SharePost } from './ReadingTools';
 
 type RelatedEvent = {
   slug: string;
@@ -70,7 +71,7 @@ export function PostDetail({
               </>
             )}
           </p>
-          <SharePostButton />
+          <SharePost title={post.title} url={`${SITE_URL}/blog/${post.slug}`} />
         </div>
       </header>
 
@@ -112,7 +113,7 @@ export function PostDetail({
               <ArrowLeft size={16} aria-hidden />
               <span>Back to all articles</span>
             </Link>
-            <SharePostButton />
+            <SharePost title={post.title} url={`${SITE_URL}/blog/${post.slug}`} />
           </div>
         </div>
 

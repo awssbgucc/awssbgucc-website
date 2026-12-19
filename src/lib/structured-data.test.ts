@@ -11,12 +11,12 @@ describe('homeStructuredData', () => {
   it('gives the group a logo and only the profile links it has', () => {
     const [, org] = homeStructuredData({ meetupUrl: 'https://www.meetup.com/x', linkedinUrl: null, xUrl: 'https://x.com/y' });
     expect(org.logo).toMatch(/\/brand\/sbg-profile-picture-1200\.png$/);
-    expect(org.sameAs).toEqual(['https://www.meetup.com/x', 'https://x.com/y']);
+    expect(org.sameAs).toEqual(['https://www.meetup.com/x', 'https://x.com/y', 'https://www.tiktok.com/@awssbgucc']);
   });
 
-  it('leaves sameAs out when there are no links', () => {
+  it('always lists TikTok, which is not a dashboard setting', () => {
     const [, org] = homeStructuredData({});
-    expect(org).not.toHaveProperty('sameAs');
+    expect(org.sameAs).toEqual(['https://www.tiktok.com/@awssbgucc']);
   });
 });
 

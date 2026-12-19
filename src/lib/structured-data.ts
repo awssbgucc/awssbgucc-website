@@ -1,5 +1,5 @@
 import { BRAND } from '@/lib/brand';
-import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { SITE_NAME, SITE_URL, TIKTOK_URL } from '@/lib/site';
 
 /** The short names people type into search. Google reads them as other names for the site and the group. */
 export const SITE_ALTERNATE_NAMES = ['AWS SBG UCC', 'AWS Student Builder Group UCC', 'AWS SBG at UCC'] as const;
@@ -11,7 +11,7 @@ type Links = { meetupUrl?: string | null; linkedinUrl?: string | null; instagram
  * profiles that belong to it. Google only reads the WebSite block from the home page.
  */
 export function homeStructuredData(links: Links) {
-  const sameAs = [links.meetupUrl, links.linkedinUrl, links.instagramUrl, links.xUrl].filter((u): u is string => !!u);
+  const sameAs = [links.meetupUrl, links.linkedinUrl, links.instagramUrl, links.xUrl, TIKTOK_URL].filter((u): u is string => !!u);
   const site = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',

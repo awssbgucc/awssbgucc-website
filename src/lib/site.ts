@@ -10,3 +10,5 @@ export const DEFAULT_SOCIAL_URLS = {
   instagram: 'https://www.instagram.com/awssbgucc',
   x: 'https://x.com/awssbgucc',
 } as const;
+// TikTok (Joel, 19 Dec 2026). Fixed here, not in Site settings: a settings field needs a migration on Neon first.
+export const TIKTOK_URL = 'https://www.tiktok.com/@awssbgucc';

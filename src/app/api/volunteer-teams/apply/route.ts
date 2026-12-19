@@ -3,7 +3,7 @@ import { recordServerAnalyticsEvent } from '@/lib/analytics';
 import { getSiteSettings } from '@/lib/content/queries';
 import { db } from '@/lib/db';
 import { sendAfterResponse } from '@/lib/email/deliver';
-import { volunteerTeamNotice, volunteerTeamReceipt } from '@/lib/email/messages';
+import { volunteerTeamReceipt } from '@/lib/email/messages';
 import { errorMessage, logError } from '@/lib/log';
 import { withinLimit } from '@/lib/platform/records';
 import { volunteerApplySchema } from '@/lib/validation/volunteer';
@@ -101,7 +101,8 @@ export async function POST(request: Request) {
     const inbox = process.env.CONTACT_TO_EMAIL?.trim() || settings?.email;
     if (inbox) {
       const application = { ...parsed.data, teamName: team.name };
-      sendAfterResponse('volunteer_team', volunteerTeamReceipt(application, inbox), volunteerTeamNotice(application, inbox));
+      // Only the applicant hears back; the team reads applications in the dashboard (Joel, 19 Dec 2026).
+      sendAfterResponse('volunteer_team', volunteerTeamReceipt(application, inbox));
     }
     await recordServerAnalyticsEvent({
       eventType: 'volunteer_apply',

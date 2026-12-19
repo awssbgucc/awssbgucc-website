@@ -6,7 +6,7 @@ import { SCD_SENDER_NAME, sender, type EmailMessage } from './send';
 
 /**
  * Every email the site sends, one builder per moment: a receipt to the person who filled in a form, a notice to the
- * core team's inbox, the newsletter welcome and each campaign.
+ * core team's inbox for contact messages only, the newsletter welcome and each campaign.
  */
 
 const firstName = (name: string) => name.trim().split(/\s+/)[0] || name.trim();
@@ -124,58 +124,14 @@ export function volunteerTeamReceipt(application: VolunteerTeamApplication, team
   };
 }
 
-export function volunteerTeamNotice(application: VolunteerTeamApplication, to: string): EmailMessage {
-  return {
-    to: [to],
-    reply_to: application.email,
-    subject: `New volunteer for the ${application.teamName}: ${application.name}`,
-    text: lines(
-      `Team: ${application.teamName}`,
-      `Name: ${application.name}`,
-      `Email: ${application.email}`,
-      application.phone && `Phone: ${application.phone}`,
-      application.programme && `Programme: ${application.programme}`,
-      application.level && `Level: ${application.level}`,
-      '',
-      application.note,
-      '',
-      `Review it: ${SITE_URL}/admin/team`,
-    ),
-    html: renderEmail({
-      preheader: `${application.name} applied to the ${application.teamName}.`,
-      eyebrow: 'New volunteer application',
-      title: `${application.name} wants to join the ${application.teamName}`,
-      body:
-        details([
-          ['Team', application.teamName],
-          ['Email', application.email],
-          ['Phone', application.phone],
-          ['Programme', application.programme],
-          ['Level', application.level],
-        ]) +
-        label('Why they applied') +
-        quoted(application.note) +
-        paragraph('They got a receipt saying the team lead will get back to them. Reply to this email to answer them.'),
-      cta: { label: 'Open the dashboard', href: `${SITE_URL}/admin/team` },
-      reason: 'Sent when someone applies to a volunteer team on awssbgucc.com.',
-    }),
-  };
-}
-
 // AWS Student Community Day volunteers (/scd/volunteers/apply)
 
 // firstChoice and secondChoice are team names from the database, never typed text: the route maps the chosen slugs.
 export type ScdApplication = {
-  id: string;
   fullName: string;
   email: string;
-  whatsapp: string;
-  programme: string;
-  level: string;
   firstChoice: string;
   secondChoice: string;
-  wantsLead: boolean;
-  motivation: string;
 };
 
 export function scdVolunteerReceipt(application: ScdApplication, event: { when: string }, teamEmail: string): EmailMessage {
@@ -221,52 +177,6 @@ export function scdVolunteerReceipt(application: ScdApplication, event: { when: 
         list(steps, 'scd'),
       cta: { label: 'See the programme', href: `${SITE_URL}/scd` },
       reason: 'You are getting this because you applied to volunteer at AWS Student Community Day Cape Coast. If that was not you, ignore this email.',
-    }),
-  };
-}
-
-export function scdVolunteerNotice(application: ScdApplication, to: string): EmailMessage {
-  const href = `${SITE_URL}/admin/scd/volunteers/${application.id}`;
-  return {
-    from: sender(SCD_SENDER_NAME),
-    to: [to],
-    reply_to: application.email,
-    subject: `New Community Day volunteer: ${application.fullName}`,
-    text: lines(
-      `Name: ${application.fullName}`,
-      `Email: ${application.email}`,
-      `WhatsApp: ${application.whatsapp}`,
-      `Programme: ${application.programme}, level ${application.level}`,
-      `First choice: ${application.firstChoice}`,
-      `Second choice: ${application.secondChoice}`,
-      `Wants to lead: ${application.wantsLead ? 'Yes' : 'No'}`,
-      '',
-      application.motivation,
-      '',
-      `Review it: ${href}`,
-    ),
-    html: renderEmail({
-      identity: 'scd',
-      preheader: `${application.fullName} applied, first choice ${application.firstChoice}.`,
-      eyebrow: 'New volunteer application',
-      title: `${application.fullName} applied to volunteer`,
-      body:
-        details(
-          [
-            ['Email', application.email],
-            ['WhatsApp', application.whatsapp],
-            ['Programme', `${application.programme}, level ${application.level}`],
-            ['First choice', application.firstChoice],
-            ['Second choice', application.secondChoice],
-            ['Wants to lead', application.wantsLead ? 'Yes' : 'No'],
-          ],
-          'scd',
-        ) +
-        label('Why they want to volunteer', 'scd') +
-        quoted(application.motivation, 'scd') +
-        paragraph('They got a receipt saying we will email them about next steps.', 'scd'),
-      cta: { label: 'Review the application', href },
-      reason: 'Sent when someone applies to volunteer at AWS Student Community Day on awssbgucc.com.',
     }),
   };
 }

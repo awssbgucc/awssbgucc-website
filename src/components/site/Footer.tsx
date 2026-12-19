@@ -6,7 +6,7 @@ import { AppearanceRow } from '@/components/ui/ThemeSelector';
 import type { BrandTone } from '@/lib/brand';
 import type { GlyphName } from '@/lib/brand-glyphs';
 import { getSiteSettings } from '@/lib/content/queries';
-import { AWS_EVENT_TERMS_URL } from '@/lib/site';
+import { AWS_EVENT_TERMS_URL, TIKTOK_URL } from '@/lib/site';
 import { SocialIcon, type SocialKind } from './SocialIcons';
 
 // Tiles set in a checkerboard with empty cells between them, as the exports scatter them.
@@ -40,6 +40,7 @@ export async function Footer() {
     ...(s.linkedinUrl ? [{ kind: 'linkedin' as const, href: s.linkedinUrl, label: 'LinkedIn' }] : []),
     ...(s.instagramUrl ? [{ kind: 'instagram' as const, href: s.instagramUrl, label: 'Instagram' }] : []),
     ...(s.xUrl ? [{ kind: 'x' as const, href: s.xUrl, label: 'X' }] : []),
+    { kind: 'tiktok', href: TIKTOK_URL, label: 'TikTok' },
     ...(s.whatsappUrl ? [{ kind: 'whatsapp' as const, href: s.whatsappUrl, label: 'WhatsApp' }] : []),
     { kind: 'email', href: `mailto:${s.email}`, label: `Email ${s.email}` },
   ];

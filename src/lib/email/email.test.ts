@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { contactSchema, isContactTopic } from '@/lib/validation/contact';
 import { escapeHtml } from './layout';
 import { markdownToEmailHtml } from './markdown';
-import { campaignEmail, contactNotice, contactReceipt, newsletterWelcome, scdVolunteerNotice, scdVolunteerReceipt } from './messages';
+import { campaignEmail, contactNotice, contactReceipt, newsletterWelcome, scdVolunteerReceipt } from './messages';
 import { sendEmail, sendEmailBatch, sender, senderAddress } from './send';
 
 const VALID = {
@@ -122,12 +122,11 @@ describe('email content', () => {
   });
 
   it('dresses Community Day mail in the event identity', () => {
-    const application = { id: 'a1', fullName: 'Kofi Boateng', email: 'k@ucc.edu.gh', whatsapp: '+233200000000', programme: 'BSc Computer Science', level: '200', firstChoice: 'Registration', secondChoice: 'Media', wantsLead: false, motivation: 'I want to help.' };
+    const application = { fullName: 'Kofi Boateng', email: 'k@ucc.edu.gh', firstChoice: 'Registration', secondChoice: 'Media' };
     const receipt = scdVolunteerReceipt(application, { when: 'Sat 13 Feb 2027' }, 'team@example.com');
     expect(receipt.from).toMatch(/^AWS Student Community Day Cape Coast </);
     expect(receipt.html).toContain('/brand/email/scd-logo-on-dark.png');
     expect(receipt.html).toContain('Registration');
-    expect(scdVolunteerNotice(application, 'team@example.com').html).toContain('/admin/scd/volunteers/a1');
   });
 
   it('renders a campaign body with headings, lists, emphasis and safe links only', () => {

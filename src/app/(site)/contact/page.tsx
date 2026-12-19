@@ -6,6 +6,7 @@ import { PageIntro } from '@/components/site/PageIntro';
 import { SocialIcon, type SocialKind } from '@/components/site/SocialIcons';
 import { Container } from '@/components/ui/Container';
 import { getSiteSettings } from '@/lib/content/queries';
+import { TIKTOK_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -20,6 +21,7 @@ export default async function ContactPage() {
     { kind: 'linkedin', label: 'LinkedIn', href: s.linkedinUrl },
     { kind: 'instagram', label: 'Instagram', href: s.instagramUrl },
     { kind: 'x', label: 'X', href: s.xUrl },
+    { kind: 'tiktok', label: 'TikTok', href: TIKTOK_URL },
   ];
   const channels = rawChannels.filter((c): c is { kind: SocialKind; label: string; href: string } => !!c.href);
 

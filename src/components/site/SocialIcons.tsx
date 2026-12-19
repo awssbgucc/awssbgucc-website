@@ -1,6 +1,6 @@
 import { Mail } from 'lucide-react';
 
-export type SocialKind = 'meetup' | 'linkedin' | 'github' | 'instagram' | 'x' | 'whatsapp' | 'email';
+export type SocialKind = 'meetup' | 'linkedin' | 'github' | 'instagram' | 'x' | 'tiktok' | 'whatsapp' | 'email';
 
 /** Clean social icons that inherit currentColor so they work in both dark and light themes. */
 export function SocialIcon({ kind, size = 18 }: { kind: SocialKind; size?: number }) {
@@ -33,6 +33,12 @@ export function SocialIcon({ kind, size = 18 }: { kind: SocialKind; size?: numbe
       return (
         <svg {...base} fill="currentColor">
           <path d="M18.244 2.25H21.552L14.325 10.51L22.827 21.75H16.17L10.956 14.933L4.99 21.75H1.68L9.41 12.915L1.254 2.25H8.08L12.793 8.481L18.244 2.25ZM17.083 19.77H18.916L7.084 4.126H5.117L17.083 19.77Z" />
+        </svg>
+      );
+    case 'tiktok':
+      return (
+        <svg {...base} fill="currentColor">
+          <path d="M16.6 2.5h-3.3v13.1a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.4a6.3 6.3 0 1 0 5.3 6.2V8.9a7.6 7.6 0 0 0 4.4 1.4V7a4.4 4.4 0 0 1-4.4-4.5Z" />
         </svg>
       );
     case 'meetup':
