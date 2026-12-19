@@ -1391,3 +1391,6 @@ Joel sent the light version of the deck and asked for the tiers and packages to 
 - [x] Receipts and team notices: contact form, volunteer team applications and Community Day volunteer applications each send a receipt to the person and a notice to the team inbox, after the response. Newsletter welcome redesigned. Two email identities: the group's and Community Day's (src/lib/email/layout.ts). Newsletter sign-ups send no team notice; the subscriber list is in the dashboard.
 - [x] Rich text editor (Tiptap) in place of the Markdown box for posts, newsletters, events, challenges and project write-ups. It still saves Markdown, so pages and emails read old and new texts alike. A "Markdown" view shows the source.
 - [ ] Joel: if `CONTACT_FROM_EMAIL` is set in Amplify, change it to an awssbgucc.com address or delete it.
+- [x] 19 Dec, Joel: no team email for volunteer applications (both forms); only the applicant gets a receipt. Contact messages still notify the team.
+- [x] TikTok (@awssbgucc) in the footer, the contact page and the search profile links. A fixed link in src/lib/site.ts, not a Site settings field, so no migration is needed.
+- [x] Blog posts: "Copy link" became a share row: X, LinkedIn, WhatsApp and email with the title and link filled in, copy link, and the phone's own share sheet (reaches Instagram and TikTok, which have no web share link).
