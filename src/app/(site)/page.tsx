@@ -26,6 +26,7 @@ import { estimateReadingTime, postCategory } from '@/lib/content/reading';
 import { scdEvent } from '@/lib/content/scd';
 import { pastEvents, projectCredit, upcomingEvents } from '@/lib/content/selectors';
 import { formatDate } from '@/lib/format';
+import { homeStructuredData, toJsonLd } from '@/lib/structured-data';
 
 const PARTNER_CALL = [
   {
@@ -90,6 +91,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(homeStructuredData(s)) }} />
       <HeroMosaic meetupUrl={s.meetupUrl} whatsappUrl={s.whatsappUrl} next={next} latest={past[0]} now={now} />
       <GlyphTicker />
 
