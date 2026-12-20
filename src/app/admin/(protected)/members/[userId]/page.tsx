@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AdminForm } from '@/components/admin/AdminForm';
 import { ConfirmAction } from '@/components/admin/ConfirmAction';
-import { TextField } from '@/components/admin/fields';
+import { CheckboxField, SelectField, TextField } from '@/components/admin/fields';
 import { LINK, PageHeader, TABLE, TableWrap, TD, TH, ToggleButton } from '@/components/admin/ui';
 import { Badge, StatusBadge } from '@/components/ui/Badge';
 import { requireRole } from '@/lib/auth';
@@ -11,6 +11,7 @@ import { db } from '@/lib/db';
 import { formatDate } from '@/lib/format';
 import { balances } from '@/lib/platform/engine';
 import { levelFor } from '@/lib/platform/rules';
+import { grantTrackFromMemberPage, revokeTrackAccess } from '../../exams/actions';
 import { adjustMember, deleteMember, messageMember, setMemberStatus } from '../actions';
 
 export const metadata: Metadata = { title: 'Member' };
@@ -31,6 +32,12 @@ export default async function MemberPage({ params, searchParams }: Props) {
           projects: { orderBy: { updatedAt: 'desc' } },
           ledger: { orderBy: { createdAt: 'desc' }, take: 30 },
           redemptions: { orderBy: { createdAt: 'desc' }, include: { reward: { select: { name: true } } } },
+          examTrackAccess: { orderBy: { createdAt: 'desc' }, include: { track: { select: { id: true, code: true, title: true } } } },
+          examAttempts: {
+            orderBy: { startedAt: 'desc' },
+            take: 20,
+            include: { examSet: { select: { title: true, track: { select: { code: true } } } } },
+          },
         },
       },
       referredBy: { select: { displayName: true, userId: true } },
@@ -38,7 +45,12 @@ export default async function MemberPage({ params, searchParams }: Props) {
     },
   });
   if (!profile) notFound();
-  const totals = await balances(userId);
+  const [totals, allTracks] = await Promise.all([
+    balances(userId),
+    db.examTrack.findMany({ orderBy: [{ order: 'asc' }, { code: 'asc' }], select: { id: true, code: true, title: true } }),
+  ]);
+  const grantedTrackIds = new Set(profile.user.examTrackAccess.map((g) => g.trackId));
+  const availableTracks = allTracks.filter((t) => !grantedTrackIds.has(t.id));
   const isAdmin = admin.role === 'ADMIN';
   const { user } = profile;
 
@@ -179,6 +191,72 @@ export default async function MemberPage({ params, searchParams }: Props) {
           </ul>
         </>
       )}
+
+      <h2 className="mb-3 text-lg font-semibold">Practice exams</h2>
+      <div className="mb-10 grid gap-6 lg:grid-cols-2">
+        <div className="border border-border-strong bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold text-text-strong">Granted certification tracks</h3>
+          {user.examTrackAccess.length === 0 ? (
+            <p className="mb-4 text-sm text-text-muted">No exam access granted yet.</p>
+          ) : (
+            <ul className="mb-4 space-y-2 text-sm">
+              {user.examTrackAccess.map((grant) => (
+                <li key={grant.id} className="flex flex-wrap items-center justify-between gap-2 border border-border bg-bg px-3 py-2">
+                  <div>
+                    <Link href={`/admin/exams/tracks/${grant.trackId}/access`} className={LINK}>
+                      {grant.track.code}
+                    </Link>
+                    <span className="ml-2 text-xs text-text-muted">{grant.track.title}</span>
+                  </div>
+                  <ConfirmAction
+                    action={revokeTrackAccess.bind(null, grant.trackId, userId)}
+                    label="Revoke"
+                    question={`Remove ${grant.track.code} access for ${profile.displayName}?`}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+          {availableTracks.length > 0 && (
+            <AdminForm action={grantTrackFromMemberPage.bind(null, userId)} submitLabel="Grant track access">
+              <SelectField
+                name="trackId"
+                label="Add track"
+                defaultValue={availableTracks[0]?.id ?? ''}
+                options={availableTracks.map((t) => ({ value: t.id, label: `${t.code}: ${t.title}` }))}
+              />
+              <TextField name="note" label="Note (optional)" />
+              <CheckboxField name="sendNotification" label="Notify member in portal" defaultChecked />
+            </AdminForm>
+          )}
+        </div>
+
+        <div className="border border-border-strong bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold text-text-strong">Recent exam attempts</h3>
+          {user.examAttempts.length === 0 ? (
+            <p className="text-sm text-text-muted">No attempts yet.</p>
+          ) : (
+            <ul className="space-y-2 text-xs">
+              {user.examAttempts.map((a) => (
+                <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 border border-border bg-bg px-3 py-2">
+                  <div>
+                    <Link href={`/admin/exams/attempts/${a.id}`} className={LINK}>
+                      {a.examSet.track.code}: {a.examSet.title}
+                    </Link>
+                    <span className="block text-text-muted">
+                      {a.mode} | {formatDate(a.startedAt)}
+                      {a.integrityFlagsCount > 0 ? ` | ${a.integrityFlagsCount} flag(s)` : ''}
+                    </span>
+                  </div>
+                  <span className={`font-display font-semibold ${a.passed ? 'text-lime' : a.scorePct !== null ? 'text-warning' : 'text-text-muted'}`}>
+                    {a.scorePct !== null ? `${a.scorePct}%` : 'In progress'}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
 
       <section className="grid max-w-4xl gap-10 border-t border-border pt-8 lg:grid-cols-2">
         <div>

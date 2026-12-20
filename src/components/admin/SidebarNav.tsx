@@ -4,6 +4,7 @@ import {
   Award,
   BarChart3,
   CalendarDays,
+  ClipboardCheck,
   FileText,
   Flag,
   FolderKanban,
@@ -46,6 +47,7 @@ export type AdminIconName =
   | 'sparkles'
   | 'members'
   | 'challenges'
+  | 'exams'
   | 'submissions'
   | 'projects'
   | 'swag'
@@ -71,6 +73,7 @@ const ICONS: Record<AdminIconName, LucideIcon> = {
   sparkles: Sparkles,
   members: UserCheck,
   challenges: Flag,
+  exams: ClipboardCheck,
   submissions: Inbox,
   projects: FolderKanban,
   swag: Package,

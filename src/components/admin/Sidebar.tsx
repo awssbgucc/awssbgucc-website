@@ -39,6 +39,7 @@ export async function Sidebar({ role, email }: { role: Role; email: string }) {
       title: 'Builders',
       links: [
         { href: '/admin/members', label: 'Members', icon: 'members' },
+        { href: '/admin/exams', label: 'Practice exams', icon: 'exams' },
         { href: '/admin/challenges', label: 'Challenges', icon: 'challenges' },
         { href: '/admin/submissions', label: 'Submissions', icon: 'submissions', badge: pendingSubmissions, badgeTone: 'purple' },
         { href: '/admin/projects', label: 'Projects', icon: 'projects', badge: pendingProjects, badgeTone: 'purple' },
