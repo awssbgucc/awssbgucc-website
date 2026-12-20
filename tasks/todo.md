@@ -1394,3 +1394,15 @@ Joel sent the light version of the deck and asked for the tiers and packages to 
 - [x] 19 Dec, Joel: no team email for volunteer applications (both forms); only the applicant gets a receipt. Contact messages still notify the team.
 - [x] TikTok (@awssbgucc) in the footer, the contact page and the search profile links. A fixed link in src/lib/site.ts, not a Site settings field, so no migration is needed.
 - [x] Blog posts: "Copy link" became a share row: X, LinkedIn, WhatsApp and email with the title and link filled in, copy link, and the phone's own share sheet (reaches Instagram and TikTok, which have no web share link).
+
+## AWS certification practice exams (20 Dec 2026, Joel)
+
+Access granted per certification track (`ExamTrackAccess`), anti-copy and dynamic watermark in both modes, tab-switch and fullscreen tracking with optional strike auto-submit in Exam Mode only, manual editor plus JSON/CSV bulk importer, sample CLF-C02 data in dev fixtures only.
+
+- [x] Schema and migration: `ExamTrack`, `ExamDomain`, `ExamSet`, `ExamQuestion`, `ExamOption`, `ExamTrackAccess`, `ExamAttempt`, `ExamResponse`, `ExamIntegrityEvent` plus enums and `User` relations
+- [x] Pure domain logic and tests: AWS exam presets, shuffling and scoring engine (Web Crypto RNG), RFC-4180 CSV/JSON bulk importer, zod validation, server access/grading helpers, 15 unit tests
+- [x] Admin dashboard: `/admin/exams` overview, track/domain presets and management, track access management (individual, event check-ins, emails), set editor, question bank editor and bulk importer, cohort/member results and CSV export, attempt integrity audit, member detail section, sidebar link
+- [x] Builder portal: conditional Exams nav link, `/builder/exams` hub, server-gated exam runner with anti-copy shield, dynamic watermark, fullscreen/tab-switch tracking, autosave, Practice Mode check-answer, results and domain weakness review, retake reshuffling, member data export summary
+- [x] Dev fixtures: sample CLF-C02 track, 4 domains, 10 questions (8 single-choice, 2 multiple-response), access grant for `dev-user-ama` only
+- [x] Checks verified: `prisma generate`, `pnpm db:deploy` on Neon (`20261220210000_add_exam_simulator`, 13 migrations up to date), `pnpm build` (93/93 static pages generated), `pnpm typecheck`, `pnpm lint`, `pnpm test` (502 tests across 31 files), and `pnpm check:copy` (0 errors)
+- [ ] Not yet run: local `pnpm db:fixtures` (dev fixtures stay local-only, never run on Neon) and live browser walkthrough at 375px and 1280px
