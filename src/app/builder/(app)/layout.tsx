@@ -8,6 +8,7 @@ import { Avatar } from '@/components/ui/Avatar';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { PixelMark } from '@/components/ui/brand/PixelMark';
 import { db } from '@/lib/db';
+import { hasAnyExamAccess } from '@/lib/exams/access';
 import { isAdminEmail, requireMember } from '@/lib/member';
 import { currentRecord } from '@/lib/platform/member-data';
 
@@ -24,10 +25,11 @@ function StreakBars({ count }: { count: number }) {
 
 export default async function BuilderLayout({ children }: { children: ReactNode }) {
   const { user, profile } = await requireMember();
-  const [unread, admin, record] = await Promise.all([
+  const [unread, admin, record, hasExams] = await Promise.all([
     db.notification.count({ where: { userId: user.id, readAt: null } }),
     isAdminEmail(user.email),
     currentRecord(user.id),
+    hasAnyExamAccess(user.id),
   ]);
   const { level } = record;
   const levelLabel = level.next === null ? `Level ${level.level}, top level` : `Level ${level.level}, ${record.xp} of ${level.next} XP`;
@@ -68,7 +70,7 @@ export default async function BuilderLayout({ children }: { children: ReactNode 
           </span>
         </Link>
 
-        <SidebarNav unread={unread} />
+        <SidebarNav unread={unread} hasExams={hasExams} />
 
         <div className="mt-auto flex-none border-t border-border px-2 py-3.5 lg:px-5">
           <Link href="/builder/me" className="flex items-center justify-center gap-3 lg:justify-start" aria-label={`${profile.displayName}, your record`}>
@@ -121,7 +123,7 @@ export default async function BuilderLayout({ children }: { children: ReactNode 
         </main>
       </div>
 
-      <TabBar />
+      <TabBar hasExams={hasExams} />
     </div>
   );
 }

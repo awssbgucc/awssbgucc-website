@@ -756,3 +756,18 @@ body {
 .rich-editor-content:focus-visible {
   outline: none;
 }
+
+/* Practice exam anti-copy shield and print suppression. */
+.exam-shield {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media print {
+  .exam-no-print {
+    display: none !important;
+  }
+}

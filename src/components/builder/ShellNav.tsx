@@ -1,11 +1,24 @@
 'use client';
 
-import { Bell, CalendarDays, CodeXml, Home, User, type LucideIcon } from 'lucide-react';
+import { Bell, CalendarDays, ClipboardCheck, CodeXml, Home, User, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { isActive, NAV, NOTIFICATIONS, type IconName, type NavItem } from './nav';
+import { EXAMS_NAV, isActive, NAV, NOTIFICATIONS, type IconName, type NavItem } from './nav';
 
-const ICONS: Record<IconName, LucideIcon> = { home: Home, sessions: CalendarDays, build: CodeXml, me: User, notifications: Bell };
+const ICONS: Record<IconName, LucideIcon> = {
+  home: Home,
+  sessions: CalendarDays,
+  build: CodeXml,
+  exams: ClipboardCheck,
+  me: User,
+  notifications: Bell,
+};
+
+function visibleNavItems(hasExams: boolean): NavItem[] {
+  if (!hasExams) return NAV;
+  // Insert Exams right before Me.
+  return [...NAV.slice(0, 3), EXAMS_NAV, ...NAV.slice(3)];
+}
 
 function SideLink({ item, active, count = 0 }: { item: NavItem; active: boolean; count?: number }) {
   const Icon = ICONS[item.icon];
@@ -34,11 +47,12 @@ function SideLink({ item, active, count = 0 }: { item: NavItem; active: boolean;
 }
 
 /** The sidebar menu: labels on desktop, icons only on the tablet rail. */
-export function SidebarNav({ unread }: { unread: number }) {
+export function SidebarNav({ unread, hasExams = false }: { unread: number; hasExams?: boolean }) {
   const pathname = usePathname();
+  const items = visibleNavItems(hasExams);
   return (
     <nav aria-label="Builder portal" className="grid gap-0.5 px-2.5 py-3">
-      {NAV.map((item) => (
+      {items.map((item) => (
         <SideLink key={item.href} item={item} active={isActive(pathname, item)} />
       ))}
       <div aria-hidden className="mx-3 my-2 h-px bg-border" />
@@ -47,13 +61,14 @@ export function SidebarNav({ unread }: { unread: number }) {
   );
 }
 
-/** The phone tab bar: the four places, fixed to the bottom. */
-export function TabBar() {
+/** The phone tab bar: four places normally, five when the member has exam access. */
+export function TabBar({ hasExams = false }: { hasExams?: boolean }) {
   const pathname = usePathname();
+  const items = visibleNavItems(hasExams);
   return (
     <nav aria-label="Builder portal" className="fixed inset-x-0 bottom-0 z-40 border-t border-border-strong bg-bg pb-[env(safe-area-inset-bottom)] md:hidden">
-      <ul className="grid grid-cols-4">
-        {NAV.map((item) => {
+      <ul className={`grid ${items.length === 5 ? 'grid-cols-5' : 'grid-cols-4'}`}>
+        {items.map((item) => {
           const Icon = ICONS[item.icon];
           const active = isActive(pathname, item);
           return (

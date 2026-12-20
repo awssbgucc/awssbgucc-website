@@ -1,4 +1,4 @@
-export type IconName = 'home' | 'sessions' | 'build' | 'me' | 'notifications';
+export type IconName = 'home' | 'sessions' | 'build' | 'exams' | 'me' | 'notifications';
 
 /** `also` lists pages that live under this place without sharing its address. */
 export type NavItem = { href: string; label: string; icon: IconName; also?: string[] };
@@ -10,6 +10,8 @@ export const NAV: NavItem[] = [
   { href: '/builder/build', label: 'Build', icon: 'build', also: ['/builder/challenges', '/builder/projects'] },
   { href: '/builder/me', label: 'Me', icon: 'me' },
 ];
+
+export const EXAMS_NAV: NavItem = { href: '/builder/exams', label: 'Exams', icon: 'exams' };
 
 export const NOTIFICATIONS: NavItem = { href: '/builder/notifications', label: 'Notifications', icon: 'notifications' };
 
