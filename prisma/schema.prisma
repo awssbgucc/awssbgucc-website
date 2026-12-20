@@ -261,6 +261,8 @@ model User {
   projectKudos     ProjectKudo[]
   projectBookmarks ProjectBookmark[]
   sessionFeedback  SessionFeedback[]
+  examTrackAccess  ExamTrackAccess[]
+  examAttempts     ExamAttempt[]
 
   @@map("user")
 }
@@ -987,4 +989,205 @@ model ScdVolunteerApplication {
   @@index([firstChoiceId])
   @@index([secondChoiceId])
   @@index([meetup])
+}
+
+// AWS certification practice exams and timed exam simulator.
+// Access is granted per certification track: granting a track opens all published sets in that track.
+
+enum ExamQuestionType {
+  SINGLE_CHOICE
+  MULTIPLE_RESPONSE
+}
+
+enum ExamMode {
+  PRACTICE
+  EXAM
+}
+
+enum ExamAttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  EXPIRED
+  TERMINATED
+}
+
+enum ExamIntegrityEventType {
+  TAB_SWITCH
+  WINDOW_BLUR
+  FULLSCREEN_EXIT
+  COPY_ATTEMPT
+  CONTEXT_MENU
+  DEVTOOLS_SHORTCUT
+  PRINT_ATTEMPT
+}
+
+model ExamTrack {
+  id                     String            @id @default(cuid())
+  slug                   String            @unique
+  code                   String            @unique
+  title                  String
+  certLevel              CertLevel         @default(FOUNDATIONAL)
+  description            String?
+  defaultDurationMinutes Int               @default(90)
+  defaultPassingScorePct Int               @default(70)
+  defaultQuestionCount   Int               @default(65)
+  order                  Int               @default(0)
+  updatedBy              String?
+  createdAt              DateTime          @default(now())
+  updatedAt              DateTime          @updatedAt
+  domains                ExamDomain[]
+  sets                   ExamSet[]
+  accessGrants           ExamTrackAccess[]
+}
+
+model ExamDomain {
+  id        String         @id @default(cuid())
+  trackId   String
+  track     ExamTrack      @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  name      String
+  weightPct Int            @default(25)
+  order     Int            @default(0)
+  questions ExamQuestion[]
+
+  @@unique([trackId, name])
+  @@index([trackId, order])
+}
+
+model ExamSet {
+  id                  String         @id @default(cuid())
+  trackId             String
+  track               ExamTrack      @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  slug                String         @unique
+  title               String
+  description         String?
+  durationMinutes     Int            @default(90)
+  passingScorePct     Int            @default(70)
+  questionCount       Int            @default(65)
+  allowPracticeMode   Boolean        @default(true)
+  shuffleQuestions    Boolean        @default(true)
+  shuffleOptions      Boolean        @default(true)
+  // Null means warn and log only in Exam Mode. A positive number auto-submits once major strikes reach it.
+  maxIntegrityStrikes Int?
+  status              Status         @default(DRAFT)
+  order               Int            @default(0)
+  updatedBy           String?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  questions           ExamQuestion[]
+  attempts            ExamAttempt[]
+
+  @@index([trackId, status])
+}
+
+model ExamQuestion {
+  id           String           @id @default(cuid())
+  examSetId    String
+  examSet      ExamSet          @relation(fields: [examSetId], references: [id], onDelete: Cascade)
+  domainId     String
+  domain       ExamDomain       @relation(fields: [domainId], references: [id], onDelete: Restrict)
+  prompt       String
+  type         ExamQuestionType @default(SINGLE_CHOICE)
+  selectCount  Int              @default(1)
+  explanation  String
+  referenceUrl String?
+  active       Boolean          @default(true)
+  order        Int              @default(0)
+  updatedBy    String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  options      ExamOption[]
+  responses    ExamResponse[]
+
+  @@index([examSetId, active])
+  @@index([domainId])
+}
+
+model ExamOption {
+  id          String       @id @default(cuid())
+  questionId  String
+  question    ExamQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  text        String
+  isCorrect   Boolean      @default(false)
+  explanation String?
+  order       Int          @default(0)
+
+  @@index([questionId, order])
+}
+
+model ExamTrackAccess {
+  id        String    @id @default(cuid())
+  trackId   String
+  track     ExamTrack @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  grantedBy String
+  note      String?
+  expiresAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([trackId, userId])
+  @@index([userId])
+  @@index([trackId])
+}
+
+model ExamAttempt {
+  id                  String               @id @default(cuid())
+  examSetId           String
+  examSet             ExamSet              @relation(fields: [examSetId], references: [id], onDelete: Cascade)
+  userId              String
+  user                User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode                ExamMode
+  status              ExamAttemptStatus    @default(IN_PROGRESS)
+  domainFilterId      String?
+  questionOrder       String[]
+  optionOrder         Json
+  totalQuestions      Int
+  answeredCount       Int                  @default(0)
+  correctCount        Int?
+  scorePct            Int?
+  scaledScore         Int?
+  passed              Boolean?
+  integrityFlagsCount Int                  @default(0)
+  majorStrikesCount   Int                  @default(0)
+  startedAt           DateTime             @default(now())
+  expiresAt           DateTime?
+  submittedAt         DateTime?
+  durationSec         Int?
+  responses           ExamResponse[]
+  integrityEvents     ExamIntegrityEvent[]
+
+  @@index([userId, startedAt])
+  @@index([examSetId, status])
+  @@index([userId, examSetId])
+}
+
+model ExamResponse {
+  id                String       @id @default(cuid())
+  attemptId         String
+  attempt           ExamAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionId        String
+  question          ExamQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedOptionIds String[]
+  struckOptionIds   String[]
+  flagged           Boolean      @default(false)
+  isCorrect         Boolean?
+  checkedAt         DateTime?
+  timeSpentSec      Int          @default(0)
+  updatedAt         DateTime     @updatedAt
+
+  @@unique([attemptId, questionId])
+  @@index([attemptId])
+  @@index([questionId])
+}
+
+model ExamIntegrityEvent {
+  id            String                 @id @default(cuid())
+  attemptId     String
+  attempt       ExamAttempt            @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  type          ExamIntegrityEventType
+  questionIndex Int?
+  detail        String?
+  createdAt     DateTime               @default(now())
+
+  @@index([attemptId, createdAt])
 }
