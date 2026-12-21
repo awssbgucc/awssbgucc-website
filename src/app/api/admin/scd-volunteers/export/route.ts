@@ -11,6 +11,7 @@ import { audit } from '@/lib/platform/records';
 export async function GET(request: Request) {
   const admin = await currentAdmin();
   if (!admin) return NextResponse.json({ message: 'Sign in first.' }, { status: 401 });
+  if (admin.role !== 'ADMIN') return NextResponse.json({ message: 'Admin access required.' }, { status: 403 });
 
   const filters = readFilters(Object.fromEntries(new URL(request.url).searchParams));
   const rows = await db.scdVolunteerApplication.findMany({

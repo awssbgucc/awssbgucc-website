@@ -111,7 +111,9 @@ export async function saveExamDomain(trackId: string, domainId: string | null, _
 
   try {
     if (domainId) {
-      await db.examDomain.update({ where: { id: domainId }, data: parsed.data });
+      const existing = await db.examDomain.findFirst({ where: { id: domainId, trackId }, select: { id: true } });
+      if (!existing) return { errors: { form: 'Domain not found in this track.' }, values: formValues(formData) };
+      await db.examDomain.update({ where: { id: existing.id }, data: parsed.data });
     } else {
       await db.examDomain.create({ data: { trackId, ...parsed.data } });
     }
@@ -127,11 +129,11 @@ export async function saveExamDomain(trackId: string, domainId: string | null, _
 
 export async function deleteExamDomain(trackId: string, domainId: string): Promise<void> {
   const admin = await requireRole('ADMIN');
-  const usedCount = await db.examQuestion.count({ where: { domainId } });
-  if (usedCount > 0) return;
-  const domain = await db.examDomain.findUnique({ where: { id: domainId }, select: { name: true } });
+  const domain = await db.examDomain.findFirst({ where: { id: domainId, trackId }, select: { id: true, name: true } });
   if (!domain) return;
-  await db.examDomain.delete({ where: { id: domainId } });
+  const usedCount = await db.examQuestion.count({ where: { domainId: domain.id } });
+  if (usedCount > 0) return;
+  await db.examDomain.delete({ where: { id: domain.id } });
   await audit(admin.email, 'exam.domain.delete', 'ExamTrack', trackId, domain.name);
   revalidateExams(trackId);
 }
@@ -308,6 +310,9 @@ export async function importExamQuestions(
   rawText: string,
 ): Promise<{ ok: true; imported: number } | { ok: false; error: string }> {
   const admin = await requireRole();
+  if (rawText.length > 500_000) {
+    return { ok: false, error: 'Import file is too large (maximum 500 KB).' };
+  }
   const examSet = await db.examSet.findUnique({
     where: { id: examSetId },
     include: {
@@ -332,6 +337,9 @@ export async function importExamQuestions(
   }
   if (parsed.questions.length === 0) {
     return { ok: false, error: 'No valid questions found to import.' };
+  }
+  if (parsed.questions.length > 500) {
+    return { ok: false, error: 'Import at most 500 questions at a time.' };
   }
 
   const domainByName = new Map(examSet.track.domains.map((d) => [d.name.toLowerCase(), d.id]));

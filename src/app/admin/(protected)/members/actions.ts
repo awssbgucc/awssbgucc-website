@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { parseForm, type FormState } from '@/lib/admin/forms';
 import { requireRole } from '@/lib/auth';
+import { normaliseEmail } from '@/lib/auth-rules';
 import { db } from '@/lib/db';
 import { adjustBalance, RuleError } from '@/lib/platform/engine';
 import { audit, notify } from '@/lib/platform/records';
@@ -42,7 +43,7 @@ export async function deleteMember(userId: string) {
   const user = await db.user.findUnique({ where: { id: userId } });
   if (!user) redirect('/admin/members');
   // Admin accounts are removed from Admin users first, so the last admin cannot be deleted from here.
-  if (await db.adminUser.findUnique({ where: { email: user.email } })) redirect(`/admin/members/${userId}?error=admin`);
+  if (await db.adminUser.findUnique({ where: { email: normaliseEmail(user.email) } })) redirect(`/admin/members/${userId}?error=admin`);
   // The cascade removes the project rows; their uploaded images are removed from S3 after the transaction.
   const images = await db.project.findMany({ where: { ownerId: userId, imageUrl: { not: null } }, select: { imageUrl: true } });
   await db.$transaction(async (tx) => {

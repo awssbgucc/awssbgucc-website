@@ -32,7 +32,7 @@ export function Markdown({
             <h3 id={headingAnchors ? slug(nodeText(content)) : undefined}>{content}</h3>
           ),
           a: ({ href, children: content }) => {
-            if (href?.startsWith('/')) return <Link href={href}>{content}</Link>;
+            if (href?.startsWith('/') && !href.startsWith('//')) return <Link href={href}>{content}</Link>;
             if (href && /^https?:\/\//i.test(href)) {
               return (
                 <a href={href} target="_blank" rel="noopener noreferrer">
@@ -40,7 +40,10 @@ export function Markdown({
                 </a>
               );
             }
-            return <a href={href}>{content}</a>;
+            if (href && (href.startsWith('#') || /^mailto:/i.test(href))) {
+              return <a href={href}>{content}</a>;
+            }
+            return <span>{content}</span>;
           },
         }}
       >

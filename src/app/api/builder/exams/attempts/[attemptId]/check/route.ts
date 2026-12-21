@@ -2,12 +2,18 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { assertMemberExamSetAccess } from '@/lib/exams/access';
 import { isResponseCorrect } from '@/lib/exams/engine';
+import { assertSameOrigin } from '@/lib/http';
 import { currentMember } from '@/lib/member';
+import { withinLimit } from '@/lib/platform/records';
 import { checkAnswerSchema } from '@/lib/validation/exam';
 
 export async function POST(request: Request, context: { params: Promise<{ attemptId: string }> }) {
+  if (!assertSameOrigin(request)) return NextResponse.json({ message: 'Cross-origin requests are not allowed.' }, { status: 403 });
   const member = await currentMember();
   if (!member) return NextResponse.json({ message: 'Sign in first.' }, { status: 401 });
+  if (!(await withinLimit(`exam-check:${member.user.id}`, 120, 60_000))) {
+    return NextResponse.json({ message: 'Too many requests. Slow down and try again.' }, { status: 429 });
+  }
 
   const { attemptId } = await context.params;
   let body: unknown;
@@ -34,6 +40,9 @@ export async function POST(request: Request, context: { params: Promise<{ attemp
 
   const access = await assertMemberExamSetAccess(member.user.id, attempt.examSetId);
   if (!access) return NextResponse.json({ message: 'Exam access revoked.' }, { status: 403 });
+  if (!access.examSet.allowPracticeMode) {
+    return NextResponse.json({ message: 'Practice mode is disabled for this exam set.' }, { status: 403 });
+  }
 
   if (attempt.status !== 'IN_PROGRESS') {
     return NextResponse.json({ message: 'This attempt has already ended.' }, { status: 409 });

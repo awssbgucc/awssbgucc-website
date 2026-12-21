@@ -11,9 +11,21 @@ import { startExamAttempt } from './actions';
 
 export const metadata: Metadata = { title: 'Practice exams' };
 
+const EXAM_ERRORS: Record<string, string> = {
+  invalid: 'Could not start exam. Please try again.',
+  no_access: 'You do not have access to this exam.',
+  unavailable: 'This exam set is not available right now.',
+  practice_disabled: 'Practice mode is disabled for this exam set.',
+  no_questions: 'This exam set has no active questions yet.',
+  invalid_domain: 'Selected domain does not belong to this certification track.',
+  empty_domain: 'No active questions are available for the selected domain.',
+  failed: 'Could not start exam. Please try again.',
+};
+
 export default async function BuilderExamsPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { user } = await requireMember();
   const { error } = await searchParams;
+  const errorMessage = error ? (Object.hasOwn(EXAM_ERRORS, error) ? EXAM_ERRORS[error] : EXAM_ERRORS.failed) : null;
   const grants = await getMemberExamHub(user.id);
 
   // Completely gated: members without active track access are redirected back to portal home.
@@ -28,9 +40,9 @@ export default async function BuilderExamsPage({ searchParams }: { searchParams:
         sub="Timed AWS certification simulations and Practice Mode sets assigned to your account. Every retake reshuffles questions and answer choices."
       />
 
-      {error && (
+      {errorMessage && (
         <p role="alert" className="mb-6 border border-danger/50 bg-danger/10 px-4 py-3 text-sm text-danger">
-          {error === 'invalid' ? 'Could not start exam. Please try again.' : error}
+          {errorMessage}
         </p>
       )}
 

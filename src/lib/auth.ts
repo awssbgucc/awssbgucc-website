@@ -6,6 +6,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import {
   authBaseUrlConfig,
+  authTrustedOrigins,
   authUseSecureCookies,
   emailDomainAllowed,
   hasRole,
@@ -16,6 +17,7 @@ import {
   type SignInError,
 } from '@/lib/auth-rules';
 import { db } from '@/lib/db';
+import { portalOpen } from '@/lib/portal-gate';
 
 // Two kinds of people sign in with Google: members and the core team.
 // Anyone with a verified Google email may create a member account (optionally limited by email domain).
@@ -33,6 +35,7 @@ function refuse(code: SignInError): never {
 async function assertCanSignIn(user: { id?: string; email?: string; emailVerified?: boolean } | null | undefined) {
   if (!user?.email || !user.emailVerified) refuse('NOT_VERIFIED');
   if (await findAdmin(user.email)) return;
+  if (!portalOpen()) refuse('PORTAL_CLOSED');
   const settings = await db.siteSettings.findUnique({ where: { id: 1 }, select: { memberEmailDomains: true } });
   if (!emailDomainAllowed(user.email, settings?.memberEmailDomains)) refuse('DOMAIN');
   if (user.id) {
@@ -46,7 +49,7 @@ const configuredSiteUrl = process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC
 export const auth = betterAuth({
   secret: process.env.AUTH_SECRET,
   baseURL: authBaseUrlConfig(configuredSiteUrl, process.env.AUTH_ALLOWED_HOSTS),
-  trustedOrigins: ['http://localhost', 'http://localhost:*', 'http://127.0.0.1', 'http://127.0.0.1:*'],
+  trustedOrigins: authTrustedOrigins(configuredSiteUrl, process.env.AUTH_ALLOWED_HOSTS, process.env.NODE_ENV === 'production'),
   advanced: {
     trustedProxyHeaders: true,
     useSecureCookies: authUseSecureCookies(configuredSiteUrl, process.env.NODE_ENV === 'production'),

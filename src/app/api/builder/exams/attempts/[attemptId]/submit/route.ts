@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { assertMemberExamSetAccess, gradeAndFinalizeAttempt } from '@/lib/exams/access';
+import { assertSameOrigin } from '@/lib/http';
 import { currentMember } from '@/lib/member';
 
-export async function POST(_request: Request, context: { params: Promise<{ attemptId: string }> }) {
+export async function POST(request: Request, context: { params: Promise<{ attemptId: string }> }) {
+  if (!assertSameOrigin(request)) return NextResponse.json({ message: 'Cross-origin requests are not allowed.' }, { status: 403 });
   const member = await currentMember();
   if (!member) return NextResponse.json({ message: 'Sign in first.' }, { status: 401 });
 

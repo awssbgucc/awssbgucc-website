@@ -3,6 +3,7 @@ import { parseForm } from './forms';
 import {
   adminChangeError,
   authBaseUrlConfig,
+  authTrustedOrigins,
   authUseSecureCookies,
   hasRole,
   isRole,
@@ -338,12 +339,31 @@ describe('auth base URL and cookie config', () => {
     expect(config.fallback).toBe('http://localhost:3000');
   });
 
-  it('adds a configured custom domain and extra hosts without duplicating defaults', () => {
+  it('adds a configured custom domain and extra hosts without localhost or wildcard defaults in prod HTTPS', () => {
     const config = authBaseUrlConfig('https://awssbgucc.org/about', 'https://www.awssbgucc.org, preview.awssbgucc.org');
     expect(config.allowedHosts).toContain('awssbgucc.org');
     expect(config.allowedHosts).toContain('www.awssbgucc.org');
     expect(config.allowedHosts).toContain('preview.awssbgucc.org');
+    expect(config.allowedHosts).not.toContain('localhost');
+    expect(config.allowedHosts).not.toContain('localhost:*');
+    expect(config.allowedHosts).not.toContain('*.amplifyapp.com');
     expect(config.fallback).toBe('https://awssbgucc.org');
+  });
+
+  it('builds strict trusted origins in production and keeps localhost in dev or local e2e', () => {
+    const prodOrigins = authTrustedOrigins('https://awssbgucc.org', 'www.awssbgucc.org', true);
+    expect(prodOrigins).toContain('https://awssbgucc.org');
+    expect(prodOrigins).toContain('https://www.awssbgucc.org');
+    expect(prodOrigins).not.toContain('http://localhost');
+    expect(prodOrigins).not.toContain('http://localhost:*');
+
+    const localProdOrigins = authTrustedOrigins('http://localhost:3211', undefined, true);
+    expect(localProdOrigins).toContain('http://localhost:3211');
+    expect(localProdOrigins).toContain('http://localhost:*');
+
+    const devOrigins = authTrustedOrigins('https://awssbgucc.org', undefined, false);
+    expect(devOrigins).toContain('https://awssbgucc.org');
+    expect(devOrigins).toContain('http://localhost:*');
   });
 
   it('keeps HTTP cookies usable for local production e2e and enforces HTTPS cookies otherwise', () => {

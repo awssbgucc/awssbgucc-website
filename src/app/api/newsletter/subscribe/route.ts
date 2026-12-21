@@ -43,8 +43,11 @@ export async function POST(request: Request) {
   }
 
   try {
-    const allowed = await withinLimit(`newsletter:${clientIp(request)}`, RATE_MAX, RATE_WINDOW_MS);
-    if (!allowed) {
+    const [ipAllowed, emailAllowed] = await Promise.all([
+      withinLimit(`newsletter:${clientIp(request)}`, RATE_MAX, RATE_WINDOW_MS),
+      withinLimit(`newsletter-email:${parsed.data.email}`, 3, RATE_WINDOW_MS),
+    ]);
+    if (!ipAllowed || !emailAllowed) {
       return NextResponse.json(
         { ok: false, message: 'Too many subscription attempts. Wait a few minutes and try again.' },
         { status: 429 },
@@ -52,6 +55,10 @@ export async function POST(request: Request) {
     }
   } catch (error) {
     logError('newsletter_rate_limit_error', { message: errorMessage(error) });
+    return NextResponse.json(
+      { ok: false, message: 'We could not process your request right now. Please try again in a moment.' },
+      { status: 503 },
+    );
   }
 
   const { email, name, source } = parsed.data;
@@ -63,8 +70,7 @@ export async function POST(request: Request) {
     }
     return NextResponse.json({
       ok: true,
-      alreadySubscribed: true,
-      message: 'You are already subscribed to AWS SBG UCC updates.',
+      message: 'You are subscribed. We will email you about upcoming sessions, bootcamps and community recaps.',
     });
   }
 
@@ -85,8 +91,7 @@ export async function POST(request: Request) {
       });
 
   if (isEmailConfigured()) {
-    const origin = request.headers.get('origin')?.startsWith('http') ? request.headers.get('origin')! : SITE_URL;
-    const unsubscribeUrl = `${origin}/newsletter/unsubscribe?token=${encodeURIComponent(subscriber.unsubscribeToken)}`;
+    const unsubscribeUrl = `${SITE_URL}/newsletter/unsubscribe?token=${encodeURIComponent(subscriber.unsubscribeToken)}`;
     after(async () => {
       try {
         const settings = await getSiteSettings().catch(() => null);
@@ -107,7 +112,6 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    alreadySubscribed: false,
     message: 'You are subscribed. We will email you about upcoming sessions, bootcamps and community recaps.',
   });
 }

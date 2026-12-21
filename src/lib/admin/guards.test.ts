@@ -48,7 +48,15 @@ function inlineActions(file: string) {
 const files = walk(ROOT);
 const inAdmin = (f: string) => f.includes(`${path.sep}admin${path.sep}`);
 const adminActionFiles = files.filter((f) => inAdmin(f) && f.endsWith('actions.ts'));
-const builderActionFiles = files.filter((f) => f.includes(`${path.sep}builder${path.sep}actions${path.sep}`) && f.endsWith('.ts'));
+const builderActionFiles = files.filter(
+  (f) => f.includes(`${path.sep}builder${path.sep}`) && /\.(ts|tsx)$/.test(f) && /^'use server';/m.test(fs.readFileSync(f, 'utf8')),
+);
+const adminApiRoutes = files.filter((f) => f.includes(`${path.sep}api${path.sep}admin${path.sep}`) && f.endsWith('route.ts'));
+const memberApiRoutes = files.filter(
+  (f) =>
+    (f.includes(`${path.sep}api${path.sep}builder${path.sep}`) || f.includes(`${path.sep}api${path.sep}me${path.sep}`)) &&
+    f.endsWith('route.ts'),
+);
 const adminPages = files.filter((f) => f.includes(`${path.sep}admin${path.sep}(protected)${path.sep}`) && f.endsWith('page.tsx'));
 
 describe('admin server actions', () => {
@@ -114,5 +122,33 @@ describe('admin-only areas', () => {
         for (const args of calls) expect(args).toContain("'ADMIN'");
       });
     }
+  }
+});
+
+describe('API route guards', () => {
+  it('finds admin and member API routes', () => {
+    expect(adminApiRoutes.length).toBeGreaterThan(0);
+    expect(memberApiRoutes.length).toBeGreaterThan(0);
+  });
+
+  for (const file of adminApiRoutes) {
+    it(`${path.relative(ROOT, file)} checks currentAdmin()`, () => {
+      expect(fs.readFileSync(file, 'utf8')).toMatch(/await currentAdmin\(\)/);
+    });
+  }
+
+  const piiExportRoutes = adminApiRoutes.filter(
+    (f) => f.includes(`${path.sep}exams${path.sep}`) || f.includes(`${path.sep}newsletter${path.sep}`) || f.includes(`${path.sep}scd-volunteers${path.sep}`),
+  );
+  for (const file of piiExportRoutes) {
+    it(`${path.relative(ROOT, file)} requires the ADMIN role`, () => {
+      expect(fs.readFileSync(file, 'utf8')).toMatch(/admin\.role\s*!==\s*'ADMIN'/);
+    });
+  }
+
+  for (const file of memberApiRoutes) {
+    it(`${path.relative(ROOT, file)} checks currentMember()`, () => {
+      expect(fs.readFileSync(file, 'utf8')).toMatch(/await currentMember\(\)/);
+    });
   }
 });

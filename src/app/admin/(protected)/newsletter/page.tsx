@@ -34,7 +34,7 @@ const SUB_STATUSES = [
 ];
 
 export default async function AdminNewsletterPage({ searchParams }: Props) {
-  await requireRole();
+  const admin = await requireRole();
   const { tab = 'subscribers', q = '', status = '' } = await searchParams;
   const activeTab = tab === 'campaigns' ? 'campaigns' : 'subscribers';
   const query = q.trim().slice(0, 80);
@@ -70,11 +70,15 @@ export default async function AdminNewsletterPage({ searchParams }: Props) {
       <PageHeader
         title="Newsletter"
         description="Grow your mailing list, export subscribers and send email updates via Resend."
-        secondaryAction={{
-          href: `/api/admin/newsletter/export?status=${subStatus || 'ALL'}`,
-          label: 'Export CSV',
-          external: true,
-        }}
+        secondaryAction={
+          admin.role === 'ADMIN'
+            ? {
+                href: `/api/admin/newsletter/export?status=${subStatus || 'ALL'}`,
+                label: 'Export CSV',
+                external: true,
+              }
+            : undefined
+        }
         action={{ href: '/admin/newsletter/campaigns/new', label: 'Compose update' }}
       />
 

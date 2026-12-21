@@ -36,7 +36,7 @@ export async function assertMemberExamSetAccess(userId: string, examSetId: strin
       },
     },
   });
-  if (!examSet) return null;
+  if (!examSet || examSet.status !== 'PUBLISHED') return null;
   const grant = await assertMemberTrackAccess(userId, examSet.trackId, now);
   if (!grant) return null;
   return { examSet, grant };
@@ -176,6 +176,7 @@ export async function gradeAndFinalizeAttempt(
   targetStatus: 'SUBMITTED' | 'EXPIRED' | 'TERMINATED',
 ): Promise<ExamAttempt | null> {
   return db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT "id" FROM "ExamAttempt" WHERE "id" = ${attemptId} FOR UPDATE`;
     const attempt = await tx.examAttempt.findUnique({
       where: { id: attemptId },
       include: {
@@ -222,8 +223,9 @@ export async function gradeAndFinalizeAttempt(
           data: { isCorrect },
         });
       } else {
-        await tx.examResponse.create({
-          data: {
+        await tx.examResponse.upsert({
+          where: { attemptId_questionId: { attemptId: attempt.id, questionId } },
+          create: {
             attemptId: attempt.id,
             questionId,
             selectedOptionIds: [],
@@ -231,6 +233,7 @@ export async function gradeAndFinalizeAttempt(
             flagged: false,
             isCorrect,
           },
+          update: { isCorrect },
         });
       }
     }

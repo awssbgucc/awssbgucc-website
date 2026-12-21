@@ -4,6 +4,7 @@ import { getSiteSettings } from '@/lib/content/queries';
 import { db } from '@/lib/db';
 import { sendAfterResponse } from '@/lib/email/deliver';
 import { volunteerTeamReceipt } from '@/lib/email/messages';
+import { clientIp, readBodyUpTo } from '@/lib/http';
 import { errorMessage, logError } from '@/lib/log';
 import { withinLimit } from '@/lib/platform/records';
 import { volunteerApplySchema } from '@/lib/validation/volunteer';
@@ -12,33 +13,8 @@ const BODY_LIMIT = 16_000;
 const RATE_WINDOW_MS = 15 * 60 * 1000;
 const RATE_MAX = 5;
 
-async function readUpTo(request: Request, limit: number) {
-  if (Number(request.headers.get('content-length') ?? 0) > limit) return null;
-  if (!request.body) return '';
-  const reader = request.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > limit) {
-      await reader.cancel();
-      return null;
-    }
-    chunks.push(value);
-  }
-  return Buffer.concat(chunks).toString('utf8');
-}
-
-function clientIp(request: Request) {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim().slice(0, 64);
-  return (request.headers.get('x-real-ip') ?? 'unknown').trim().slice(0, 64);
-}
-
 export async function POST(request: Request) {
-  const text = await readUpTo(request, BODY_LIMIT);
+  const text = await readBodyUpTo(request, BODY_LIMIT);
   if (text === null) {
     return NextResponse.json({ ok: false, message: 'Submission payload is too large.' }, { status: 413 });
   }
@@ -66,8 +42,11 @@ export async function POST(request: Request) {
   }
 
   try {
-    const allowed = await withinLimit(`volunteer:${clientIp(request)}`, RATE_MAX, RATE_WINDOW_MS);
-    if (!allowed) {
+    const [ipAllowed, emailAllowed] = await Promise.all([
+      withinLimit(`volunteer:${clientIp(request)}`, RATE_MAX, RATE_WINDOW_MS),
+      withinLimit(`volunteer-email:${parsed.data.email}`, 3, RATE_WINDOW_MS),
+    ]);
+    if (!ipAllowed || !emailAllowed) {
       return NextResponse.json(
         { ok: false, message: 'You have sent several applications recently. Please wait a few minutes before trying again.' },
         { status: 429 },
@@ -75,6 +54,10 @@ export async function POST(request: Request) {
     }
   } catch (error) {
     logError('volunteer_rate_limit_error', { message: errorMessage(error) });
+    return NextResponse.json(
+      { ok: false, message: 'Could not save your application right now. Please try again.' },
+      { status: 503 },
+    );
   }
 
   const team = await db.volunteerTeam.findUnique({ where: { slug: parsed.data.teamSlug } });

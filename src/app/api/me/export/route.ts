@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { safeDownloadFilename } from '@/lib/http';
 import { currentMember } from '@/lib/member';
 import { withinLimit } from '@/lib/platform/records';
 
@@ -60,10 +61,11 @@ export async function GET() {
     sessionFeedback,
     examAttempts,
   };
+  const filename = safeDownloadFilename(`sbg-ucc-${member.profile.handle}.json`, 'sbg-ucc-export.json');
   return new NextResponse(JSON.stringify(body, null, 2), {
     headers: {
       'content-type': 'application/json; charset=utf-8',
-      'content-disposition': `attachment; filename="sbg-ucc-${member.profile.handle}.json"`,
+      'content-disposition': `attachment; filename="${filename}"`,
       'cache-control': 'no-store',
     },
   });
