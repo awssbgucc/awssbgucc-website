@@ -1,11 +1,14 @@
 import { NextResponse } from 'next/server';
 import { currentAdmin } from '@/lib/auth';
 import { db } from '@/lib/db';
+import { safeDownloadFilename } from '@/lib/http';
+import { audit } from '@/lib/platform/records';
 import { escapeCsvCell } from '@/lib/validation/newsletter';
 
 export async function GET(_request: Request, context: { params: Promise<{ setId: string }> }) {
   const admin = await currentAdmin();
   if (!admin) return NextResponse.json({ message: 'Sign in first.' }, { status: 401 });
+  if (admin.role !== 'ADMIN') return NextResponse.json({ message: 'Admin access required.' }, { status: 403 });
 
   const { setId } = await context.params;
   const examSet = await db.examSet.findUnique({
@@ -66,8 +69,10 @@ export async function GET(_request: Request, context: { params: Promise<{ setId:
     ].join(','),
   );
 
+  await audit(admin.email, 'exam.results.export', 'ExamSet', setId, `${attempts.length} rows`);
+
   const csv = [header, ...lines].join('\r\n');
-  const filename = `sbg-ucc-exam-${examSet.track.code.toLowerCase()}-${examSet.slug}.csv`;
+  const filename = safeDownloadFilename(`sbg-ucc-exam-${examSet.track.code.toLowerCase()}-${examSet.slug}.csv`, 'sbg-ucc-exam-results.csv');
   return new NextResponse(csv, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',

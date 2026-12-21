@@ -14,6 +14,7 @@ export const SIGN_IN_ERRORS = {
   DOMAIN: 'Member accounts are open to university email addresses only. Sign in with your student email.',
   SUSPENDED: 'This account is suspended. Email the team if you think this is a mistake.',
   NO_ACCESS: NO_ACCESS_MESSAGE,
+  PORTAL_CLOSED: 'The Builder Portal is not open to members yet.',
 } as const;
 
 export type SignInError = keyof typeof SIGN_IN_ERRORS;
@@ -76,10 +77,13 @@ const DEFAULT_ALLOWED_HOSTS = ['localhost', 'localhost:*', '127.0.0.1', '127.0.0
  * Dynamic Better Auth baseURL configuration.
  * Behind reverse proxies such as AWS Amplify Hosting, Next.js receives an internal localhost request URL, so we
  * trust forwarded proxy headers against an explicit host allowlist instead of letting OAuth fall back to localhost.
+ * When a non-local HTTPS siteUrl is configured, localhost and wildcard amplifyapp.com defaults are excluded unless
+ * explicitly listed in extraHosts.
  */
 export function authBaseUrlConfig(siteUrl: string | null | undefined, extraHosts?: string | null | undefined) {
-  const hosts = new Set<string>(DEFAULT_ALLOWED_HOSTS);
+  const hosts = new Set<string>();
   let fallback = 'http://localhost:3000';
+  let isProdHttps = false;
 
   const trimmedSite = siteUrl?.trim();
   if (trimmedSite) {
@@ -88,10 +92,16 @@ export function authBaseUrlConfig(siteUrl: string | null | undefined, extraHosts
       if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.host) {
         hosts.add(parsed.host);
         fallback = parsed.origin;
+        isProdHttps =
+          parsed.protocol === 'https:' && parsed.hostname !== 'localhost' && parsed.hostname !== '127.0.0.1';
       }
     } catch {
       // Ignore malformed env values and fall back safely to the allowlist defaults.
     }
+  }
+
+  if (!isProdHttps) {
+    for (const host of DEFAULT_ALLOWED_HOSTS) hosts.add(host);
   }
 
   for (const raw of (extraHosts ?? '').split(',')) {
@@ -100,6 +110,48 @@ export function authBaseUrlConfig(siteUrl: string | null | undefined, extraHosts
   }
 
   return { allowedHosts: [...hosts], fallback };
+}
+
+/** Allowed request origins for Better Auth CSRF and origin verification. */
+export function authTrustedOrigins(
+  siteUrl: string | null | undefined,
+  extraHosts?: string | null | undefined,
+  isProd = false,
+): string[] {
+  const origins = new Set<string>();
+  const trimmedSite = siteUrl?.trim();
+  const isLocalSite =
+    !trimmedSite || /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(?:\/|$)/i.test(trimmedSite);
+
+  if (!isProd || isLocalSite) {
+    origins.add('http://localhost');
+    origins.add('http://localhost:*');
+    origins.add('http://127.0.0.1');
+    origins.add('http://127.0.0.1:*');
+  }
+
+  if (trimmedSite) {
+    try {
+      const parsed = new URL(trimmedSite);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        origins.add(parsed.origin);
+      }
+    } catch {
+      // Ignore malformed env values.
+    }
+  }
+
+  for (const raw of (extraHosts ?? '').split(',')) {
+    const cleaned = raw.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+    if (!cleaned) continue;
+    if (/^(?:localhost|127\.0\.0\.1)(?::[\d*]+)?$/i.test(cleaned)) {
+      origins.add(`http://${cleaned}`);
+    } else {
+      origins.add(`https://${cleaned}`);
+    }
+  }
+
+  return [...origins];
 }
 
 /** Keeps plain HTTP cookie compatibility for local e2e production runs while enforcing secure cookies on HTTPS. */

@@ -142,6 +142,15 @@ describe('email content', () => {
     const campaign = campaignEmail({ email: 'a@b.co', subscriberName: 'Esi Owusu', subject: 'December', body: 'Hello', unsubscribeUrl: 'https://x/u?t=1' });
     expect(campaign.headers?.['List-Unsubscribe']).toBe('<https://x/u?t=1>');
     expect(campaign.text).toContain('Hi Esi,');
+    const phishing = campaignEmail({
+      email: 'a@b.co',
+      subscriberName: 'https://evil.example/claim',
+      subject: 'December',
+      body: 'Hello',
+      unsubscribeUrl: 'https://x/u?t=1',
+    });
+    expect(phishing.text).not.toContain('evil.example');
+    expect(phishing.html).not.toContain('evil.example');
     expect(newsletterWelcome({ email: 'a@b.co', unsubscribeUrl: 'https://x/u' }).html).toContain('Unsubscribe');
   });
 });

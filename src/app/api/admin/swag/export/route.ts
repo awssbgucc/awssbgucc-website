@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { currentAdmin } from '@/lib/auth';
 import { db } from '@/lib/db';
+import { audit } from '@/lib/platform/records';
 import { escapeCsvCell } from '@/lib/validation/newsletter';
 
 export async function GET() {
@@ -8,6 +9,8 @@ export async function GET() {
   if (!admin) return NextResponse.json({ message: 'Sign in first.' }, { status: 401 });
 
   const items = await db.swagItem.findMany({ orderBy: [{ category: 'asc' }, { name: 'asc' }] });
+
+  await audit(admin.email, 'swag.export', 'SwagItem', 'list', `${items.length} rows`);
 
   const header = ['name', 'category', 'quantity', 'unitLabel', 'receivedTotal', 'distributedTotal', 'lowStockThreshold', 'notes', 'updatedBy', 'updatedAt'].join(',');
   const lines = items.map((item) =>

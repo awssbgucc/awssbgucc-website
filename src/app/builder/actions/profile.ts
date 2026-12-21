@@ -80,7 +80,7 @@ const FIELDS: Record<CustomKind, 'bannerKey' | 'accentKey' | 'frameKey' | 'title
 /** Applies a customisation the member owns. The server checks ownership; the form only offers owned options. */
 export async function applyCustomisation(kind: CustomKind, key: string) {
   const { user } = await requireMember();
-  if (!(kind in FIELDS)) return;
+  if (!Object.hasOwn(FIELDS, kind)) return;
   if (kind === 'TITLE' && key === '') {
     await db.memberProfile.update({ where: { userId: user.id }, data: { titleKey: null } });
   } else {

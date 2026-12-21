@@ -9,7 +9,7 @@ import { db } from '@/lib/db';
 import { campaignEmail } from '@/lib/email/messages';
 import { isEmailConfigured, sendEmail, sendEmailBatch } from '@/lib/email/send';
 import { errorMessage, logError } from '@/lib/log';
-import { audit } from '@/lib/platform/records';
+import { audit, withinLimit } from '@/lib/platform/records';
 import { SITE_URL } from '@/lib/site';
 import { adminSubscriberSchema, newsletterCampaignSchema } from '@/lib/validation/newsletter';
 
@@ -45,6 +45,9 @@ export async function addSubscriber(_state: FormState, formData: FormData): Prom
 
 export async function toggleSubscriberStatus(id: string, nextStatus: 'SUBSCRIBED' | 'UNSUBSCRIBED') {
   const admin = await requireRole();
+  if (nextStatus !== 'SUBSCRIBED' && nextStatus !== 'UNSUBSCRIBED') {
+    throw new Error('Unknown subscriber status.');
+  }
   const subscriber = await db.newsletterSubscriber.update({
     where: { id },
     data: {
@@ -143,6 +146,9 @@ export async function sendCampaign(id: string): Promise<CampaignSendState> {
   const admin = await requireRole();
   if (!isEmailConfigured()) {
     return { error: 'Resend is not configured yet. Add RESEND_API_KEY in your environment variables before broadcasting.' };
+  }
+  if (!(await withinLimit(`newsletter-send:${id}`, 1, 60_000))) {
+    return { error: 'This campaign is already being sent. Please wait a moment.' };
   }
 
   const [campaign, subscribers, settings] = await Promise.all([

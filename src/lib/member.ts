@@ -4,6 +4,7 @@ import { cache } from 'react';
 import { auth } from '@/lib/auth';
 import { normaliseEmail } from '@/lib/auth-rules';
 import { db } from '@/lib/db';
+import { gatePortal, portalOpen } from '@/lib/portal-gate';
 
 // Guards for the builder portal. Call one first in every portal page, server action and member API route.
 // They never grant admin rights: those come only from requireRole() in src/lib/auth.ts.
@@ -18,6 +19,7 @@ export const isAdminEmail = cache(async (email: string) => !!(await db.adminUser
 
 /** Signed in and not suspended. The profile may not exist yet: use this only for onboarding. */
 export async function requireUser() {
+  await gatePortal();
   const user = await sessionUser();
   if (!user) redirect('/sign-in');
   const profile = await db.memberProfile.findUnique({ where: { userId: user.id } });
@@ -36,6 +38,7 @@ export async function requireMember() {
 export async function currentMember() {
   const user = await sessionUser();
   if (!user) return null;
+  if (!portalOpen() && !(await isAdminEmail(user.email))) return null;
   const profile = await db.memberProfile.findUnique({ where: { userId: user.id } });
   return profile?.onboardedAt && profile.status === 'ACTIVE' ? { user, profile } : null;
 }

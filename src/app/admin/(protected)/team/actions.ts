@@ -25,6 +25,9 @@ export async function saveMember(id: string | null, _state: FormState, formData:
     await db.teamMember.create({ data: { ...data, order: (last._max.order ?? 0) + 1 } });
   }
   await deleteUnused([existing?.photoUrl], [data.photoUrl]);
+  revalidatePath('/admin/team');
+  revalidatePath('/team');
+  revalidatePath('/');
   redirect('/admin/team');
 }
 
@@ -32,6 +35,8 @@ export async function toggleMember(id: string, active: boolean) {
   const admin = await requireRole();
   await db.teamMember.update({ where: { id }, data: { active, updatedBy: admin.email } });
   revalidatePath('/admin/team');
+  revalidatePath('/team');
+  revalidatePath('/');
 }
 
 export async function moveMember(id: string, direction: 'up' | 'down') {
@@ -40,12 +45,17 @@ export async function moveMember(id: string, direction: 'up' | 'down') {
   const ids = moveInList(members.map((m) => m.id), id, direction);
   await db.$transaction(ids.map((memberId, index) => db.teamMember.update({ where: { id: memberId }, data: { order: index + 1, updatedBy: admin.email } })));
   revalidatePath('/admin/team');
+  revalidatePath('/team');
+  revalidatePath('/');
 }
 
 export async function deleteMember(id: string) {
   await requireRole();
   const member = await db.teamMember.delete({ where: { id } });
   await deleteUnused([member.photoUrl]);
+  revalidatePath('/admin/team');
+  revalidatePath('/team');
+  revalidatePath('/');
   redirect('/admin/team');
 }
 

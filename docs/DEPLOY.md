@@ -64,13 +64,13 @@ Anyone may read files in the five upload folders. Nothing else in the bucket is 
 
 ### CORS
 
-The browser PUTs to S3 from the dashboard, so the bucket must allow the site's origin. Add the production origin when the domain is known (Phase 7).
+The browser PUTs to S3 from the dashboard, so the bucket must allow the production site's origin only. Never use `*`. Add `http://localhost:3000` only if testing uploads locally against a dev bucket.
 
 ```json
 {
   "CORSRules": [
     {
-      "AllowedOrigins": ["http://localhost:3000"],
+      "AllowedOrigins": ["https://awssbgucc.com"],
       "AllowedMethods": ["PUT"],
       "AllowedHeaders": ["content-type"],
       "MaxAgeSeconds": 3000
@@ -78,6 +78,10 @@ The browser PUTs to S3 from the dashboard, so the bucket must allow the site's o
   ]
 }
 ```
+
+### Lifecycle rule
+
+Add an S3 lifecycle rule to abort incomplete multipart uploads after 1 day so abandoned browser uploads do not accumulate storage costs.
 
 ### IAM policy for the app
 
@@ -140,6 +144,7 @@ Not done yet, and each needs Joel:
 4. **Google OAuth.** Members sign in with the same Google client as admins. If the OAuth consent screen is in testing mode, only listed test users can sign in; publish the consent screen before opening the portal to members.
 5. **Data protection.** See the TODO(joel) in `src/app/(site)/privacy/page.tsx` before opening the portal.
 6. **Opening it (18 Dec 2026).** The live site shows a coming soon page at /portal in place of /builder, /sign-in and invite links; admins still get in, so the team can refine it on live data. Set `PORTAL_OPEN=true` in the Amplify environment and redeploy to open it to members (the value is read at build time).
+7. **Database TLS.** Production `DATABASE_URL` and `DIRECT_URL` on Neon must require TLS (`sslmode=require`).
 
 ### Local development database
 

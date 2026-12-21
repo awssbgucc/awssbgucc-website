@@ -222,7 +222,8 @@ export function campaignEmail({
   unsubscribeUrl: string;
   replyTo?: string;
 }): EmailMessage {
-  const greeting = subscriberName ? `Hi ${firstName(subscriberName)},` : null;
+  const safe = subscriberName ? safeFirstName(subscriberName) : null;
+  const greeting = safe ? `Hi ${safe},` : null;
   return {
     to: [email],
     ...(replyTo ? { reply_to: replyTo } : {}),

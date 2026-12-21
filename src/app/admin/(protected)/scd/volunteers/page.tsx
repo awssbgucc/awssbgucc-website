@@ -223,13 +223,15 @@ export default async function ScdVolunteersAdminPage({ searchParams }: Props) {
               Clear filters
             </Link>
           )}
-          <a
-            href={`/api/admin/scd-volunteers/export${query}`}
-            className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-md border border-border-strong bg-card px-4 text-sm font-medium text-text-strong transition-colors hover:border-text-muted hover:bg-card-raised"
-          >
-            <Download aria-hidden size={15} />
-            {!filtered ? 'Export all (CSV)' : rows.length === 1 ? 'Export this one (CSV)' : `Export these ${rows.length} (CSV)`}
-          </a>
+          {isAdmin && (
+            <a
+              href={`/api/admin/scd-volunteers/export${query}`}
+              className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-md border border-border-strong bg-card px-4 text-sm font-medium text-text-strong transition-colors hover:border-text-muted hover:bg-card-raised"
+            >
+              <Download aria-hidden size={15} />
+              {!filtered ? 'Export all (CSV)' : rows.length === 1 ? 'Export this one (CSV)' : `Export these ${rows.length} (CSV)`}
+            </a>
+          )}
         </div>
       </form>
 

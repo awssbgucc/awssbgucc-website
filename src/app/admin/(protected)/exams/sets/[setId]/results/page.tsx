@@ -11,7 +11,7 @@ import { formatDate } from '@/lib/format';
 export const metadata: Metadata = { title: 'Exam results' };
 
 export default async function ExamSetResultsPage({ params }: { params: Promise<{ setId: string }> }) {
-  await requireRole();
+  const admin = await requireRole();
   const { setId } = await params;
 
   const examSet = await db.examSet.findUnique({
@@ -161,7 +161,11 @@ export default async function ExamSetResultsPage({ params }: { params: Promise<{
       <PageHeader
         title={`${examSet.title}: results`}
         description={`${examSet.track.code} | ${examSet.passingScorePct}% pass threshold | ${examSet.track._count.accessGrants} member(s) granted track access`}
-        secondaryAction={{ href: `/api/admin/exams/${examSet.id}/export`, label: 'Export CSV', external: true }}
+        secondaryAction={
+          admin.role === 'ADMIN'
+            ? { href: `/api/admin/exams/${examSet.id}/export`, label: 'Export CSV', external: true }
+            : undefined
+        }
         action={{ href: `/admin/exams/sets/${examSet.id}/questions`, label: 'Manage questions' }}
       />
 

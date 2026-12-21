@@ -9,6 +9,7 @@ import { db } from '@/lib/db';
 import { sendAfterResponse } from '@/lib/email/deliver';
 import { scdVolunteerReceipt } from '@/lib/email/messages';
 import { formatDate } from '@/lib/format';
+import { clientIp, readBodyUpTo } from '@/lib/http';
 import { errorMessage, logError } from '@/lib/log';
 import { withinLimit } from '@/lib/platform/records';
 import { SCD_COMMUNITY, scdApplicationRequestSchema, validateApplication, type ScdCommunityChannel } from '@/lib/validation/scd-volunteer';
@@ -20,31 +21,6 @@ const RATE_MAX = 20;
 // Six screens cannot be filled in faster than this by a person.
 const MIN_ELAPSED_MS = 15_000;
 
-async function readUpTo(request: Request, limit: number) {
-  if (Number(request.headers.get('content-length') ?? 0) > limit) return null;
-  if (!request.body) return '';
-  const reader = request.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > limit) {
-      await reader.cancel();
-      return null;
-    }
-    chunks.push(value);
-  }
-  return Buffer.concat(chunks).toString('utf8');
-}
-
-function clientIp(request: Request) {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim().slice(0, 64);
-  return (request.headers.get('x-real-ip') ?? 'unknown').trim().slice(0, 64);
-}
-
 const reply = (status: number, body: Record<string, unknown>) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
 /**
@@ -53,7 +29,7 @@ const reply = (status: number, body: Record<string, unknown>) => NextResponse.js
  * answers as saved without saving twice; a second application from the same email address is refused.
  */
 export async function POST(request: Request) {
-  const text = await readUpTo(request, BODY_LIMIT);
+  const text = await readBodyUpTo(request, BODY_LIMIT);
   if (text === null) return reply(413, { ok: false, message: 'That application is too large to send. Shorten your written answers and try again.' });
 
   let raw: unknown;
@@ -86,6 +62,7 @@ export async function POST(request: Request) {
     }
   } catch (error) {
     logError('scd_volunteer_rate_limit_error', { message: errorMessage(error) });
+    return reply(503, { ok: false, message: 'We could not save your application just now. Your answers are still here: try again in a moment.' });
   }
 
   // A retry of an application that was saved: say so again.

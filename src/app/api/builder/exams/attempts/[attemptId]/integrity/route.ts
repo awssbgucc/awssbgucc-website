@@ -2,10 +2,13 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { assertMemberExamSetAccess, expireAttemptIfNeeded, gradeAndFinalizeAttempt } from '@/lib/exams/access';
 import { isMajorIntegrityEvent } from '@/lib/exams/engine';
+import { assertSameOrigin } from '@/lib/http';
 import { currentMember } from '@/lib/member';
+import { withinLimit } from '@/lib/platform/records';
 import { integrityEventSchema } from '@/lib/validation/exam';
 
 export async function POST(request: Request, context: { params: Promise<{ attemptId: string }> }) {
+  if (!assertSameOrigin(request)) return NextResponse.json({ message: 'Cross-origin requests are not allowed.' }, { status: 403 });
   const member = await currentMember();
   if (!member) return NextResponse.json({ message: 'Sign in first.' }, { status: 401 });
 
@@ -40,6 +43,10 @@ export async function POST(request: Request, context: { params: Promise<{ attemp
       majorStrikesCount: attempt.majorStrikesCount,
       maxIntegrityStrikes: access.examSet.maxIntegrityStrikes,
     });
+  }
+
+  if (!(await withinLimit(`exam-integrity:${attempt.id}`, 60, 5 * 60_000))) {
+    return NextResponse.json({ message: 'Too many integrity events recorded.' }, { status: 429 });
   }
 
   const isMajor = attempt.mode === 'EXAM' && isMajorIntegrityEvent(parsed.data.type);

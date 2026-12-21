@@ -1,9 +1,13 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { db } from '@/lib/db';
-import { readBodyUpTo } from '@/lib/http';
+import { clientIp, readBodyUpTo } from '@/lib/http';
+import { errorMessage, logError } from '@/lib/log';
+import { withinLimit } from '@/lib/platform/records';
 
 const BODY_LIMIT = 4_000;
+const RATE_WINDOW_MS = 15 * 60 * 1000;
+const RATE_MAX = 30;
 
 const unsubscribeSchema = z.object({
   token: z.string().trim().min(8, 'Missing unsubscribe token.').max(120),
@@ -28,6 +32,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, message: 'This unsubscribe link is invalid.' }, { status: 400 });
   }
 
+  try {
+    const allowed = await withinLimit(`unsubscribe:${clientIp(request)}`, RATE_MAX, RATE_WINDOW_MS);
+    if (!allowed) {
+      return NextResponse.json({ ok: false, message: 'Too many requests. Wait a few minutes and try again.' }, { status: 429 });
+    }
+  } catch (error) {
+    logError('newsletter_unsubscribe_rate_limit_error', { message: errorMessage(error) });
+    return NextResponse.json({ ok: false, message: 'Could not update your subscription right now.' }, { status: 503 });
+  }
+
   const subscriber = await db.newsletterSubscriber.findUnique({ where: { unsubscribeToken: parsed.data.token } });
   if (!subscriber) {
     return NextResponse.json({ ok: false, message: 'This unsubscribe link could not be found.' }, { status: 404 });
@@ -46,6 +60,5 @@ export async function POST(request: Request) {
   return NextResponse.json({
     ok: true,
     status: updated.status,
-    email: updated.email,
   });
 }
