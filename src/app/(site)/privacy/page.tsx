@@ -40,8 +40,8 @@ const SECTIONS: { title: string; body: string[] }[] = [
   {
     title: 'Volunteer applications',
     body: [
-      'When you apply to volunteer, we store the answers you give: your name, email address, WhatsApp number, programme and level, where you stay if you tell us, your LinkedIn and any other profile links, your Meetup membership answers, your experience and skills, your team choices and written answers, your consent choices and how you heard about us.',
-      'Only the core team sees them, in the dashboard. They use them to review applications, check Meetup membership and coordinate volunteers, and they add a decision and notes that you do not see. Applications are never shown on the public site.',
+      'When you apply to volunteer, we store the answers you give: your name, email address, WhatsApp number, programme and level, where you stay if you tell us, your LinkedIn and any other profile links, whether you have registered for the event on Meetup, your experience and skills, your team choices and written answers, your consent choices and how you heard about us.',
+      'Only the core team sees them, in the dashboard. They use them to review applications, check Meetup registrations and coordinate volunteers, and they add a decision and notes that you do not see. Applications are never shown on the public site.',
       'To correct or remove your application, email us.',
     ],
   },

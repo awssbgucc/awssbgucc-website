@@ -14,6 +14,7 @@ import {
   SCD_MEDIA_TEAM,
   SCD_RESIDENCES,
   SCD_SKILLS,
+  SCD_SOCIALS,
   SCD_STEPS,
   SCD_TECH_AREAS,
   SCD_TECH_TEAM,
@@ -38,7 +39,10 @@ export type ApplyTeam = { slug: string; name: string; summary: string };
 type Props = {
   teams: ApplyTeam[];
   programmes: readonly string[];
-  links: { meetup: string; whatsapp: string | null; linkedin: string | null; instagram: string | null };
+  /** register is the event's Meetup page, where applicants register for the day. */
+  links: { meetup: string; register: string; whatsapp: string | null; linkedin: string | null; instagram: string | null };
+  /** Who to call when registering on Meetup goes wrong. */
+  registrationHelp: { text: string; href: string };
   contactEmail: string;
   facts: { target: number; teamCount: number; day: string; closes: string; selection: string; minutes: string };
   codeOfConductHref: string;
@@ -93,7 +97,7 @@ type Saved = { answers: ScdApplicationInput; screen: Screen; key: string; starte
  * (lib/validation/scd-volunteer.ts) and kept in this browser tab until the application is saved, so a reload or a
  * failed submission loses nothing.
  */
-export function ScdApplyForm({ teams, programmes, links, contactEmail, facts, codeOfConductHref, privacyHref, testMode, initialFirst }: Props) {
+export function ScdApplyForm({ teams, programmes, links, registrationHelp, contactEmail, facts, codeOfConductHref, privacyHref, testMode, initialFirst }: Props) {
   const [screen, setScreen] = useState<Screen>('intro');
   const [answers, setAnswers] = useState<ScdApplicationInput>(() => ({ ...EMPTY_APPLICATION, firstChoice: initialFirst ?? '' }));
   const [checked, setChecked] = useState<Set<ScdStepId>>(new Set());
@@ -180,7 +184,8 @@ export function ScdApplyForm({ teams, programmes, links, contactEmail, facts, co
     if (serverErrors[key]) return serverErrors[key] ?? null;
     const step = stepOf(key);
     const base = key.split('.')[0] as Field;
-    const value = key.includes('.') ? answers.portfolio[Number(key.split('.')[1])] : answers[base];
+    const part = key.split('.')[1];
+    const value = !part ? answers[base] : base === 'socials' ? answers.socials[part as keyof ScdApplicationInput['socials']] : answers.portfolio[Number(part)];
     const filled = typeof value === 'string' ? value.trim() !== '' : false;
     if ((step && checked.has(step)) || (touched.has(key) && filled)) return live[key] ?? null;
     return null;
@@ -287,7 +292,6 @@ export function ScdApplyForm({ teams, programmes, links, contactEmail, facts, co
   }
 
   const stepIndex = PROGRESS.indexOf(screen);
-  const asksMeetupName = answers.meetupMember === 'yes' || (answers.meetupMember === 'no' && answers.meetupJoined === 'yes');
   const stepMeta = SCD_STEPS.find((s) => s.id === screen);
   const picked = [answers.firstChoice, answers.secondChoice];
   const teamName = (slug: string) => teams.find((t) => t.slug === slug)?.name ?? '';
@@ -511,30 +515,44 @@ export function ScdApplyForm({ teams, programmes, links, contactEmail, facts, co
                       hint
                     />
                   </Question>
-                  <Question {...q('otherSocial')} label="Other social media profiles" optional hint="Instagram, X, TikTok or anything else you want to share. One is plenty.">
-                    <TextInput
-                      id="otherSocial"
-                      value={answers.otherSocial}
-                      onChange={(v) => update('otherSocial', v)}
-                      placeholder="@yourname on Instagram"
-                      maxLength={LIMITS.social + 20}
-                      error={errorFor('otherSocial')}
-                      hint
-                    />
+                  <Question id="socials" label="Other social media profiles" optional hint="Fill in any you use." group error={null}>
+                    <div className="scd-apply-socials">
+                      {SCD_SOCIALS.map((social) => (
+                        <Question key={social.key} {...q(`socials.${social.key}`)} label={social.label}>
+                          <TextInput
+                            id={`socials-${social.key}`}
+                            value={answers.socials[social.key]}
+                            onChange={(v) => {
+                              update('socials', { ...answers.socials, [social.key]: v });
+                              const key = `socials.${social.key}`;
+                              if (serverErrors[key]) setServerErrors((prev) => without(prev, key));
+                            }}
+                            onBlur={blur(`socials.${social.key}`)}
+                            placeholder={social.placeholder}
+                            maxLength={LIMITS.social + 20}
+                            error={errorFor(`socials.${social.key}`)}
+                          />
+                        </Question>
+                      ))}
+                    </div>
                   </Question>
                 </>
               )}
 
               {screen === 'meetup' && (
                 <>
-                  <Question {...q('meetupMember')} label="Are you a member of AWS Student Builder Group at UCC on Meetup?" group>
+                  <p className="scd-apply-lead">
+                    Applicants who have registered for AWS Student Community Day Cape Coast 2027 on Meetup get priority. We check every application against
+                    the event’s registrations.
+                  </p>
+                  <Question {...q('meetupMember')} label="Have you registered for the event on Meetup?" group>
                     <Choices
                       name="meetupMember"
                       value={answers.meetupMember}
                       onChange={(v) => update('meetupMember', v as ScdApplicationInput['meetupMember'])}
                       options={[
-                        { value: 'yes', label: 'Yes, I’m already a member.' },
-                        { value: 'no', label: 'No, I’m not a member yet.' },
+                        { value: 'yes', label: 'Yes, I’ve registered.' },
+                        { value: 'no', label: 'No, not yet.' },
                       ]}
                       error={errorFor('meetupMember')}
                     />
@@ -543,19 +561,22 @@ export function ScdApplyForm({ teams, programmes, links, contactEmail, facts, co
                   {answers.meetupMember === 'no' && (
                     <>
                       <div className="scd-apply-callout tone-blue">
-                        <p>Join our Meetup group before completing your application. We’ll use your Meetup profile to verify your membership.</p>
-                        <a href={links.meetup} target="_blank" rel="noopener noreferrer" className="scd-btn scd-btn-primary">
-                          <span>Join AWS Student Builder Group at UCC on Meetup</span>
+                        <p>Registration is free. Register on the event’s Meetup page, then come back to this tab to carry on.</p>
+                        <a href={links.register} target="_blank" rel="noopener noreferrer" className="scd-btn scd-btn-primary">
+                          <span>Register for free on Meetup</span>
                         </a>
                         <p className="scd-apply-small">It opens in a new tab, so this form stays as it is.</p>
+                        <p>
+                          If registering gives you trouble, contact <a href={registrationHelp.href}>{registrationHelp.text}</a>.
+                        </p>
                       </div>
-                      <Question {...q('meetupJoined')} label="Have you joined the Meetup group?" group>
+                      <Question {...q('meetupJoined')} label="Have you registered now?" group>
                         <Choices
                           name="meetupJoined"
                           value={answers.meetupJoined}
                           onChange={(v) => update('meetupJoined', v as ScdApplicationInput['meetupJoined'])}
                           options={[
-                            { value: 'yes', label: 'Yes, I’ve joined.' },
+                            { value: 'yes', label: 'Yes, I’ve registered.' },
                             { value: 'not-yet', label: 'Not yet.' },
                           ]}
                           columns={2}
@@ -564,45 +585,11 @@ export function ScdApplyForm({ teams, programmes, links, contactEmail, facts, co
                       </Question>
                       {answers.meetupJoined === 'not-yet' && (
                         <p className="scd-apply-callout tone-orange">
-                          You can carry on with your application. Membership still needs to be completed: join the group before selection, so we can verify it
-                          on Meetup.
+                          You can carry on with your application. Register before selection, as applicants who have registered get priority.
                         </p>
                       )}
                     </>
                   )}
-
-                  {asksMeetupName && (
-                    <Question
-                      {...q('meetupSameName')}
-                      label="Does your Meetup profile display the same name you entered?"
-                      hint={`We’ll verify your membership using your Meetup profile. You entered ${oneLine(answers.fullName) || 'your name'}.`}
-                      group
-                    >
-                      <Choices
-                        name="meetupSameName"
-                        value={answers.meetupSameName}
-                        onChange={(v) => update('meetupSameName', v as ScdApplicationInput['meetupSameName'])}
-                        options={[
-                          { value: 'yes', label: 'Yes, it displays the same name.' },
-                          { value: 'no', label: 'No, my Meetup profile uses a different name.' },
-                        ]}
-                        error={errorFor('meetupSameName')}
-                      />
-                    </Question>
-                  )}
-                  {asksMeetupName && answers.meetupSameName === 'no' && (
-                    <Question {...q('meetupName')} label="What name appears on your Meetup profile?" nested>
-                      <TextInput
-                        id="meetupName"
-                        value={answers.meetupName}
-                        onChange={(v) => update('meetupName', v)}
-                        onBlur={blur('meetupName')}
-                        maxLength={LIMITS.meetupName + 20}
-                        error={errorFor('meetupName')}
-                      />
-                    </Question>
-                  )}
-                  <p className="scd-apply-small">Ticking yes is not proof on its own: the organising team checks every membership on Meetup.</p>
                 </>
               )}
 
@@ -708,7 +695,7 @@ export function ScdApplyForm({ teams, programmes, links, contactEmail, facts, co
                       />
                     </Question>
                   )}
-                  <p className="scd-apply-small">Meetup membership was the step before this one.</p>
+                  <p className="scd-apply-small">Event registration on Meetup was the step before this one.</p>
                 </>
               )}
 
@@ -985,10 +972,13 @@ export function ScdApplyForm({ teams, programmes, links, contactEmail, facts, co
             </p>
             {savedMeetup === 'NOT_YET' && (
               <div className="scd-apply-callout tone-orange">
-                <p>You haven’t joined the Meetup group yet. Join it now so we can verify your membership.</p>
-                <a href={links.meetup} target="_blank" rel="noopener noreferrer" className="scd-btn scd-btn-primary">
-                  <span>Join on Meetup</span>
+                <p>You haven’t registered for the event yet. Registration is free, and applicants who have registered get priority.</p>
+                <a href={links.register} target="_blank" rel="noopener noreferrer" className="scd-btn scd-btn-primary">
+                  <span>Register for free on Meetup</span>
                 </a>
+                <p>
+                  If registering gives you trouble, contact <a href={registrationHelp.href}>{registrationHelp.text}</a>.
+                </p>
               </div>
             )}
             <p>
@@ -1457,7 +1447,8 @@ function Review({ answers: a, teamName, onEdit }: { answers: ScdApplicationInput
   const whatsapp = normaliseWhatsApp(a.whatsapp);
   const linkedin = normaliseLinkedIn(a.linkedinUrl);
   const meetup =
-    a.meetupMember === 'yes' ? 'Yes, already a member' : a.meetupJoined === 'yes' ? 'Joined while applying' : a.meetupJoined === 'not-yet' ? 'Not yet' : '';
+    a.meetupMember === 'yes' ? 'Yes, already registered' : a.meetupJoined === 'yes' ? 'Registered while applying' : a.meetupJoined === 'not-yet' ? 'Not yet' : '';
+  const socials = SCD_SOCIALS.filter((social) => oneLine(a.socials[social.key])).map((social) => `${social.label}: ${oneLine(a.socials[social.key])}`);
   const sections: { step: ScdStepId; rows: [string, ReactNode][] }[] = [
     {
       step: 'about',
@@ -1469,16 +1460,13 @@ function Review({ answers: a, teamName, onEdit }: { answers: ScdApplicationInput
         ['Level', a.level],
         ['Where you stay', a.residence === OTHER ? oneLine(a.residenceOther) || OTHER : a.residence || none],
         ['LinkedIn', linkedin ?? a.linkedinUrl],
-        ['Other profiles', oneLine(a.otherSocial) || none],
+        ['Other profiles', socials.length > 0 ? socials.join(', ') : none],
       ],
     },
     {
       step: 'meetup',
       rows: [
-        ['Meetup member', meetup],
-        ...(a.meetupMember === 'yes' || (a.meetupMember === 'no' && a.meetupJoined === 'yes')
-          ? ([['Name on Meetup', a.meetupSameName === 'yes' ? 'Same as above' : oneLine(a.meetupName)]] as [string, ReactNode][])
-          : []),
+        ['Registered on Meetup', meetup],
       ],
     },
     {

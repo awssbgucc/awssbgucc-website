@@ -135,7 +135,7 @@ export default async function ScdVolunteersAdminPage({ searchParams }: Props) {
         <StatCard
           label="Meetup to verify"
           value={toVerify}
-          hint={`${notYet} not on Meetup yet`}
+          hint={`${notYet} not registered yet`}
           icon={<Users aria-hidden size={17} />}
           href="/admin/scd/volunteers?verified=PENDING"
         />
@@ -205,7 +205,7 @@ export default async function ScdVolunteersAdminPage({ searchParams }: Props) {
           ]}
           any="Lead or not"
         />
-        <Filter id="meetup" label="Meetup membership" value={filters.meetup} options={Object.entries(MEETUP_LABELS).map(([value, label]) => ({ value, label }))} any="Any membership" />
+        <Filter id="meetup" label="Event registration" value={filters.meetup} options={Object.entries(MEETUP_LABELS).map(([value, label]) => ({ value, label }))} any="Any registration" />
         <Filter
           id="verified"
           label="Meetup verification"

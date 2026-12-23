@@ -648,6 +648,7 @@ textarea.scd-input { min-height: 120px; resize: vertical; line-height: 1.5; }
 .scd-apply-callout { display: grid; gap: 14px; justify-items: start; padding: 18px 20px; border: 1.5px solid var(--tone); border-radius: 18px 18px 18px var(--tip); color: var(--color-text-strong); background: color-mix(in srgb, var(--tone) 10%, transparent); }
 .scd-apply-callout .scd-btn { white-space: normal; text-align: left; }
 .scd-apply-callout .scd-apply-small { margin-top: -6px; }
+.scd-apply-callout a:not(.scd-btn) { font-weight: 650; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 
 .scd-apply-links { display: grid; gap: 8px; }
 @media (min-width: 560px) { .scd-apply-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -666,6 +667,9 @@ textarea.scd-input { min-height: 120px; resize: vertical; line-height: 1.5; }
 
 .scd-links-list { display: grid; gap: 10px; }
 .scd-link-row { display: grid; gap: 8px; }
+.scd-apply-socials { display: grid; gap: 16px 20px; }
+@media (min-width: 640px) { .scd-apply-socials { grid-template-columns: 1fr 1fr; } }
+.scd-apply-socials .scd-q-label { font-size: 14.5px; }
 .scd-link-input { display: flex; gap: 8px; }
 .scd-icon-btn { display: grid; place-items: center; flex: none; width: 52px; border: 1.5px solid var(--color-border-strong); border-radius: 14px 14px 14px var(--tip); color: var(--color-text-muted); background: transparent; cursor: pointer; }
 .scd-icon-btn:hover { color: var(--color-text-strong); border-color: var(--color-text-muted); }

@@ -40,7 +40,6 @@ const valid: ScdApplicationInput = {
   level: 'Level 200',
   linkedinUrl: 'gh.linkedin.com/in/ama-mensah/?trk=x',
   meetupMember: 'yes',
-  meetupSameName: 'yes',
   volunteeredBefore: 'no',
   inClub: 'no',
   skills: ['Photography'],
@@ -151,8 +150,9 @@ describe('validateApplication', () => {
       whatsapp: '+233241234567',
       linkedinUrl: 'https://www.linkedin.com/in/ama-mensah',
       meetup: 'MEMBER',
-      meetupSameName: true,
+      meetupSameName: null,
       meetupName: null,
+      otherSocial: null,
       residence: null,
       communityJoined: ['whatsapp'],
       portfolio: [],
@@ -168,7 +168,7 @@ describe('validateApplication', () => {
     for (const key of ['fullName', 'email', 'whatsapp', 'programme', 'level', 'linkedinUrl', 'meetupMember', 'volunteeredBefore', 'inClub', 'skills', 'firstChoice', 'secondChoice', 'motivation', 'wantsLead', 'agreedConduct', 'agreedPrivacy']) {
       expect(errors[key], key).toBeTruthy();
     }
-    for (const key of ['residence', 'otherSocial', 'communityJoined', 'mediaConsent', 'heardFrom']) {
+    for (const key of ['residence', 'socials.x', 'socials.github', 'communityJoined', 'mediaConsent', 'heardFrom']) {
       expect(errors[key], key).toBeUndefined();
     }
   });
@@ -185,13 +185,18 @@ describe('validateApplication', () => {
     expect(validateApplication({ ...valid, programme: 'Made Up Degree' }, ctx).errors.programme).toBeTruthy();
   });
 
-  it('follows the Meetup questions', () => {
-    const notYet = validateApplication({ ...valid, meetupMember: 'no', meetupJoined: 'not-yet', meetupSameName: 'no', meetupName: 'Old answer' }, ctx);
-    expect(notYet.data).toMatchObject({ meetup: 'NOT_YET', meetupSameName: null, meetupName: null });
+  it('follows the event registration questions', () => {
+    expect(validateApplication({ ...valid, meetupMember: 'no', meetupJoined: 'not-yet' }, ctx).data).toMatchObject({ meetup: 'NOT_YET', meetupSameName: null, meetupName: null });
     expect(validateApplication({ ...valid, meetupMember: 'no' }, ctx).errors.meetupJoined).toBeTruthy();
-    expect(validateApplication({ ...valid, meetupMember: 'no', meetupJoined: 'yes', meetupSameName: '' }, ctx).errors.meetupSameName).toBeTruthy();
-    expect(validateApplication({ ...valid, meetupSameName: 'no', meetupName: '  ' }, ctx).errors.meetupName).toBeTruthy();
-    expect(validateApplication({ ...valid, meetupMember: 'no', meetupJoined: 'yes', meetupSameName: 'no', meetupName: 'Ama M' }, ctx).data).toMatchObject({ meetup: 'JOINED', meetupSameName: false, meetupName: 'Ama M' });
+    expect(validateApplication({ ...valid, meetupMember: 'no', meetupJoined: 'yes' }, ctx).data).toMatchObject({ meetup: 'JOINED', meetupSameName: null, meetupName: null });
+  });
+
+  it('saves the social profiles given, one line each, in the form order', () => {
+    const socials = { ...EMPTY_APPLICATION.socials, github: ' github.com/ama ', x: '@ama_m' };
+    expect(validateApplication({ ...valid, socials }, ctx).data?.otherSocial).toBe('X: @ama_m\nGitHub: github.com/ama');
+    const long = validateApplication({ ...valid, socials: { ...socials, tiktok: 'a'.repeat(101) } }, ctx);
+    expect(long.errors['socials.tiktok']).toBeTruthy();
+    expect(Object.keys(errorsForStep(long.errors, 'about'))).toEqual(['socials.tiktok']);
   });
 
   it('keeps the two team choices apart', () => {

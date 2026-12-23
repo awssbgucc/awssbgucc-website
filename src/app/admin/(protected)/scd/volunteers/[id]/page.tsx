@@ -52,14 +52,17 @@ export default async function ScdApplicationPage({ params }: Props) {
         ['Level', a.level],
         ['Where they stay', a.residence ?? none],
         ['LinkedIn', <a key="l" href={a.linkedinUrl} target="_blank" rel="noopener noreferrer" className={`${LINK} break-all`}>{a.linkedinUrl}</a>],
-        ['Other profiles', a.otherSocial ?? none],
+        ['Other profiles', a.otherSocial ? <span key="s" className="whitespace-pre-line">{a.otherSocial}</span> : none],
       ],
     },
     {
       title: 'Meetup',
       rows: [
-        ['Membership', MEETUP_LABELS[a.meetup]],
-        ['Profile name', a.meetupSameName === null ? none : a.meetupSameName ? `Same as their application: ${a.fullName}` : (a.meetupName ?? none)],
+        ['Event registration', MEETUP_LABELS[a.meetup]],
+        // Only applications from before 23 Dec 2026 were asked for the name on their Meetup profile.
+        ...(a.meetupSameName === null
+          ? []
+          : ([['Profile name', a.meetupSameName ? `Same as their application: ${a.fullName}` : (a.meetupName ?? none)]] as [string, ReactNode][])),
         ['Verification', <VerificationTag key="v" value={a.meetupVerification} />],
       ],
     },
@@ -159,10 +162,10 @@ export default async function ScdApplicationPage({ params }: Props) {
               />
               <SelectField
                 name="meetupVerification"
-                label="Meetup membership"
+                label="Meetup registration"
                 options={Object.entries(VERIFICATION_LABELS).map(([value, label]) => ({ value, label }))}
                 defaultValue={a.meetupVerification}
-                help={`Look for ${a.meetupSameName === false && a.meetupName ? `"${a.meetupName}"` : `"${a.fullName}"`} in the Meetup group's member list. Applying is not proof.`}
+                help={`Look for ${a.meetupSameName === false && a.meetupName ? `"${a.meetupName}"` : `"${a.fullName}"`} in the event's attendee list on Meetup. Applying is not proof.`}
               />
               <TextArea name="notes" label="Internal notes" rows={5} defaultValue={a.notes} help="Up to 4,000 characters." />
             </AdminForm>

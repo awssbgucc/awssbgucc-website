@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 /** What the application asks, section by section, so people know what to have ready (/scd/volunteers/apply). */
 const ASKED = [
   { title: 'About you', text: 'Your name, email, WhatsApp number, programme, level and LinkedIn profile link.' },
-  { title: 'Meetup membership', text: 'Whether you are in our Meetup group. We check every membership on Meetup, so join first if you can.' },
+  { title: 'Event registration', text: 'Whether you have registered for the day on Meetup. It is free, and applicants who have registered get priority.' },
   { title: 'Experience and skills', text: 'Anything you have volunteered at before and what you are comfortable doing. No experience is needed.' },
   { title: 'Team choice', text: 'Your first and second choice of team, a few sentences on why, and whether you would like to lead.' },
 ];

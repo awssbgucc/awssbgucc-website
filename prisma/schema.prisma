@@ -924,7 +924,8 @@ enum ScdApplicationStatus {
   UNSUCCESSFUL
 }
 
-// What the applicant said about the group's Meetup: already a member, joined while applying, or not yet.
+// What the applicant said about registering for the event on Meetup: registered before applying (MEMBER), while
+// applying (JOINED), or not yet. Applications before 23 Dec 2026 answered whether they were in the Meetup group.
 enum MeetupMembership {
   MEMBER
   JOINED

@@ -5,7 +5,7 @@ import { ScdSymbol } from '@/components/site/scd/ScdSymbol';
 import { Container } from '@/components/ui/Container';
 import { currentAdmin } from '@/lib/auth';
 import { getScdVolunteerTeams, getSiteSettings } from '@/lib/content/queries';
-import { SCD_VOLUNTEER_FORM_MINUTES, SCD_VOLUNTEER_SELECTION, SCD_VOLUNTEER_TARGET, scdEvent, scdVolunteerWindow } from '@/lib/content/scd';
+import { SCD_MEETUP_EVENT_URL, SCD_REGISTRATION_HELP, SCD_VOLUNTEER_FORM_MINUTES, SCD_VOLUNTEER_SELECTION, SCD_VOLUNTEER_TARGET, scdEvent, scdVolunteerWindow } from '@/lib/content/scd';
 import { UCC_PROGRAMMES } from '@/lib/content/ucc-programmes';
 import { formatDate } from '@/lib/format';
 import { eventPhase } from '@/lib/scd-calendar';
@@ -51,7 +51,8 @@ export default async function ScdApplyPage({ searchParams }: Props) {
             <ScdApplyForm
               teams={open.map((t) => ({ slug: t.slug, name: t.name, summary: t.summary }))}
               programmes={UCC_PROGRAMMES}
-              links={{ meetup: s.meetupUrl, whatsapp: s.whatsappUrl, linkedin: s.linkedinUrl, instagram: s.instagramUrl }}
+              links={{ meetup: s.meetupUrl, register: s.scdRegisterUrl ?? SCD_MEETUP_EVENT_URL, whatsapp: s.whatsappUrl, linkedin: s.linkedinUrl, instagram: s.instagramUrl }}
+              registrationHelp={SCD_REGISTRATION_HELP}
               contactEmail={s.email}
               facts={{
                 target: SCD_VOLUNTEER_TARGET,

@@ -29,7 +29,6 @@ export const SCD_TECH_AREAS = [
   'Sound systems',
   'Projectors and display equipment',
   'Wi-Fi and networking',
-  'Website or web application development',
   'General computer troubleshooting',
   'Other technical equipment',
   NONE_YET,
@@ -54,6 +53,16 @@ export const SCD_COMMUNITY = [
 ] as const;
 export type ScdCommunityChannel = (typeof SCD_COMMUNITY)[number]['value'];
 
+/** The optional social profiles, one box each. They are saved together, one line per profile, in otherSocial. */
+export const SCD_SOCIALS = [
+  { key: 'x', label: 'X', placeholder: '@yourname' },
+  { key: 'instagram', label: 'Instagram', placeholder: '@yourname' },
+  { key: 'tiktok', label: 'TikTok', placeholder: '@yourname' },
+  { key: 'facebook', label: 'Facebook', placeholder: 'facebook.com/yourname' },
+  { key: 'github', label: 'GitHub', placeholder: 'github.com/yourname' },
+] as const;
+export type ScdSocialKey = (typeof SCD_SOCIALS)[number]['key'];
+
 /** Teams whose applicants get an extra question. Matched by slug, as seeded (prisma/seed-data.ts). */
 export const SCD_MEDIA_TEAM = 'scd-media';
 export const SCD_TECH_TEAM = 'scd-technical';
@@ -63,8 +72,7 @@ export const LIMITS = {
   email: 254,
   programme: 120,
   residence: 80,
-  social: 200,
-  meetupName: 100,
+  social: 100,
   volunteerDetail: 300,
   club: 120,
   motivation: 500,
@@ -88,11 +96,9 @@ export type ScdApplicationInput = {
   residence: string;
   residenceOther: string;
   linkedinUrl: string;
-  otherSocial: string;
+  socials: Record<ScdSocialKey, string>;
   meetupMember: YesNo;
   meetupJoined: '' | 'yes' | 'not-yet';
-  meetupSameName: YesNo;
-  meetupName: string;
   volunteeredBefore: YesNo;
   volunteerDetail: string;
   inClub: YesNo;
@@ -122,11 +128,9 @@ export const EMPTY_APPLICATION: ScdApplicationInput = {
   residence: '',
   residenceOther: '',
   linkedinUrl: '',
-  otherSocial: '',
+  socials: { x: '', instagram: '', tiktok: '', facebook: '', github: '' },
   meetupMember: '',
   meetupJoined: '',
-  meetupSameName: '',
-  meetupName: '',
   volunteeredBefore: '',
   volunteerDetail: '',
   inClub: '',
@@ -148,8 +152,8 @@ export const EMPTY_APPLICATION: ScdApplicationInput = {
 
 /** The form's screens, in order, and the answers each one asks for. */
 export const SCD_STEPS = [
-  { id: 'about', title: 'About you', fields: ['fullName', 'email', 'whatsapp', 'programme', 'programmeOther', 'level', 'residence', 'residenceOther', 'linkedinUrl', 'otherSocial'] },
-  { id: 'meetup', title: 'Meetup membership', fields: ['meetupMember', 'meetupJoined', 'meetupSameName', 'meetupName'] },
+  { id: 'about', title: 'About you', fields: ['fullName', 'email', 'whatsapp', 'programme', 'programmeOther', 'level', 'residence', 'residenceOther', 'linkedinUrl', 'socials'] },
+  { id: 'meetup', title: 'Event registration', fields: ['meetupMember', 'meetupJoined'] },
   { id: 'experience', title: 'Experience and skills', fields: ['volunteeredBefore', 'volunteerDetail', 'inClub', 'clubName', 'skills'] },
   { id: 'community', title: 'Join our community', fields: ['communityJoined'] },
   { id: 'teams', title: 'Team preference', fields: ['firstChoice', 'secondChoice', 'motivation', 'wantsLead', 'leadExperience', 'portfolio', 'techAreas'] },
@@ -385,7 +389,7 @@ const yes = (value: string) => value === 'yes';
 
 /**
  * Checks a whole application. Returns every error, keyed by field, and the cleaned answers when there are none. Answers
- * to questions the applicant was not shown (a Meetup name after "same name", a portfolio without the Media team) are
+ * to questions the applicant was not shown (a club name after "no", a portfolio without the Media team) are
  * dropped, so what is saved is what they saw.
  */
 export function validateApplication(input: ScdApplicationInput, ctx: ScdApplicationContext): { errors: ScdErrors; data: ScdApplicationClean | null } {
@@ -422,30 +426,22 @@ export function validateApplication(input: ScdApplicationInput, ctx: ScdApplicat
   }
 
   set('linkedinUrl', linkedinError(input.linkedinUrl));
-  const social = short(input.otherSocial, LIMITS.social, 'this');
-  set('otherSocial', social.error);
+  const socialLines: string[] = [];
+  for (const { key, label } of SCD_SOCIALS) {
+    const typed = short(input.socials?.[key] ?? '', LIMITS.social, 'this');
+    set(`socials.${key}`, typed.error);
+    if (typed.value) socialLines.push(`${label}: ${typed.value}`);
+  }
+  const otherSocial = socialLines.length > 0 ? socialLines.join('\n') : null;
 
-  // Meetup membership
+  // Event registration on Meetup. MEMBER means registered before applying, JOINED registered while applying.
   let meetup: ScdApplicationClean['meetup'] | null = null;
   if (input.meetupMember === 'yes') meetup = 'MEMBER';
   else if (input.meetupMember === 'no') {
     if (input.meetupJoined === 'yes') meetup = 'JOINED';
     else if (input.meetupJoined === 'not-yet') meetup = 'NOT_YET';
-    else set('meetupJoined', 'Tell us whether you have joined the Meetup group.');
-  } else set('meetupMember', 'Tell us if you are in our Meetup group.');
-
-  let meetupSameName: boolean | null = null;
-  let meetupName: string | null = null;
-  if (meetup === 'MEMBER' || meetup === 'JOINED') {
-    if (input.meetupSameName === 'yes') meetupSameName = true;
-    else if (input.meetupSameName === 'no') {
-      meetupSameName = false;
-      const typed = short(input.meetupName, LIMITS.meetupName, 'the name');
-      if (!typed.value) set('meetupName', 'Type the name on your Meetup profile, so we can find you.');
-      set('meetupName', typed.error);
-      meetupName = typed.value;
-    } else set('meetupSameName', 'Tell us whether your Meetup profile shows the same name.');
-  }
+    else set('meetupJoined', 'Tell us whether you have registered now.');
+  } else set('meetupMember', 'Tell us whether you have registered for the event.');
 
   // Experience and skills
   if (!input.volunteeredBefore) set('volunteeredBefore', 'Choose yes or no.');
@@ -509,10 +505,10 @@ export function validateApplication(input: ScdApplicationInput, ctx: ScdApplicat
       level: input.level,
       residence,
       linkedinUrl: normaliseLinkedIn(input.linkedinUrl) as string,
-      otherSocial: social.value,
+      otherSocial,
       meetup,
-      meetupSameName,
-      meetupName,
+      meetupSameName: null,
+      meetupName: null,
       volunteeredBefore: yes(input.volunteeredBefore),
       volunteerDetail: detail.value,
       inClub: yes(input.inClub),
@@ -556,11 +552,11 @@ export const scdApplicationRequestSchema = z.object({
     residence: text,
     residenceOther: text,
     linkedinUrl: text,
-    otherSocial: text,
+    socials: z
+      .object({ x: text, instagram: text, tiktok: text, facebook: text, github: text })
+      .catch({ x: '', instagram: '', tiktok: '', facebook: '', github: '' }),
     meetupMember: yesNo,
     meetupJoined: z.enum(['', 'yes', 'not-yet']).catch(''),
-    meetupSameName: yesNo,
-    meetupName: text,
     volunteeredBefore: yesNo,
     volunteerDetail: text,
     inClub: yesNo,
@@ -582,7 +578,7 @@ export const scdApplicationRequestSchema = z.object({
 });
 
 /** Labels for the dashboard and the export. */
-export const MEETUP_LABELS = { MEMBER: 'Member', JOINED: 'Joined while applying', NOT_YET: 'Not yet' } as const;
+export const MEETUP_LABELS = { MEMBER: 'Registered', JOINED: 'Registered while applying', NOT_YET: 'Not registered yet' } as const;
 export const VERIFICATION_LABELS = { PENDING: 'Pending verification', VERIFIED: 'Verified', NOT_VERIFIED: 'Not verified' } as const;
 export const APPLICATION_STATUS_LABELS = { NEW: 'New', SELECTED: 'Selected', WAITLISTED: 'Waitlisted', UNSUCCESSFUL: 'Unsuccessful' } as const;
 export const COMMUNITY_LABELS: Record<ScdCommunityChannel, string> = { whatsapp: 'WhatsApp Community', linkedin: 'LinkedIn', instagram: 'Instagram' };

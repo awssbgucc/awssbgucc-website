@@ -11,7 +11,7 @@ import { APPLICATION_STATUS_LABELS, VERIFICATION_LABELS, scdReviewSchema } from 
 
 const LIST = '/admin/scd/volunteers';
 
-/** Saves an organiser's review: the decision, the team, whether Meetup membership checks out, and private notes. */
+/** Saves an organiser's review: the decision, the team, whether the Meetup registration checks out, and private notes. */
 export async function saveScdReview(id: string, _state: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireRole();
   const parsed = parseForm(scdReviewSchema, formData);
