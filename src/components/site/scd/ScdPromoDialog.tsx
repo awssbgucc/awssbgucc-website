@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/components/site/motion/TransitionLink';
 import { SCD_BRAND } from '@/lib/brand';
+import { countdown } from '@/lib/format';
 import { SCD_SYMBOL_ROW } from '@/lib/scd-symbols';
 import { ScdArrow, ScdSymbol } from './ScdSymbol';
 
@@ -32,15 +33,16 @@ function stayQuiet(ms: number) {
   }
 }
 
+// Calendar days in Ghana, as the line above the header counts them, so the two never disagree.
 function daysToGo(startsAt: string) {
-  const days = Math.ceil((new Date(startsAt).getTime() - Date.now()) / 86_400_000);
-  if (days <= 0) return 'Today';
-  return days === 1 ? '1 day to go' : `${days} days to go`;
+  const soon = countdown(new Date(startsAt), new Date());
+  if (!soon || soon === 'Today') return 'Today';
+  return soon === 'Tomorrow' ? '1 day to go' : `${soon.replace(/^In /, '')} to go`;
 }
 
-type Props = { fontClass: string; startsAt: string; when: string; venue: string; lead: string };
+type Props = { fontClass: string; startsAt: string; when: string; venue: string; lead: string; register: string };
 
-export function ScdPromoDialog({ fontClass, startsAt, when, venue, lead }: Props) {
+export function ScdPromoDialog({ fontClass, startsAt, when, venue, lead, register }: Props) {
   const pathname = usePathname();
   const ref = useRef<HTMLDialogElement>(null);
   const [countdown, setCountdown] = useState('');
@@ -109,9 +111,13 @@ export function ScdPromoDialog({ fontClass, startsAt, when, venue, lead }: Props
         </dl>
 
         <div className="scd-promo-actions">
-          <Link href="/scd" className="scd-promo-go" onClick={() => { stayQuiet(QUIET_AFTER_VISIT_MS); ref.current?.close(); }}>
-            <span>See Community Day</span>
+          {/* Registration opened on the event's Meetup page on 23 Dec 2026, so it leads; the event page comes second. */}
+          <a href={register} className="scd-promo-go" onClick={() => { stayQuiet(QUIET_AFTER_VISIT_MS); ref.current?.close(); }}>
+            <span>Register for free</span>
             <ScdArrow />
+          </a>
+          <Link href="/scd" className="scd-promo-more" onClick={() => { stayQuiet(QUIET_AFTER_VISIT_MS); ref.current?.close(); }}>
+            See Community Day
           </Link>
           <button type="button" className="scd-promo-later" onClick={close}>
             Not now

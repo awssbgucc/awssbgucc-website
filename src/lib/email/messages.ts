@@ -134,13 +134,15 @@ export type ScdApplication = {
   secondChoice: string;
 };
 
-export function scdVolunteerReceipt(application: ScdApplication, event: { when: string }, teamEmail: string): EmailMessage {
+/** `event.register` is set when the applicant had not registered for the day yet, so the receipt carries the link. */
+export function scdVolunteerReceipt(application: ScdApplication, event: { when: string; register?: string }, teamEmail: string): EmailMessage {
   const name = safeFirstName(application.fullName);
   const steps = [
     'The volunteer leads read every application against the roles the day needs.',
     'We email you at this address to say whether you have a place, and what comes next.',
     'To change anything in your application, reply to this email.',
   ];
+  const registerLine = 'You told us you have not registered for the day yet. Registration is free on Meetup, and applicants who have registered get priority.';
   return {
     from: sender(SCD_SENDER_NAME),
     to: [application.email],
@@ -157,6 +159,7 @@ export function scdVolunteerReceipt(application: ScdApplication, event: { when: 
       'What happens next:',
       ...steps.map((step, i) => `${i + 1}. ${step}`),
       '',
+      ...(event.register ? [registerLine, `Register: ${event.register}`, ''] : []),
       `${SITE_URL}/scd`,
     ),
     html: renderEmail({
@@ -174,8 +177,9 @@ export function scdVolunteerReceipt(application: ScdApplication, event: { when: 
           'scd',
         ) +
         label('What happens next', 'scd') +
-        list(steps, 'scd'),
-      cta: { label: 'See the programme', href: `${SITE_URL}/scd` },
+        list(steps, 'scd') +
+        (event.register ? paragraph(registerLine, 'scd') : ''),
+      cta: event.register ? { label: 'Register for free', href: event.register } : { label: 'See the programme', href: `${SITE_URL}/scd` },
       reason: 'You are getting this because you applied to volunteer at AWS Student Community Day Cape Coast. If that was not you, ignore this email.',
     }),
   };

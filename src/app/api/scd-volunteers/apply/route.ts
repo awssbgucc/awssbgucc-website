@@ -107,7 +107,9 @@ export async function POST(request: Request) {
   const application = { fullName: data.fullName, email: data.email, firstChoice: teamName(firstChoice), secondChoice: teamName(secondChoice) };
   const inbox = process.env.CONTACT_TO_EMAIL?.trim() || settings.email;
   // Only the applicant hears back; organisers read applications in the dashboard (Joel, 19 Dec 2026).
-  sendAfterResponse('scd_volunteer', scdVolunteerReceipt(application, { when: formatDate(scdEvent(settings).startsAt) }, inbox));
+  const day = scdEvent(settings);
+  const register = data.meetup === 'NOT_YET' ? day.registerUrl : undefined;
+  sendAfterResponse('scd_volunteer', scdVolunteerReceipt(application, { when: formatDate(day.startsAt), register }, inbox));
 
   await recordServerAnalyticsEvent({ eventType: 'volunteer_apply', path: '/scd/volunteers/apply', label: 'scd', request }).catch(() => undefined);
   return reply(201, { ok: true, meetup: data.meetup });

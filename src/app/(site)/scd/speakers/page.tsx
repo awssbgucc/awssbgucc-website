@@ -76,12 +76,12 @@ export default async function ScdSpeakersPage() {
           facts={facts}
           actions={
             <>
-              <ScdButton href={s.meetupUrl}>Join us on Meetup</ScdButton>
+              <ScdButton href={attend.href}>{attend.label}</ScdButton>
               <ScdButton href="/scd#programme" variant="line">See the programme</ScdButton>
             </>
           }
         >
-          <p>Every name we publish has said yes. Join the Meetup group to hear the moment each one is confirmed.</p>
+          <p>Every name we publish has said yes. Register for the day now, and check back here as each one is confirmed.</p>
         </ScdPageHead>
 
         <section className="scd-band" aria-labelledby="stage-title">

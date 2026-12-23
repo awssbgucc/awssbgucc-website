@@ -35,3 +35,32 @@ export function homeStructuredData(links: Links) {
 export function toJsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
+
+type DayFacts = { name: string; description: string; startsAt: Date; endsAt: Date; venue: string; registerUrl: string; image: string };
+
+/**
+ * schema.org Event for the AWS Student Community Day page, so search can list the day with its date, place and the
+ * free registration on Meetup. The venue is on the University of Cape Coast campus, in Cape Coast, Central Region.
+ */
+export function scdStructuredData(day: DayFacts) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: day.name,
+    description: day.description,
+    url: `${SITE_URL}/scd`,
+    image: [day.image.startsWith('http') ? day.image : `${SITE_URL}${day.image}`],
+    startDate: day.startsAt.toISOString(),
+    endDate: day.endsAt.toISOString(),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    isAccessibleForFree: true,
+    location: {
+      '@type': 'Place',
+      name: day.venue,
+      address: { '@type': 'PostalAddress', addressLocality: 'Cape Coast', addressRegion: 'Central Region', addressCountry: 'GH' },
+    },
+    organizer: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
+    offers: { '@type': 'Offer', url: day.registerUrl, price: 0, priceCurrency: 'GHS', availability: 'https://schema.org/InStock' },
+  };
+}

@@ -108,6 +108,8 @@
 .scd-promo-go:hover .scd-arrow { transform: translateX(4px); }
 .scd-promo-later { min-height: 44px; font-size: 15px; font-weight: 600; color: var(--promo-muted); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .scd-promo-later:hover { color: #ffffff; }
+.scd-promo-more { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 650; color: #ffffff; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.scd-promo-more:hover { text-decoration-thickness: 2px; }
 @media (max-width: 479px) { .scd-promo-go { flex: 1 1 100%; } }
 
 .scd-promo-symbols { display: flex; justify-content: space-between; gap: 6px; margin: 26px -4px 0; padding: 16px 0 18px; border-top: 1px solid var(--promo-line); }

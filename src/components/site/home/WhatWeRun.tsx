@@ -15,7 +15,7 @@ const SESSION_STEPS = [
 type Format = { title: string; short: string; href: string; tone: 'blue' | 'green' | 'pink' };
 
 /** Programmes, not single events: the bootcamp first, then the other formats, each linking to where it lives. */
-export function WhatWeRun({ titleId, recapSlug, scdEnabled }: { titleId: string; recapSlug?: string; scdEnabled: boolean }) {
+export function WhatWeRun({ titleId, recapSlug, scdEnabled, scdRegistering = false }: { titleId: string; recapSlug?: string; scdEnabled: boolean; scdRegistering?: boolean }) {
   const formats: Format[] = [
     {
       title: 'Online talks',
@@ -33,7 +33,9 @@ export function WhatWeRun({ titleId, recapSlug, scdEnabled }: { titleId: string;
       ? [
           {
             title: 'AWS Student Community Day',
-            short: 'Our biggest day of the year, with talks and a hackathon final.',
+            short: scdRegistering
+              ? 'Our biggest day of the year, with talks and a hackathon final. Free, and registration is open.'
+              : 'Our biggest day of the year, with talks and a hackathon final.',
             href: '/scd',
             tone: 'pink',
           } satisfies Format,

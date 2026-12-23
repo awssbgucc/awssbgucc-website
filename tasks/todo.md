@@ -1406,3 +1406,19 @@ Access granted per certification track (`ExamTrackAccess`), anti-copy and dynami
 - [x] Dev fixtures: sample CLF-C02 track, 4 domains, 10 questions (8 single-choice, 2 multiple-response), access grant for `dev-user-ama` only
 - [x] Checks verified: `prisma generate`, `pnpm db:deploy` on Neon (`20261220210000_add_exam_simulator`, 13 migrations up to date), `pnpm build` (93/93 static pages generated), `pnpm typecheck`, `pnpm lint`, `pnpm test` (502 tests across 31 files), and `pnpm check:copy` (0 errors)
 - [ ] Not yet run: local `pnpm db:fixtures` (dev fixtures stay local-only, never run on Neon) and live browser walkthrough at 375px and 1280px
+
+## Event registration open across the site (23 Dec 2026, Joel)
+
+Registration for AWS Student Community Day Cape Coast 2027 opened on the event's Meetup page. Every public surface should say so and send people there, until the day ends.
+
+- [x] One link: the dashboard's register link, else the Meetup event page (`scdEvent`, `scdAttend`). After the day, buttons go back to the Meetup group.
+- [x] Strip above the header on every public page outside /scd while the day is ahead: the event, the date, days to go, a register link.
+- [x] Home: register button in the hero, register on the "Next up" block when it counts down to the day, the Community Day card mentions registration.
+- [x] Events page: the day as a featured block with its countdown and register button.
+- [x] Community Day card (the six-second dialog): register as its main button.
+- [x] /scd: register button in the countdown band, help number under the hero button, the FAQ answer, Event structured data for search with a free offer and the register link, and a description that says it is free.
+- [x] Speakers and volunteers pages: register in place of "Join us on Meetup" where the page is only waiting.
+- [x] Calendar files carry the register link. Volunteer receipt tells applicants who had not registered how to.
+- [x] Dashboard help text says an empty register link uses the Meetup event page. Tests for the link fallback, next up and the receipt.
+- [x] Home also shows its Events section when the day is the only thing coming, so the countdown never disappears for want of a group session.
+- [x] Checked: typecheck, lint, 530 tests, copy check (0 errors); local preview at 1280 and 375 of home, /events, /about, /scd and the card, no sideways scroll, the strip is two lines on a phone.

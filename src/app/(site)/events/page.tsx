@@ -4,11 +4,14 @@ import { Container } from '@/components/ui/Container';
 import { Cta } from '@/components/site/Cta';
 import { EventBrowser } from '@/components/site/EventBrowser';
 import { FeatureEvent } from '@/components/site/FeatureEvent';
+import { NextUpBlock } from '@/components/site/home/NextUpBlock';
 import { NewsletterBand } from '@/components/site/NewsletterBand';
 import { NoEvents } from '@/components/site/NoEvents';
 import { PageIntro } from '@/components/site/PageIntro';
 import { SectionHead } from '@/components/site/SectionHead';
-import { getCheckInCounts, getEvents, getPosts } from '@/lib/content/queries';
+import { getCheckInCounts, getEvents, getPosts, getSiteSettings } from '@/lib/content/queries';
+import { nextUp } from '@/lib/content/next-up';
+import { scdEvent } from '@/lib/content/scd';
 import { attendanceFor, pastEvents, upcomingEvents } from '@/lib/content/selectors';
 import { formatDate } from '@/lib/format';
 
@@ -19,7 +22,10 @@ export const metadata: Metadata = {
 
 export default async function EventsPage() {
   const now = new Date();
-  const [events, posts, checkIns] = await Promise.all([getEvents(), getPosts(), getCheckInCounts()]);
+  const [events, posts, checkIns, s] = await Promise.all([getEvents(), getPosts(), getCheckInCounts(), getSiteSettings()]);
+  const day = scdEvent(s);
+  // AWS Student Community Day leads the page while registration is open, whatever session comes first.
+  const scd = nextUp([], { enabled: s.scdPageEnabled, startsAt: day.startsAt, endsAt: day.endsAt, venue: day.venue, registerUrl: day.registerUrl }, now);
   const upcoming = upcomingEvents(events, now);
   const past = pastEvents(events, now);
   const first = past[past.length - 1];
@@ -39,6 +45,7 @@ export default async function EventsPage() {
               </dl>
             )}
           </PageIntro>
+          {scd && <NextUpBlock next={scd} now={now} meetupUrl={s.meetupUrl} kicker="Registration open" />}
           {upcoming[0] && <FeatureEvent event={upcoming[0]} now={now} />}
         </Container>
       </section>

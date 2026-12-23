@@ -24,7 +24,7 @@ export const SCD_VENUE = 'SGS Auditorium, University of Cape Coast';
 
 /**
  * The event's own page on Meetup, where people register, and who helps when registering goes wrong (Joel, 23 Dec 2026).
- * The volunteer form uses the dashboard's register link instead when it has one.
+ * Every register button uses the dashboard's register link instead when it has one (scdRegisterHref).
  */
 export const SCD_MEETUP_EVENT_URL = 'https://www.meetup.com/aws-sbg-at-university-of-cape-coast/events/317929002/';
 export const SCD_REGISTRATION_HELP = { text: '054 829 0986', href: 'tel:+233548290986' };
@@ -298,9 +298,16 @@ export function formatCedis(amount: number) {
 
 type ScdSettings = { scdDate: Date | null; scdVenue: string | null; scdMapUrl: string | null; scdRegisterUrl: string | null };
 
-/** Register once the dashboard has the link; until then, the Meetup group, where the opening is announced. */
-export function scdAttend(settings: { scdRegisterUrl: string | null; meetupUrl: string }) {
-  return settings.scdRegisterUrl ? { href: settings.scdRegisterUrl, label: 'Register' } : { href: settings.meetupUrl, label: 'Join us on Meetup' };
+/** Where people register: the dashboard's link when it has one, else the event's Meetup page (Joel, 23 Dec 2026). */
+export function scdRegisterHref(settings: { scdRegisterUrl: string | null }) {
+  return settings.scdRegisterUrl ?? SCD_MEETUP_EVENT_URL;
+}
+
+/** Register until the day ends; after it, the Meetup group, where the next event is posted. */
+export function scdAttend(settings: ScdSettings & { meetupUrl: string }, now = new Date()) {
+  return now < scdEvent(settings).endsAt
+    ? { href: scdRegisterHref(settings), label: 'Register for free' }
+    : { href: settings.meetupUrl, label: 'Join us on Meetup' };
 }
 
 /** The day as published: dashboard settings first, the deck where a setting is empty. */
@@ -311,6 +318,6 @@ export function scdEvent(settings: ScdSettings) {
     endsAt: new Date(startsAt.getTime() + SCD_LENGTH_HOURS * 3_600_000),
     venue: settings.scdVenue ?? SCD_VENUE,
     mapUrl: settings.scdMapUrl,
-    registerUrl: settings.scdRegisterUrl,
+    registerUrl: scdRegisterHref(settings),
   };
 }

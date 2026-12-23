@@ -33,12 +33,15 @@ export function HeroMosaic({
   next,
   latest: _latest,
   now,
+  register,
 }: {
   meetupUrl: string;
   whatsappUrl?: string | null;
   next?: Event;
   latest?: Event;
   now: Date;
+  /** The register link for AWS Student Community Day while registration is open; it takes the second button. */
+  register?: string;
 }) {
   void _whatsappUrl;
   void _latest;
@@ -67,7 +70,11 @@ export function HeroMosaic({
             </p>
             <div className="hero-actions">
               <Cta href={meetupUrl} variant="green">Join on Meetup</Cta>
-              <Cta href="/events" variant="line">Explore events</Cta>
+              {register ? (
+                <Cta href={register} variant="line">Register for Community Day</Cta>
+              ) : (
+                <Cta href="/events" variant="line">Explore events</Cta>
+              )}
             </div>
           </div>
 

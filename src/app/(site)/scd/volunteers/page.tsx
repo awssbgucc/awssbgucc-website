@@ -70,7 +70,7 @@ export default async function ScdVolunteersPage() {
               </ScdButton>
             </>
           ) : (
-            <ScdButton href={s.meetupUrl}>Join us on Meetup</ScdButton>
+            <ScdButton href={day.registerUrl}>Register to attend</ScdButton>
           )
         }
       >

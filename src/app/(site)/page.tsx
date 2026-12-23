@@ -62,7 +62,8 @@ export default async function HomePage() {
   const upcoming = upcomingEvents(events, now);
   const next = upcoming[0];
   const day = scdEvent(s);
-  const coming = nextUp(upcoming, { enabled: s.scdPageEnabled, startsAt: day.startsAt, endsAt: day.endsAt, venue: day.venue }, now);
+  const coming = nextUp(upcoming, { enabled: s.scdPageEnabled, startsAt: day.startsAt, endsAt: day.endsAt, venue: day.venue, registerUrl: day.registerUrl }, now);
+  const register = s.scdPageEnabled && now < day.endsAt ? day.registerUrl : undefined;
   const past = pastEvents(events, now);
   const recent = past.slice(0, 3);
   const sitePosts = posts.filter((p) => !p.externalUrl);
@@ -77,7 +78,7 @@ export default async function HomePage() {
     'statement',
     'pillars',
     'run',
-    events.length > 0 && 'events',
+    (events.length > 0 || coming) && 'events',
     latestPosts.length > 0 && 'blog',
     'ucc',
     projects.length > 0 && 'projects',
@@ -92,7 +93,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(homeStructuredData(s)) }} />
-      <HeroMosaic meetupUrl={s.meetupUrl} whatsappUrl={s.whatsappUrl} next={next} latest={past[0]} now={now} />
+      <HeroMosaic meetupUrl={s.meetupUrl} whatsappUrl={s.whatsappUrl} next={next} latest={past[0]} now={now} register={register} />
       <GlyphTicker />
 
       <section className={band('statement')} aria-labelledby="statement-title">
@@ -117,11 +118,11 @@ export default async function HomePage() {
 
       <section className={band('run')} aria-labelledby="run-title">
         <Container>
-          <WhatWeRun titleId="run-title" recapSlug={weekThree?.slug} scdEnabled={s.scdPageEnabled} />
+          <WhatWeRun titleId="run-title" recapSlug={weekThree?.slug} scdEnabled={s.scdPageEnabled} scdRegistering={Boolean(register)} />
         </Container>
       </section>
 
-      {events.length > 0 && (
+      {(events.length > 0 || coming) && (
         <section className={band('events')} aria-labelledby="events-title">
           <Container>
             <SectionHead
@@ -131,7 +132,7 @@ export default async function HomePage() {
               action={<Cta href="/events" variant="arrow">All events</Cta>}
             />
             {coming && <NextUpBlock next={coming} now={now} meetupUrl={s.meetupUrl} />}
-            <RecentEvents events={recent} recaps={recaps} />
+            {recent.length > 0 && <RecentEvents events={recent} recaps={recaps} />}
           </Container>
         </section>
       )}

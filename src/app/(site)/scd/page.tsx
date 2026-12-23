@@ -26,10 +26,10 @@ import {
   SCD_NUMBERS,
   SCD_PACKAGES,
   SCD_PROGRAMME,
+  SCD_REGISTRATION_HELP,
   SCD_SUBHEAD,
   SCD_VOLUNTEER_PERKS_LINE,
   formatCedis,
-  scdAttend,
   scdEvent,
   scdVolunteerWindow,
 } from '@/lib/content/scd';
@@ -37,11 +37,12 @@ import { dateParts, formatDate, formatTime } from '@/lib/format';
 import { eventPhase, googleCalendarUrl } from '@/lib/scd-calendar';
 import { SCD_SYMBOL_ROW, type ScdSymbolName } from '@/lib/scd-symbols';
 import { AWS_EVENT_TERMS_URL, SITE_URL } from '@/lib/site';
+import { scdStructuredData, toJsonLd } from '@/lib/structured-data';
 
 export const metadata: Metadata = {
   title: 'AWS Student Community Day Cape Coast 2027',
   description:
-    'AWS Student Community Day Cape Coast, Sat 13 Feb 2027 at the SGS Auditorium, University of Cape Coast: a free, student-led cloud and AI conference with a keynote, three focus sessions, an industry panel and a hackathon final.',
+    'AWS Student Community Day Cape Coast, Sat 13 Feb 2027 at the SGS Auditorium, University of Cape Coast: a free, student-led cloud and AI conference with a keynote, three focus sessions, an industry panel and a hackathon final. Registration is open on Meetup.',
 };
 
 /**
@@ -99,7 +100,6 @@ export default async function ScdPage() {
   const day = scdEvent(s);
   const now = new Date();
   const phase = eventPhase(day.startsAt, day.endsAt, now);
-  const attend = scdAttend(s);
   const hackathonOpen = now >= SCD_HACKATHON.opensAt && now <= SCD_HACKATHON.closesAt;
   const hackathonDone = now > SCD_HACKATHON.closesAt;
   const volunteerWindow = scdVolunteerWindow(s, now);
@@ -111,7 +111,7 @@ export default async function ScdPage() {
     start: day.startsAt,
     end: day.endsAt,
     location: day.venue,
-    details: 'A keynote, three focus sessions, an industry panel and the student hackathon final.',
+    details: `A keynote, three focus sessions, an industry panel and the student hackathon final. Free: register at ${day.registerUrl}`,
     url: `${SITE_URL}/scd`,
   });
   const tiers = [
@@ -131,9 +131,7 @@ export default async function ScdPage() {
     {
       id: 'register',
       question: 'How do I get a place?',
-      answer: day.registerUrl
-        ? 'Register through the button at the top of this page. It is free.'
-        : 'It is free. Registration has not opened yet: join our Meetup group and you will hear the moment it does.',
+      answer: `It is free. Register on the event's Meetup page, through any Register button on this page. If registering gives you trouble, call ${SCD_REGISTRATION_HELP.text}.`,
     },
     {
       id: 'hackathon',
@@ -154,6 +152,24 @@ export default async function ScdPage() {
 
   return (
     <>
+      {phase !== 'after' && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: toJsonLd(
+              scdStructuredData({
+                name: `${SCD_NAME} ${SCD_EDITION}`,
+                description: SCD_SUBHEAD,
+                startsAt: day.startsAt,
+                endsAt: day.endsAt,
+                venue: day.venue,
+                registerUrl: day.registerUrl,
+                image: eventPhoto(GALLERY_MIDDLE).src,
+              }),
+            ),
+          }}
+        />
+      )}
       <section className="scd-hero" aria-labelledby="scd-title">
         <Container>
           <div className="scd-hero-head">
@@ -189,14 +205,13 @@ export default async function ScdPage() {
             {phase !== 'after' && (
               <>
                 <div className="scd-actions">
-                  <ScdButton href={attend.href}>{attend.label}</ScdButton>
+                  <ScdButton href={day.registerUrl}>Register for free</ScdButton>
                   <ScdButton href="#programme" variant="line">See the programme</ScdButton>
                 </div>
-                {day.registerUrl && (
-                  <p className="scd-terms">
-                    By registering, you agree to the <a href={AWS_EVENT_TERMS_URL}>AWS Event Terms and Conditions</a>.
-                  </p>
-                )}
+                <p className="scd-terms">
+                  Registration is on Meetup. By registering, you agree to the <a href={AWS_EVENT_TERMS_URL}>AWS Event Terms and Conditions</a>. For
+                  help registering, call <a href={SCD_REGISTRATION_HELP.href}>{SCD_REGISTRATION_HELP.text}</a>.
+                </p>
               </>
             )}
             <ScdSkyline className="scd-skyline" />
@@ -229,6 +244,7 @@ export default async function ScdPage() {
                 <p className="scd-copy">{`${day.venue}. The day runs ${hours}.`}</p>
                 {phase === 'before' && (
                   <div className="scd-calendar">
+                    <ScdButton href={day.registerUrl}>Register for free</ScdButton>
                     <ScdButton href={calendar} variant="line">Add to Google Calendar</ScdButton>
                     <ScdButton href="/scd/calendar.ics" variant="text" download>Apple, Outlook and others</ScdButton>
                   </div>
@@ -500,7 +516,7 @@ export default async function ScdPage() {
             </h2>
             {phase !== 'after' && (
               <div className="scd-actions">
-                <ScdButton href={attend.href}>{attend.label}</ScdButton>
+                <ScdButton href={day.registerUrl}>Register for free</ScdButton>
                 <ScdButton href="/scd/volunteers" variant="line">Volunteer</ScdButton>
               </div>
             )}

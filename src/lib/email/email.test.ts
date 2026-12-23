@@ -129,6 +129,15 @@ describe('email content', () => {
     expect(receipt.html).toContain('Registration');
   });
 
+  it('sends applicants who have not registered to the event page on Meetup', () => {
+    const application = { fullName: 'Kofi Boateng', email: 'k@ucc.edu.gh', firstChoice: 'Registration', secondChoice: 'Media' };
+    const register = 'https://www.meetup.com/aws-sbg-at-university-of-cape-coast/events/317929002/';
+    const receipt = scdVolunteerReceipt(application, { when: 'Sat 13 Feb 2027', register }, 'team@example.com');
+    expect(receipt.text).toContain(`Register: ${register}`);
+    expect(receipt.html).toContain('Register for free');
+    expect(scdVolunteerReceipt(application, { when: 'Sat 13 Feb 2027' }, 'team@example.com').text).not.toContain('Register:');
+  });
+
   it('renders a campaign body with headings, lists, emphasis and safe links only', () => {
     const html = markdownToEmailHtml('## Next session\n\n- **Bring** a laptop\n- *Free*\n\n1. One\n\n<script>x</script>\n\n[site](https://awssbgucc.com) [bad](javascript:alert(1))');
     expect(html).toContain('<h3');

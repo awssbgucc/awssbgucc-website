@@ -18,7 +18,7 @@ export async function GET() {
       start: day.startsAt,
       end: day.endsAt,
       location: day.venue,
-      details: 'Keynotes, focus sessions, an industry panel and the student hackathon final.',
+      details: `Keynotes, focus sessions, an industry panel and the student hackathon final. Free: register at ${day.registerUrl}`,
       url: `${SITE_URL}/scd`,
     },
     `scd-cape-coast-${day.startsAt.getUTCFullYear()}@awssbgucc`,

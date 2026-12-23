@@ -28,6 +28,7 @@ export async function ScdPromo() {
       startsAt={event.startsAt.toISOString()}
       when={`${formatDate(event.startsAt)}, ${formatTime(event.startsAt)}`}
       venue={event.venue}
+      register={event.registerUrl}
       lead="A keynote, three focus sessions, an industry panel and a hackathon final, organised by the AWS Student Builder Group at UCC."
     />
   );

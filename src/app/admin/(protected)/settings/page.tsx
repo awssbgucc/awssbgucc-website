@@ -79,7 +79,7 @@ export default async function SettingsPage() {
         />
         <TextField name="scdVenue" label="Venue" defaultValue={s.scdVenue} />
         <TextField name="scdMapUrl" label="Map link" defaultValue={s.scdMapUrl} />
-        <TextField name="scdRegisterUrl" label="Registration link" defaultValue={s.scdRegisterUrl} help="The official registration page for the event." />
+        <TextField name="scdRegisterUrl" label="Registration link" defaultValue={s.scdRegisterUrl} help="The official registration page for the event. Leave it empty to use the event page on Meetup." />
         <TextField
           name="scdTheme"
           label="Theme"
